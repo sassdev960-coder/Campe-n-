@@ -519,6 +519,8 @@ tailwind.config = {
     color:var(--ink-2);background:var(--surface);border-radius:12px;
   }
   .chart-empty.hidden{display:none}
+  .chart-count{font-weight:500;color:var(--ink-2);margin-left:.35rem}
+  .chart-count:before{content:"·";margin-right:.35rem;color:var(--brass)}
   .chart-empty .empty-icon{
     width:38px;height:38px;border-radius:50%;margin:0 auto;
     display:grid;place-items:center;background:var(--surface-2);border:1px dashed var(--line-strong);color:var(--brass);
@@ -899,7 +901,7 @@ tailwind.config = {
           <div class="flex items-start justify-between mb-5 flex-wrap gap-4">
             <div>
               <h3 class="font-display text-lg md:text-xl">Movimiento de ventas</h3>
-              <p class="text-[13px] mt-1" style="color:var(--muted)">Ingresos y ganancia según el periodo</p>
+              <p class="text-[13px] mt-1" style="color:var(--muted)">Ingresos y ganancia según el periodo<span id="chart-count" class="chart-count"></span></p>
             </div>
             <div class="chart-tabs">
               <button data-chart="hour" class="chart-tab">Hora</button>
@@ -1646,46 +1648,121 @@ async function loadDashboard(){
   updateDateLabels()
   await renderChart()
 }
+const CHART_MONTHS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
+function chartLabel(period, mode){
+  const p = String(period||'')
+  if(mode==='hour'){
+    const m = p.match(/[ T](\d{1,2}):/)
+    return m ? `${m[1]} h` : p
+  }
+  if(mode==='day'){
+    const [y,m,d] = p.split('-')
+    if(!d) return p
+    return `${Number(d)} ${CHART_MONTHS[Number(m)-1]||m}`
+  }
+  if(mode==='week'){
+    const w = p.split('-')[1]
+    return w ? `Sem ${Number(w)}` : p
+  }
+  if(mode==='month'){
+    const [y,m] = p.split('-')
+    return `${CHART_MONTHS[Number(m)-1]||m} ${y}`
+  }
+  return p
+}
 async function renderChart(){
   const empty = $('#chart-empty')
-  const { data, error } = await sb.rpc('sales_report', { p_group_by: state.chartMode })
+  const countEl = $('#chart-count')
   const hideChart = ()=>{
     if(state.chart){ state.chart.destroy(); state.chart = null }
     if(empty) empty.classList.remove('hidden')
+    if(countEl) countEl.textContent = ''
   }
+  const { data, error } = await sb.rpc('sales_report', { p_group_by: state.chartMode })
   if(error){ console.error(error); hideChart(); return }
   if(!data || !data.length){ hideChart(); return }
   if(empty) empty.classList.add('hidden')
-  const labels = (data||[]).map(r=>r.period)
+  const saleCount = data.reduce((s,r)=>s+Number(r.sale_count||0),0)
+  if(countEl) countEl.textContent = saleCount ? `${saleCount} ${saleCount===1?'venta':'ventas'}` : ''
+  const labels = (data||[]).map(r=>chartLabel(r.period, state.chartMode))
   const sales = (data||[]).map(r=>Number(r.total_sales))
   const profit = (data||[]).map(r=>Number(r.total_profit))
   if(state.chart) state.chart.destroy()
 
+  const dark = isDark()
   const ctx = $('#chart-main').getContext('2d')
+  const salesLine = dark ? '#79b598' : '#2f6b52'
+  const profitLine = dark ? '#ddb878' : '#b28644'
   const gSales = ctx.createLinearGradient(0,0,0,320)
-  gSales.addColorStop(0, 'rgba(36,80,63,0.18)')
+  gSales.addColorStop(0, dark ? 'rgba(121,181,152,0.22)' : 'rgba(36,80,63,0.18)')
   gSales.addColorStop(1, 'rgba(36,80,63,0.00)')
   const gProfit = ctx.createLinearGradient(0,0,0,320)
-  gProfit.addColorStop(0, 'rgba(178,134,68,0.26)')
+  gProfit.addColorStop(0, dark ? 'rgba(221,184,120,0.24)' : 'rgba(178,134,68,0.26)')
   gProfit.addColorStop(1, 'rgba(178,134,68,0.00)')
 
-  const dark = isDark()
+  const single = labels.length === 1
+  const dotRadius = labels.length <= 2 ? 4.5 : 0
+  const valueLabels = {
+    id: 'valueLabels',
+    afterDatasetsDraw(chart){
+      if(!single) return
+      const points = []
+      chart.data.datasets.forEach((ds,i)=>{
+        const el = chart.getDatasetMeta(i)?.data?.[0]
+        if(!el) return
+        points.push({ x: el.x, y: el.y, text: fmt(ds.data[0]), color: i===0 ? salesLine : profitLine })
+      })
+      points.sort((a,b)=>a.y-b.y)
+      const g = chart.ctx
+      let lastBottom = -Infinity
+      points.forEach(p=>{
+        g.save()
+        g.font = '600 11px "Schibsted Grotesk", ui-sans-serif, sans-serif'
+        const padX = 7, h = 20
+        const w = g.measureText(p.text).width + padX*2
+        let y = p.y - 14
+        if(y < 16) y = p.y + 14
+        if(y - h < lastBottom){ y = lastBottom + h }
+        const x = Math.min(Math.max(p.x - w/2, 4), chart.width - w - 4)
+        g.beginPath()
+        if(g.roundRect) g.roundRect(x, y - h, w, h, 6)
+        else g.rect(x, y - h, w, h)
+        g.fillStyle = dark ? 'rgba(28,20,13,.92)' : 'rgba(255,250,241,.95)'
+        g.fill()
+        g.strokeStyle = p.color
+        g.lineWidth = 1
+        g.stroke()
+        g.fillStyle = p.color
+        g.textAlign = 'center'
+        g.textBaseline = 'middle'
+        g.fillText(p.text, x + w/2, y - h/2 + .5)
+        g.restore()
+        lastBottom = y
+      })
+    }
+  }
+
   state.chart = new Chart(ctx, {
     type: 'line',
+    plugins: [valueLabels],
     data: { labels, datasets: [
       {
         label: 'Ventas', data: sales,
-        borderColor: '#2f6b52', backgroundColor: gSales,
-        fill: true, tension: .4, borderWidth: 2.5,
-        pointRadius: 0, pointHoverRadius: 6,
-        pointHoverBackgroundColor: '#2f6b52', pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2.5
+        borderColor: salesLine, backgroundColor: gSales,
+        fill: true, tension: .35, borderWidth: 2.5,
+        pointRadius: dotRadius, pointBackgroundColor: salesLine,
+        pointBorderColor: dark ? '#1b130d' : '#fffaf1', pointBorderWidth: 2,
+        pointHoverRadius: 7,
+        pointHoverBackgroundColor: salesLine, pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2.5
       },
       {
         label: 'Ganancia', data: profit,
-        borderColor: '#b28644', backgroundColor: gProfit,
-        fill: true, tension: .4, borderWidth: 2.5,
-        pointRadius: 0, pointHoverRadius: 6,
-        pointHoverBackgroundColor: '#b28644', pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2.5
+        borderColor: profitLine, backgroundColor: gProfit,
+        fill: true, tension: .35, borderWidth: 2.5,
+        pointRadius: dotRadius, pointBackgroundColor: profitLine,
+        pointBorderColor: dark ? '#1b130d' : '#fffaf1', pointBorderWidth: 2,
+        pointHoverRadius: 7,
+        pointHoverBackgroundColor: profitLine, pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2.5
       }
     ]},
     options: {
@@ -1698,7 +1775,7 @@ async function renderChart(){
             usePointStyle: true, pointStyle: 'circle',
             boxWidth: 6, boxHeight: 6, padding: 18,
             font: { size: 11, weight: 500, family: 'Schibsted Grotesk' },
-            color: dark ? '#a18c75' : '#8b7762'
+            color: dark ? '#b3a08a' : '#7d6a57'
           }
         },
         tooltip: {
@@ -1714,13 +1791,14 @@ async function renderChart(){
       },
       scales: {
         x: {
+          offset: true,
           grid: { display: false }, border: { display: false },
-          ticks: { font: { size: 10, family: 'Schibsted Grotesk' }, color: dark ? '#8b7762' : '#a18c75', maxRotation: 0, autoSkipPadding: 16 }
+          ticks: { font: { size: 10.5, family: 'Schibsted Grotesk' }, color: dark ? '#b3a08a' : '#7d6a57', maxRotation: 0, autoSkipPadding: 16 }
         },
         y: {
-          grid: { color: dark ? 'rgba(210,191,162,0.09)' : 'rgba(139,119,98,0.12)', drawBorder: false },
+          grid: { color: dark ? 'rgba(210,191,162,0.11)' : 'rgba(139,119,98,0.13)', drawBorder: false },
           border: { display: false, dash: [4,4] },
-          ticks: { font: { size: 10, family: 'Schibsted Grotesk' }, color: dark ? '#8b7762' : '#a18c75', padding: 8, callback: v => '$' + v }
+          ticks: { font: { size: 10.5, family: 'Schibsted Grotesk' }, color: dark ? '#b3a08a' : '#7d6a57', padding: 8, callback: v => '$' + v }
         }
       }
     }
