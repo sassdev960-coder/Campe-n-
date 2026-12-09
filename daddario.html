@@ -5,15 +5,29 @@
 <title>DadDario · POS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#1f47f5"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
   darkMode: 'class',
   theme: { extend: {
-    colors: { brand: {
-      50:'#eef4ff',100:'#d9e6ff',200:'#bcd3ff',300:'#8fb6ff',400:'#5b8dff',
-      500:'#3567ff',600:'#1f47f5',700:'#1a36e2',800:'#1b2fb7',900:'#1c2e90'
-    }}
+    colors: {
+      brand: {
+        50:'#eef4ff',100:'#d9e6ff',200:'#bcd3ff',300:'#8fb6ff',400:'#5b8dff',
+        500:'#3567ff',600:'#1f47f5',700:'#1a36e2',800:'#1b2fb7',900:'#1c2e90'
+      },
+      leather: {
+        50:'#faf6f1',100:'#f4eade',200:'#e8d2b3',300:'#d9b485',
+        400:'#c8965f',500:'#b58048',600:'#9d6738',700:'#80512e',
+        800:'#6a432b',900:'#573829'
+      }
+    },
+    fontFamily: {
+      sans: ['Inter','ui-sans-serif','system-ui'],
+      display: ['Fraunces','serif']
+    }
   }}
 }
 </script>
@@ -21,85 +35,200 @@ tailwind.config = {
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  html { -webkit-text-size-adjust: 100%; }
-  body { transition: background-color .25s, color .25s; overscroll-behavior-y: none; }
-  .view { display: none } .view.active { display: block; animation: fadeIn .22s ease both }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px) } to { opacity: 1; transform: none } }
+  html { -webkit-text-size-adjust: 100%; font-family: Inter, ui-sans-serif, system-ui; }
+  body {
+    transition: background-color .3s ease, color .3s ease;
+    background: #faf7f2;
+    color: #1c1917;
+    overscroll-behavior-y: none;
+  }
+  html.dark body { background: #0f0d0b; color: #f5f5f4; }
+
+  .font-display { font-family: 'Fraunces', serif; font-optical-sizing: auto; letter-spacing: -.02em; }
+
+  .view { display: none } .view.active { display: block; animation: fadeIn .28s cubic-bezier(.4,0,.2,1) both }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+
   ::-webkit-scrollbar { width: 6px; height: 6px }
-  ::-webkit-scrollbar-thumb { background: rgba(120,120,120,.3); border-radius: 3px }
+  ::-webkit-scrollbar-thumb { background: rgba(120,113,108,.25); border-radius: 3px }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(120,113,108,.4) }
+
+  /* Labels premium */
+  .lbl {
+    display: block;
+    font-size: .7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #78716c;
+    margin-bottom: .4rem;
+  }
+  html.dark .lbl { color: #a8a29e; }
+
+  /* Inputs */
   .input {
-    width: 100%; border-radius: .6rem; border: 1px solid #e2e8f0;
-    background: #fff; padding: .65rem .75rem; color: inherit; outline: none;
-    transition: box-shadow .15s, border-color .15s;
-    font-size: 16px; /* evita zoom iOS */
+    width: 100%;
+    border-radius: .75rem;
+    border: 1px solid #e7e5e4;
+    background: #fff;
+    padding: .75rem .9rem;
+    color: #1c1917;
+    outline: none;
+    transition: all .18s cubic-bezier(.4,0,.2,1);
+    font-size: 16px;
+    font-weight: 500;
+    -webkit-appearance: none;
   }
-  @media (min-width: 768px){ .input { font-size: .875rem; padding: .5rem .75rem } }
-  .input:focus { border-color:#3567ff; box-shadow: 0 0 0 3px rgba(53,103,255,.15) }
-  html.dark .input { background:#0f172a; border-color:#1e293b; color:#e2e8f0 }
+  .input::placeholder { color: #a8a29e; font-weight: 400; }
+  .input:focus { border-color: #1f47f5; box-shadow: 0 0 0 3px rgba(31,71,245,.10); background: #fff; }
+  .input:hover:not(:focus) { border-color: #d6d3d1; }
+  html.dark .input { background: #1a1715; border-color: #2a2622; color: #f5f5f4; }
+  html.dark .input:hover:not(:focus) { border-color: #3a3633; }
+  html.dark .input:focus { border-color: #5b8dff; box-shadow: 0 0 0 3px rgba(91,141,255,.15); }
+  @media (min-width: 768px){ .input { font-size: .9rem; padding: .65rem .85rem } }
+  .input.has-icon { padding-left: 2.5rem; }
+  textarea.input { resize: none; line-height: 1.5; }
+  select.input { cursor: pointer; padding-right: 2rem;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8a29e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right .85rem center; appearance: none;
+  }
+
+  /* Cards */
   .card {
-    background:#fff; border:1px solid #e2e8f0; border-radius:1rem;
-    box-shadow: 0 1px 2px rgba(0,0,0,.03);
+    background: #fff;
+    border: 1px solid #ece9e4;
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 3px rgba(28,25,23,.04), 0 1px 2px rgba(28,25,23,.02);
+    transition: box-shadow .25s, border-color .25s, transform .2s;
   }
-  html.dark .card { background:#0f172a; border-color:#1e293b }
+  html.dark .card { background: #1a1715; border-color: #262220; }
+
+  .card-hover { cursor: pointer }
+  .card-hover:hover {
+    border-color: #d6d3d1;
+    box-shadow: 0 8px 24px rgba(28,25,23,.08), 0 2px 6px rgba(28,25,23,.04);
+    transform: translateY(-1px);
+  }
+  html.dark .card-hover:hover { border-color: #3a3633; box-shadow: 0 8px 24px rgba(0,0,0,.3) }
+
+  /* Nav desktop */
   .nav-item {
-    display:flex; align-items:center; gap:.75rem; padding:.7rem .8rem;
-    border-radius:.75rem; font-size:.9rem; font-weight:500; color:#475569;
-    cursor:pointer; transition: background .15s, color .15s; min-height:44px;
+    display: flex; align-items: center; gap: .8rem;
+    padding: .75rem .9rem; border-radius: .9rem;
+    font-size: .875rem; font-weight: 500;
+    color: #57534e; cursor: pointer;
+    transition: all .18s cubic-bezier(.4,0,.2,1);
+    min-height: 44px;
   }
-  .nav-item:hover { background:#f1f5f9 }
-  html.dark .nav-item { color:#94a3b8 }
-  html.dark .nav-item:hover { background:#1e293b }
-  .nav-item.active { background:#eef4ff; color:#1a36e2 }
-  html.dark .nav-item.active { background:rgba(26,54,226,.15); color:#8fb6ff }
-  .chart-tab { color:#64748b; transition: all .15s; min-height:32px }
-  .chart-tab.active { background:#fff; color:#1a36e2; box-shadow: 0 1px 2px rgba(0,0,0,.06) }
-  html.dark .chart-tab.active { background:#1e293b; color:#8fb6ff }
-  /* Bottom nav (mobile) */
+  .nav-item:hover { background: #f5f5f4; color: #1c1917; }
+  html.dark .nav-item { color: #a8a29e; }
+  html.dark .nav-item:hover { background: #1a1715; color: #f5f5f4; }
+  .nav-item.active {
+    background: #1f47f5; color: #fff;
+    box-shadow: 0 4px 12px rgba(31,71,245,.25);
+  }
+  html.dark .nav-item.active { background: #1f47f5; color: #fff; }
+
+  /* Bottom nav mobile */
   .bnav-item {
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:.15rem; flex:1; padding:.35rem .1rem; color:#64748b;
-    font-size:.68rem; font-weight:500; transition: color .15s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .15rem; flex: 1; padding: .5rem .15rem;
+    color: #78716c; font-size: .68rem; font-weight: 500;
+    transition: color .18s;
   }
-  .bnav-item.active { color:#1a36e2 }
-  html.dark .bnav-item { color:#94a3b8 }
-  html.dark .bnav-item.active { color:#8fb6ff }
+  .bnav-item.active { color: #1f47f5 }
+  html.dark .bnav-item { color: #a8a29e }
+  html.dark .bnav-item.active { color: #8fb6ff }
+
+  /* Chart tabs */
+  .chart-tab {
+    color: #78716c; transition: all .15s;
+    min-height: 32px; padding: .35rem .85rem;
+    font-size: .75rem; font-weight: 500; border-radius: .5rem;
+    white-space: nowrap;
+  }
+  .chart-tab:hover { color: #1c1917 }
+  .chart-tab.active { background: #fff; color: #1c1917; box-shadow: 0 1px 3px rgba(0,0,0,.08) }
+  html.dark .chart-tab { color: #a8a29e }
+  html.dark .chart-tab:hover { color: #f5f5f4 }
+  html.dark .chart-tab.active { background: #2a2622; color: #f5f5f4 }
+
+  /* Badges */
+  .badge-red { background: #fee2e2; color: #991b1b }
+  .badge-orange { background: #ffedd5; color: #9a3412 }
+  .badge-green { background: #d1fae5; color: #065f46 }
+  .badge-blue { background: #dbeafe; color: #1e40af }
+  .badge-stone { background: #f5f5f4; color: #57534e }
+  html.dark .badge-red { background: rgba(153,27,27,.25); color: #fca5a5 }
+  html.dark .badge-orange { background: rgba(154,52,18,.25); color: #fdba74 }
+  html.dark .badge-green { background: rgba(6,95,70,.25); color: #6ee7b7 }
+  html.dark .badge-blue { background: rgba(30,64,175,.25); color: #93c5fd }
+  html.dark .badge-stone { background: #2a2622; color: #a8a29e }
+
+  /* Modal */
   .modal-overlay { padding-bottom: env(safe-area-inset-bottom) }
-  .scrollbar-thin { scrollbar-width: thin }
-  /* Tabla responsive → scroll horizontal */
-  .tbl-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling: touch }
+  .sheet-handle { width: 40px; height: 4px; background: #d6d3d1; border-radius: 2px; margin: 0 auto }
+  html.dark .sheet-handle { background: #3a3633 }
+
+  /* Table */
+  .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch }
   .tbl-wrap table { min-width: 640px }
+
+  /* Image placeholder */
+  .img-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #faf6f1 0%, #f4eade 100%);
+    color: #c8965f;
+  }
+  html.dark .img-placeholder {
+    background: linear-gradient(135deg, #1a1715 0%, #262220 100%);
+    color: #80512e;
+  }
+
+  /* Toast */
+  @keyframes slideUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+  .toast-anim { animation: slideUp .25s cubic-bezier(.4,0,.2,1) }
+
+  /* Empty state */
+  .empty-icon {
+    width: 56px; height: 56px; border-radius: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    background: #faf6f1; color: #c8965f; margin: 0 auto 1rem;
+  }
+  html.dark .empty-icon { background: #1a1715; color: #80512e }
 </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+<body class="antialiased">
 
 <!-- LOGIN -->
-<div id="login-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-white to-slate-200 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-  <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-6 md:p-8">
-    <div class="flex items-center gap-3 mb-6">
-      <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+<div id="login-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-gradient-to-br from-leather-50 via-white to-stone-100 dark:from-stone-950 dark:via-stone-900 dark:to-stone-950"></div>
+  <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-stone-900 shadow-2xl border border-stone-200/60 dark:border-stone-800 p-8">
+    <div class="flex items-center gap-3 mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-600/30">
         <i data-lucide="store" class="w-6 h-6"></i>
       </div>
       <div>
-        <h1 class="text-xl font-bold">DadDario</h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Gestión de ventas</p>
+        <h1 class="font-display text-2xl font-bold leading-none">DadDario</h1>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Gestión de marroquinería</p>
       </div>
     </div>
-    <form id="login-form" class="space-y-3">
+    <form id="login-form" class="space-y-4">
       <div>
-        <label class="text-sm font-medium block mb-1">Email</label>
-        <input id="login-email" type="email" required class="input"/>
+        <label class="lbl" for="login-email">Correo electrónico</label>
+        <input id="login-email" type="email" required class="input" placeholder="tu@correo.com"/>
       </div>
       <div>
-        <label class="text-sm font-medium block mb-1">Contraseña</label>
-        <input id="login-pass" type="password" required minlength="6" class="input"/>
+        <label class="lbl" for="login-pass">Contraseña</label>
+        <input id="login-pass" type="password" required minlength="6" class="input" placeholder="Mínimo 6 caracteres"/>
       </div>
-      <div id="login-error" class="hidden text-sm text-red-600 dark:text-red-400"></div>
-      <div class="flex gap-2">
-        <button type="submit" class="flex-1 rounded-lg bg-brand-600 text-white px-4 py-3 text-sm font-medium hover:bg-brand-700">Entrar</button>
-        <button type="button" id="signup-btn" class="rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Crear cuenta</button>
+      <div id="login-error" class="hidden text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 rounded-lg px-3 py-2"></div>
+      <div class="flex gap-2 pt-2">
+        <button type="submit" class="flex-1 rounded-xl bg-brand-600 text-white px-4 py-3 text-sm font-semibold hover:bg-brand-700 transition shadow-lg shadow-brand-600/25">Entrar</button>
+        <button type="button" id="signup-btn" class="rounded-xl border border-stone-200 dark:border-stone-700 px-4 py-3 text-sm font-medium hover:bg-stone-50 dark:hover:bg-stone-800 transition">Crear cuenta</button>
       </div>
     </form>
-    <button type="button" id="theme-toggle-login" class="mt-5 text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 flex items-center gap-1">
+    <button type="button" id="theme-toggle-login" class="mt-6 text-xs text-stone-500 hover:text-stone-700 dark:hover:text-stone-300 flex items-center gap-1.5 transition">
       <i data-lucide="sun-moon" class="w-4 h-4"></i> Cambiar tema
     </button>
   </div>
@@ -108,14 +237,14 @@ tailwind.config = {
 <!-- APP -->
 <div id="app" class="hidden min-h-screen">
   <!-- Sidebar desktop -->
-  <aside class="hidden md:flex fixed inset-y-0 left-0 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex-col z-40">
-    <div class="p-5 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800">
-      <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+  <aside class="hidden md:flex fixed inset-y-0 left-0 w-64 bg-white dark:bg-stone-900 border-r border-stone-200/60 dark:border-stone-800 flex-col z-40">
+    <div class="p-6 flex items-center gap-3 border-b border-stone-200/60 dark:border-stone-800">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-600/25">
         <i data-lucide="store" class="w-5 h-5"></i>
       </div>
       <div>
-        <div class="font-bold leading-tight">DadDario</div>
-        <div class="text-xs text-slate-500 dark:text-slate-400">POS</div>
+        <div class="font-display font-bold text-lg leading-none">DadDario</div>
+        <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-0.5">POS · Marroquinería</div>
       </div>
     </div>
     <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
@@ -127,49 +256,76 @@ tailwind.config = {
       <div class="nav-item" data-view="debts"><i data-lucide="hand-coins" class="w-5 h-5"></i>Deudas</div>
       <div class="nav-item" data-view="movements"><i data-lucide="arrow-left-right" class="w-5 h-5"></i>Movimientos</div>
     </nav>
-    <div class="p-3 border-t border-slate-200 dark:border-slate-800">
+    <div class="p-3 border-t border-stone-200/60 dark:border-stone-800">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-semibold"><span id="user-initial">?</span></div>
-          <div class="text-xs truncate" id="user-email">...</div>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-leather-300 to-leather-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">
+            <span id="user-initial">?</span>
+          </div>
+          <div class="text-xs truncate text-stone-600 dark:text-stone-300" id="user-email">...</div>
         </div>
-        <button id="logout-btn" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" title="Cerrar sesión"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+        <button id="logout-btn" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition" title="Cerrar sesión">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
       </div>
     </div>
   </aside>
 
-  <main class="md:ml-64 pb-20 md:pb-6">
-    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-      <div class="px-4 md:px-6 py-3 flex items-center justify-between">
-        <h2 id="view-title" class="text-base md:text-lg font-semibold">Dashboard</h2>
-        <button id="theme-toggle" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" title="Tema"><i data-lucide="sun-moon" class="w-5 h-5"></i></button>
+  <main class="md:ml-64 pb-24 md:pb-6">
+    <header class="sticky top-0 z-30 bg-[#faf7f2]/85 dark:bg-[#0f0d0b]/85 backdrop-blur-xl border-b border-stone-200/60 dark:border-stone-800/60">
+      <div class="px-4 md:px-8 py-3.5 flex items-center justify-between">
+        <h2 id="view-title" class="font-display text-lg md:text-2xl font-semibold tracking-tight">Dashboard</h2>
+        <button id="theme-toggle" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 transition" title="Cambiar tema">
+          <i data-lucide="sun-moon" class="w-5 h-5"></i>
+        </button>
       </div>
     </header>
-    <div class="p-4 md:p-6">
+    <div class="p-4 md:p-8">
 
       <!-- DASHBOARD -->
       <section id="view-dashboard" class="view active space-y-4 md:space-y-6">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          <div class="card p-4 md:p-5"><div class="text-[11px] md:text-xs uppercase text-slate-500">Ventas hoy</div><div class="text-lg md:text-2xl font-bold mt-1" id="stat-sales-today">—</div></div>
-          <div class="card p-4 md:p-5"><div class="text-[11px] md:text-xs uppercase text-slate-500">Ganancia hoy</div><div class="text-lg md:text-2xl font-bold mt-1" id="stat-profit-today">—</div></div>
-          <div class="card p-4 md:p-5"><div class="text-[11px] md:text-xs uppercase text-slate-500">Productos</div><div class="text-lg md:text-2xl font-bold mt-1" id="stat-products">—</div></div>
-          <div class="card p-4 md:p-5"><div class="text-[11px] md:text-xs uppercase text-slate-500">Stock bajo</div><div class="text-lg md:text-2xl font-bold mt-1 text-red-600" id="stat-lowstock">—</div></div>
-        </div>
-        <div class="card p-4 md:p-5">
-          <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-            <div>
-              <div class="font-semibold text-sm md:text-base">Movimiento de ventas</div>
-              <div class="text-xs text-slate-500">Filtra por periodo</div>
+          <div class="card p-4 md:p-5">
+            <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5 text-brand-600"></i> Ventas hoy
             </div>
-            <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-1 bg-slate-50 dark:bg-slate-900 overflow-x-auto">
-              <button data-chart="hour" class="chart-tab px-2 md:px-3 py-1 text-xs rounded-md">Hora</button>
-              <button data-chart="day" class="chart-tab px-2 md:px-3 py-1 text-xs rounded-md active">Día</button>
-              <button data-chart="week" class="chart-tab px-2 md:px-3 py-1 text-xs rounded-md">Semana</button>
-              <button data-chart="month" class="chart-tab px-2 md:px-3 py-1 text-xs rounded-md">Mes</button>
-              <button data-chart="year" class="chart-tab px-2 md:px-3 py-1 text-xs rounded-md">Año</button>
+            <div class="font-display text-xl md:text-3xl font-semibold mt-2 tracking-tight" id="stat-sales-today">—</div>
+          </div>
+          <div class="card p-4 md:p-5">
+            <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-leather-500"></i> Ganancia hoy
+            </div>
+            <div class="font-display text-xl md:text-3xl font-semibold mt-2 tracking-tight" id="stat-profit-today">—</div>
+          </div>
+          <div class="card p-4 md:p-5">
+            <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+              <i data-lucide="package" class="w-3.5 h-3.5 text-stone-400"></i> Productos
+            </div>
+            <div class="font-display text-xl md:text-3xl font-semibold mt-2 tracking-tight" id="stat-products">—</div>
+          </div>
+          <div class="card p-4 md:p-5">
+            <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-red-500"></i> Stock bajo
+            </div>
+            <div class="font-display text-xl md:text-3xl font-semibold mt-2 tracking-tight text-red-600" id="stat-lowstock">—</div>
+          </div>
+        </div>
+
+        <div class="card p-5 md:p-6">
+          <div class="flex items-start justify-between mb-4 flex-wrap gap-3">
+            <div>
+              <h3 class="font-display text-base md:text-lg font-semibold tracking-tight">Movimiento de ventas</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Ingresos y ganancia por periodo</p>
+            </div>
+            <div class="inline-flex rounded-xl border border-stone-200 dark:border-stone-800 p-1 bg-stone-50 dark:bg-stone-950/50 overflow-x-auto">
+              <button data-chart="hour" class="chart-tab">Hora</button>
+              <button data-chart="day" class="chart-tab active">Día</button>
+              <button data-chart="week" class="chart-tab">Semana</button>
+              <button data-chart="month" class="chart-tab">Mes</button>
+              <button data-chart="year" class="chart-tab">Año</button>
             </div>
           </div>
-          <div class="h-60 md:h-72"><canvas id="chart-main"></canvas></div>
+          <div class="h-64 md:h-80"><canvas id="chart-main"></canvas></div>
         </div>
       </section>
 
@@ -177,28 +333,39 @@ tailwind.config = {
       <section id="view-sale" class="view">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
           <div class="lg:col-span-2 card p-4 md:p-5">
-            <input id="sale-search" placeholder="Buscar producto..." class="input mb-3"/>
-            <div id="sale-product-grid" class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3 md:max-h-[60vh] md:overflow-y-auto"></div>
+            <div class="relative mb-3">
+              <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400"></i>
+              <input id="sale-search" placeholder="Buscar producto por nombre o SKU..." class="input has-icon"/>
+            </div>
+            <div id="sale-product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 md:gap-3 md:max-h-[65vh] md:overflow-y-auto"></div>
           </div>
-          <div id="cart-container" class="card p-4 md:p-5 space-y-3 md:space-y-4">
+          <div id="cart-container" class="card p-4 md:p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <div class="font-semibold">Carrito</div>
-              <button id="clear-cart" class="text-xs text-red-500 hover:underline">Limpiar</button>
+              <h3 class="font-display text-base font-semibold tracking-tight">Carrito</h3>
+              <button id="clear-cart" class="text-xs text-red-500 hover:text-red-600 font-medium">Limpiar</button>
             </div>
             <div id="cart-items" class="space-y-2 max-h-64 overflow-y-auto"></div>
-            <div class="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-1">
-              <div class="flex justify-between text-sm"><span class="text-slate-500">Subtotal</span><span id="cart-subtotal">$0</span></div>
-              <div class="flex justify-between text-lg font-bold"><span>Total</span><span id="cart-total">$0</span></div>
+            <div class="border-t border-stone-200/60 dark:border-stone-800 pt-3 space-y-1.5">
+              <div class="flex justify-between text-sm text-stone-500"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+              <div class="flex justify-between items-baseline font-display"><span class="text-base font-semibold">Total</span><span class="text-xl font-bold" id="cart-total">$0</span></div>
             </div>
-            <input id="sale-customer" placeholder="Cliente (opcional)" class="input"/>
-            <input id="sale-date" type="datetime-local" class="input"/>
             <div>
-              <div class="text-sm font-medium mb-2">Pagos</div>
-              <div id="payments-list" class="space-y-2"></div>
-              <button id="add-payment" class="mt-2 text-sm text-brand-600 hover:underline flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i> Agregar pago</button>
+              <label class="lbl" for="sale-customer">Cliente (opcional)</label>
+              <input id="sale-customer" placeholder="Nombre del cliente" class="input"/>
             </div>
-            <div id="payment-summary" class="text-sm space-y-1 border-t border-slate-200 dark:border-slate-800 pt-3"></div>
-            <button id="submit-sale" class="w-full rounded-lg bg-brand-600 text-white px-4 py-3 text-sm font-semibold hover:bg-brand-700 disabled:opacity-50">Registrar venta</button>
+            <div>
+              <label class="lbl" for="sale-date">Fecha de venta</label>
+              <input id="sale-date" type="datetime-local" class="input"/>
+            </div>
+            <div>
+              <div class="lbl mb-2">Métodos de pago</div>
+              <div id="payments-list" class="space-y-2"></div>
+              <button id="add-payment" class="mt-2 text-sm text-brand-600 hover:text-brand-700 font-medium flex items-center gap-1 transition">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> Agregar otro pago
+              </button>
+            </div>
+            <div id="payment-summary" class="text-sm space-y-1.5 border-t border-stone-200/60 dark:border-stone-800 pt-3"></div>
+            <button id="submit-sale" class="w-full rounded-xl bg-brand-600 text-white px-4 py-3.5 text-sm font-semibold hover:bg-brand-700 disabled:opacity-50 transition shadow-lg shadow-brand-600/20">Registrar venta</button>
           </div>
         </div>
       </section>
@@ -207,7 +374,7 @@ tailwind.config = {
       <section id="view-history" class="view">
         <div class="card overflow-hidden"><div class="tbl-wrap">
           <table class="w-full text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500">
+            <thead class="bg-stone-50 dark:bg-stone-950/50 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
               <tr>
                 <th class="text-left px-3 md:px-4 py-3">#</th>
                 <th class="text-left px-3 md:px-4 py-3">Fecha</th>
@@ -224,29 +391,37 @@ tailwind.config = {
       </section>
 
       <!-- PRODUCTS -->
-      <section id="view-products" class="view space-y-3">
+      <section id="view-products" class="view space-y-4">
         <div class="flex items-center gap-2 flex-wrap">
-          <input id="product-search" placeholder="Buscar..." class="input flex-1 min-w-[140px]"/>
-          <label class="flex items-center gap-2 text-xs md:text-sm text-slate-600 dark:text-slate-400 select-none">
+          <div class="relative flex-1 min-w-[160px]">
+            <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400"></i>
+            <input id="product-search" placeholder="Buscar producto..." class="input has-icon"/>
+          </div>
+          <label class="flex items-center gap-2 text-xs md:text-sm text-stone-600 dark:text-stone-400 select-none cursor-pointer px-3 py-2.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 transition">
             <input id="show-inactive" type="checkbox" class="w-4 h-4 accent-brand-600"/>
             Inactivos
           </label>
-          <button id="new-product-btn" class="rounded-lg bg-brand-600 text-white px-3 md:px-4 py-2.5 text-sm font-medium hover:bg-brand-700 flex items-center gap-1">
-            <i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">Nuevo</span>
+          <button id="new-product-btn" class="rounded-xl bg-brand-600 text-white px-4 py-2.5 text-sm font-semibold hover:bg-brand-700 transition flex items-center gap-1.5 shadow-lg shadow-brand-600/20">
+            <i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">Nuevo producto</span>
           </button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4" id="product-grid"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4" id="product-grid"></div>
       </section>
 
       <!-- PURCHASES -->
-      <section id="view-purchases" class="view space-y-3">
+      <section id="view-purchases" class="view space-y-4">
         <div class="flex items-center justify-between">
-          <div class="font-semibold">Compras</div>
-          <button id="new-purchase-btn" class="rounded-lg bg-brand-600 text-white px-3 md:px-4 py-2.5 text-sm font-medium hover:bg-brand-700 flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i> Nueva</button>
+          <div>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Compras</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Registro de entradas a proveedores</p>
+          </div>
+          <button id="new-purchase-btn" class="rounded-xl bg-brand-600 text-white px-4 py-2.5 text-sm font-semibold hover:bg-brand-700 transition flex items-center gap-1.5 shadow-lg shadow-brand-600/20">
+            <i data-lucide="plus" class="w-4 h-4"></i> Nueva compra
+          </button>
         </div>
         <div class="card overflow-hidden"><div class="tbl-wrap">
           <table class="w-full text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500">
+            <thead class="bg-stone-50 dark:bg-stone-950/50 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
               <tr><th class="text-left px-3 md:px-4 py-3">#</th><th class="text-left px-3 md:px-4 py-3">Fecha</th><th class="text-left px-3 md:px-4 py-3">Proveedor</th><th class="text-right px-3 md:px-4 py-3">Total</th><th class="text-right px-3 md:px-4 py-3">Pagado</th><th class="text-left px-3 md:px-4 py-3">Estado</th></tr>
             </thead>
             <tbody id="purchases-body"></tbody>
@@ -255,10 +430,14 @@ tailwind.config = {
       </section>
 
       <!-- DEBTS -->
-      <section id="view-debts" class="view">
+      <section id="view-debts" class="view space-y-4">
+        <div>
+          <h3 class="font-display text-lg font-semibold tracking-tight">Deudas</h3>
+          <p class="text-xs text-stone-500 mt-0.5">Cuentas por cobrar y por pagar</p>
+        </div>
         <div class="card overflow-hidden"><div class="tbl-wrap">
           <table class="w-full text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500">
+            <thead class="bg-stone-50 dark:bg-stone-950/50 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
               <tr><th class="text-left px-3 md:px-4 py-3">Tipo</th><th class="text-left px-3 md:px-4 py-3">Nombre</th><th class="text-right px-3 md:px-4 py-3">Total</th><th class="text-right px-3 md:px-4 py-3">Pagado</th><th class="text-right px-3 md:px-4 py-3">Pendiente</th><th class="text-left px-3 md:px-4 py-3">Estado</th><th class="text-right px-3 md:px-4 py-3">Acción</th></tr>
             </thead>
             <tbody id="debts-body"></tbody>
@@ -267,10 +446,14 @@ tailwind.config = {
       </section>
 
       <!-- MOVEMENTS -->
-      <section id="view-movements" class="view">
+      <section id="view-movements" class="view space-y-4">
+        <div>
+          <h3 class="font-display text-lg font-semibold tracking-tight">Movimientos de inventario</h3>
+          <p class="text-xs text-stone-500 mt-0.5">Historial de entradas y salidas</p>
+        </div>
         <div class="card overflow-hidden"><div class="tbl-wrap">
           <table class="w-full text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500">
+            <thead class="bg-stone-50 dark:bg-stone-950/50 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
               <tr><th class="text-left px-3 md:px-4 py-3">Fecha</th><th class="text-left px-3 md:px-4 py-3">Producto</th><th class="text-left px-3 md:px-4 py-3">Tipo</th><th class="text-right px-3 md:px-4 py-3">Cant.</th></tr>
             </thead>
             <tbody id="movements-body"></tbody>
@@ -280,8 +463,8 @@ tailwind.config = {
     </div>
   </main>
 
-  <!-- Bottom nav (mobile) -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex" style="padding-bottom: env(safe-area-inset-bottom)">
+  <!-- Bottom nav mobile -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur-xl border-t border-stone-200/60 dark:border-stone-800 flex" style="padding-bottom: env(safe-area-inset-bottom)">
     <button class="bnav-item active" data-view="dashboard"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Inicio</span></button>
     <button class="bnav-item" data-view="sale"><i data-lucide="shopping-cart" class="w-5 h-5"></i><span>Vender</span></button>
     <button class="bnav-item" data-view="products"><i data-lucide="package" class="w-5 h-5"></i><span>Productos</span></button>
@@ -289,17 +472,17 @@ tailwind.config = {
     <button class="bnav-item" id="more-btn"><i data-lucide="menu" class="w-5 h-5"></i><span>Más</span></button>
   </nav>
 
-  <!-- FAB carrito (mobile, solo en sale) -->
-  <button id="mobile-cart-fab" class="md:hidden fixed bottom-24 right-4 z-30 bg-brand-600 text-white rounded-full p-4 shadow-xl hidden">
+  <!-- FAB carrito -->
+  <button id="mobile-cart-fab" class="md:hidden fixed bottom-24 right-4 z-30 bg-brand-600 text-white rounded-full p-4 shadow-2xl shadow-brand-600/40 hidden transition hover:scale-105">
     <i data-lucide="shopping-cart" class="w-6 h-6"></i>
-    <span id="mobile-cart-count" class="absolute -top-1 -right-1 bg-red-500 rounded-full w-6 h-6 text-xs flex items-center justify-center font-bold">0</span>
+    <span id="mobile-cart-count" class="absolute -top-1 -right-1 bg-red-500 rounded-full w-6 h-6 text-xs flex items-center justify-center font-bold shadow">0</span>
   </button>
 
-  <!-- Sheet "Más" (mobile) -->
+  <!-- Sheet Más -->
   <div id="more-sheet" class="md:hidden fixed inset-0 z-50 hidden">
     <div class="absolute inset-0 bg-black/50" onclick="toggleMoreSheet(false)"></div>
-    <div class="absolute bottom-0 left-0 right-0 bg-white dark:bg-slate-900 rounded-t-2xl p-3 space-y-1 shadow-2xl" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
-      <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-3"></div>
+    <div class="absolute bottom-0 left-0 right-0 bg-white dark:bg-stone-900 rounded-t-3xl p-4 space-y-1 shadow-2xl" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+      <div class="sheet-handle mb-3"></div>
       <div class="nav-item" data-view="debts"><i data-lucide="hand-coins" class="w-5 h-5"></i>Deudas</div>
       <div class="nav-item" data-view="history"><i data-lucide="receipt" class="w-5 h-5"></i>Historial ventas</div>
       <div class="nav-item" data-view="movements"><i data-lucide="arrow-left-right" class="w-5 h-5"></i>Movimientos</div>
@@ -310,37 +493,62 @@ tailwind.config = {
 
 <!-- MODAL PRODUCTO -->
 <div id="modal-product" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
-  <div class="w-full md:max-w-lg h-full md:h-auto md:max-h-[90vh] rounded-none md:rounded-2xl bg-white dark:bg-slate-900 flex flex-col shadow-xl">
-    <div class="p-4 md:p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-      <h3 id="product-modal-title" class="text-lg font-semibold">Nuevo producto</h3>
-      <button data-close="modal-product" class="p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <div class="w-full md:max-w-lg h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl bg-white dark:bg-stone-900 flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 id="product-modal-title" class="font-display text-xl font-semibold tracking-tight">Nuevo producto</h3>
+      <button data-close="modal-product" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <form id="product-form" class="flex-1 flex flex-col min-h-0">
-      <div class="p-4 md:p-6 space-y-3 overflow-y-auto flex-1">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
         <input type="hidden" id="pf-id"/>
-        <div class="grid grid-cols-2 gap-3">
-          <input id="pf-sku" required placeholder="SKU" class="input"/>
-          <input id="pf-category" placeholder="Categoría" class="input"/>
-        </div>
-        <input id="pf-name" required placeholder="Nombre" class="input"/>
-        <textarea id="pf-desc" placeholder="Descripción" class="input" rows="2"></textarea>
-        <div class="grid grid-cols-2 gap-3">
-          <input id="pf-cost" required type="number" step="0.01" min="0" placeholder="Costo" class="input"/>
-          <input id="pf-price" required type="number" step="0.01" min="0" placeholder="Precio venta" class="input"/>
+        <div>
+          <label class="lbl" for="pf-name">Nombre del producto *</label>
+          <input id="pf-name" required placeholder="Ej. Billetera cuero marrón" class="input"/>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <input id="pf-stock" required type="number" min="0" placeholder="Stock" class="input"/>
-          <input id="pf-minstock" required type="number" min="0" value="10" placeholder="Stock mínimo" class="input"/>
+          <div>
+            <label class="lbl" for="pf-sku">Código SKU *</label>
+            <input id="pf-sku" required placeholder="Ej. BIL-001" class="input"/>
+          </div>
+          <div>
+            <label class="lbl" for="pf-category">Categoría</label>
+            <input id="pf-category" placeholder="Ej. Billeteras" class="input"/>
+          </div>
         </div>
         <div>
-          <label class="text-xs text-slate-500 block mb-1">Foto</label>
-          <div id="pf-image-current" class="hidden mb-2 relative inline-block"></div>
-          <input id="pf-image" type="file" accept="image/*" class="input"/>
+          <label class="lbl" for="pf-desc">Descripción</label>
+          <textarea id="pf-desc" placeholder="Detalles, materiales, medidas..." class="input" rows="2"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="pf-cost">Costo unitario *</label>
+            <input id="pf-cost" required type="number" step="0.01" min="0" placeholder="0.00" class="input"/>
+          </div>
+          <div>
+            <label class="lbl" for="pf-price">Precio de venta *</label>
+            <input id="pf-price" required type="number" step="0.01" min="0" placeholder="0.00" class="input"/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="pf-stock">Stock actual *</label>
+            <input id="pf-stock" required type="number" min="0" placeholder="0" class="input"/>
+          </div>
+          <div>
+            <label class="lbl" for="pf-minstock">Stock mínimo *</label>
+            <input id="pf-minstock" required type="number" min="0" value="10" placeholder="10" class="input"/>
+          </div>
+        </div>
+        <div>
+          <label class="lbl" for="pf-image">Fotografía del producto</label>
+          <div id="pf-image-current" class="hidden mb-3 relative inline-block"></div>
+          <input id="pf-image" type="file" accept="image/*" class="input file:mr-3 file:rounded-lg file:border-0 file:bg-brand-600 file:text-white file:px-3 file:py-1.5 file:text-xs file:font-semibold hover:file:bg-brand-700 file:transition cursor-pointer"/>
+          <p class="text-xs text-stone-500 mt-1.5">JPG, PNG o WebP · máx 5 MB</p>
         </div>
       </div>
-      <div class="p-4 md:p-6 border-t border-slate-200 dark:border-slate-800 flex gap-2" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
-        <button type="button" data-close="modal-product" class="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-medium">Cancelar</button>
-        <button type="submit" class="flex-1 rounded-lg bg-brand-600 text-white px-4 py-3 text-sm font-medium">Guardar</button>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex gap-2 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="button" data-close="modal-product" class="flex-1 rounded-xl border border-stone-200 dark:border-stone-700 px-4 py-3 text-sm font-medium hover:bg-stone-50 dark:hover:bg-stone-800 transition">Cancelar</button>
+        <button type="submit" class="flex-1 rounded-xl bg-brand-600 text-white px-4 py-3 text-sm font-semibold hover:bg-brand-700 transition shadow-lg shadow-brand-600/20">Guardar producto</button>
       </div>
     </form>
   </div>
@@ -348,39 +556,63 @@ tailwind.config = {
 
 <!-- MODAL COMPRA -->
 <div id="modal-purchase" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
-  <div class="w-full md:max-w-2xl h-full md:h-auto md:max-h-[90vh] rounded-none md:rounded-2xl bg-white dark:bg-slate-900 flex flex-col shadow-xl">
-    <div class="p-4 md:p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-      <h3 class="text-lg font-semibold">Nueva compra</h3>
-      <button data-close="modal-purchase" class="p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <div class="w-full md:max-w-2xl h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl bg-white dark:bg-stone-900 flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 class="font-display text-xl font-semibold tracking-tight">Nueva compra</h3>
+      <button data-close="modal-purchase" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <form id="purchase-form" class="flex-1 flex flex-col min-h-0">
-      <div class="p-4 md:p-6 space-y-3 overflow-y-auto flex-1">
-        <input id="pur-supplier" placeholder="Proveedor" class="input"/>
-        <select id="pur-product" class="input"></select>
-        <div class="grid grid-cols-3 gap-2">
-          <input id="pur-qty" type="number" min="1" value="1" class="input" placeholder="Cant."/>
-          <input id="pur-cost" type="number" min="0" step="0.01" class="input" placeholder="Costo"/>
-          <button type="button" id="pur-add" class="rounded-lg bg-slate-800 text-white px-3 py-2 text-sm">+</button>
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
+        <div>
+          <label class="lbl" for="pur-supplier">Proveedor</label>
+          <input id="pur-supplier" placeholder="Nombre del proveedor" class="input"/>
         </div>
-        <div id="pur-items" class="space-y-1 text-sm"></div>
-        <div class="text-right font-semibold">Total: <span id="pur-total">$0</span></div>
-        <div class="grid grid-cols-2 gap-2 items-end">
+        <div>
+          <label class="lbl" for="pur-product">Producto</label>
+          <select id="pur-product" class="input"></select>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
           <div>
-            <label class="text-xs text-slate-500 block mb-1">Pagado ahora</label>
+            <label class="lbl" for="pur-qty">Cantidad</label>
+            <input id="pur-qty" type="number" min="1" value="1" class="input"/>
+          </div>
+          <div>
+            <label class="lbl" for="pur-cost">Costo unit.</label>
+            <input id="pur-cost" type="number" min="0" step="0.01" class="input" placeholder="0.00"/>
+          </div>
+          <div class="flex items-end">
+            <button type="button" id="pur-add" class="w-full rounded-xl bg-stone-800 dark:bg-stone-700 text-white px-3 py-2.5 text-sm font-medium hover:bg-stone-700 dark:hover:bg-stone-600 transition h-[42px] md:h-[38px]">Agregar</button>
+          </div>
+        </div>
+        <div id="pur-items" class="space-y-2 text-sm bg-stone-50 dark:bg-stone-950/50 rounded-xl p-3 empty:hidden"></div>
+        <div class="flex justify-between items-baseline font-display">
+          <span class="text-sm font-medium text-stone-600 dark:text-stone-400">Total de la compra</span>
+          <span class="text-xl font-bold" id="pur-total">$0</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="pur-paid">Pagado ahora</label>
             <input id="pur-paid" type="number" min="0" step="0.01" value="0" class="input"/>
           </div>
-          <button type="button" id="pur-pay-all" class="rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-3 text-sm">Pagar todo</button>
+          <div class="flex items-end">
+            <button type="button" id="pur-pay-all" class="w-full rounded-xl border-2 border-stone-200 dark:border-stone-700 px-3 py-2.5 text-sm font-medium hover:bg-stone-50 dark:hover:bg-stone-800 transition h-[42px] md:h-[38px]">Pagar todo</button>
+          </div>
         </div>
-        <select id="pur-method" class="input">
-          <option value="cash">Efectivo</option>
-          <option value="qr">QR</option>
-          <option value="transfer">Transferencia</option>
-          <option value="card">Tarjeta</option>
-        </select>
-        <p class="text-xs text-slate-500">Si el monto pagado es menor al total, se creará una <b>deuda por pagar</b> al proveedor.</p>
+        <div>
+          <label class="lbl" for="pur-method">Método de pago</label>
+          <select id="pur-method" class="input">
+            <option value="cash">Efectivo</option>
+            <option value="qr">QR</option>
+            <option value="transfer">Transferencia</option>
+            <option value="card">Tarjeta</option>
+          </select>
+        </div>
+        <p class="text-xs text-stone-500 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2.5">
+          💡 Si pagas menos del total, se creará automáticamente una <b>deuda por pagar</b> al proveedor.
+        </p>
       </div>
-      <div class="p-4 md:p-6 border-t border-slate-200 dark:border-slate-800" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
-        <button type="submit" class="w-full rounded-lg bg-brand-600 text-white px-4 py-3 text-sm font-medium">Registrar compra</button>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="submit" class="w-full rounded-xl bg-brand-600 text-white px-4 py-3.5 text-sm font-semibold hover:bg-brand-700 transition shadow-lg shadow-brand-600/20">Registrar compra</button>
       </div>
     </form>
   </div>
@@ -388,33 +620,39 @@ tailwind.config = {
 
 <!-- MODAL DEUDA -->
 <div id="modal-debt" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
-  <div class="w-full md:max-w-sm h-full md:h-auto rounded-none md:rounded-2xl bg-white dark:bg-slate-900 flex flex-col shadow-xl">
-    <div class="p-4 md:p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-      <h3 class="text-lg font-semibold">Registrar pago</h3>
-      <button data-close="modal-debt" class="p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <div class="w-full md:max-w-sm h-full md:h-auto rounded-none md:rounded-3xl bg-white dark:bg-stone-900 flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 class="font-display text-xl font-semibold tracking-tight">Registrar pago</h3>
+      <button data-close="modal-debt" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <form id="debt-form" class="flex-1 flex flex-col min-h-0">
-      <div class="p-4 md:p-6 space-y-3 overflow-y-auto flex-1">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
         <input type="hidden" id="debt-id"/>
-        <div id="debt-info" class="text-sm text-slate-500"></div>
-        <input id="debt-amount" type="number" min="0.01" step="0.01" required class="input" placeholder="Monto"/>
-        <select id="debt-method" class="input">
-          <option value="cash">Efectivo</option>
-          <option value="qr">QR</option>
-          <option value="card">Tarjeta</option>
-          <option value="transfer">Transferencia</option>
-        </select>
+        <div id="debt-info" class="text-sm text-stone-600 dark:text-stone-400 bg-stone-50 dark:bg-stone-950/50 rounded-xl px-3 py-2.5"></div>
+        <div>
+          <label class="lbl" for="debt-amount">Monto a pagar *</label>
+          <input id="debt-amount" type="number" min="0.01" step="0.01" required class="input" placeholder="0.00"/>
+        </div>
+        <div>
+          <label class="lbl" for="debt-method">Método de pago</label>
+          <select id="debt-method" class="input">
+            <option value="cash">Efectivo</option>
+            <option value="qr">QR</option>
+            <option value="card">Tarjeta</option>
+            <option value="transfer">Transferencia</option>
+          </select>
+        </div>
       </div>
-      <div class="p-4 md:p-6 border-t border-slate-200 dark:border-slate-800 flex gap-2" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
-        <button type="button" data-close="modal-debt" class="flex-1 rounded-lg border px-3 py-3 text-sm">Cancelar</button>
-        <button type="submit" class="flex-1 rounded-lg bg-brand-600 text-white px-3 py-3 text-sm font-medium">Guardar</button>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex gap-2 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="button" data-close="modal-debt" class="flex-1 rounded-xl border border-stone-200 dark:border-stone-700 px-3 py-3 text-sm font-medium hover:bg-stone-50 dark:hover:bg-stone-800 transition">Cancelar</button>
+        <button type="submit" class="flex-1 rounded-xl bg-brand-600 text-white px-3 py-3 text-sm font-semibold hover:bg-brand-700 transition shadow-lg shadow-brand-600/20">Guardar pago</button>
       </div>
     </form>
   </div>
 </div>
 
 <!-- TOAST -->
-<div id="toast" class="fixed bottom-24 md:bottom-6 right-4 left-4 md:left-auto md:right-6 z-50 hidden rounded-lg px-4 py-3 text-sm shadow-lg text-white"></div>
+<div id="toast" class="fixed bottom-24 md:bottom-6 right-4 left-4 md:left-auto md:right-6 z-50 hidden rounded-xl px-4 py-3 text-sm shadow-2xl text-white"></div>
 
 <script>
 const SUPABASE_URL = 'https://fegscrhtxueduciregvg.supabase.co'
@@ -434,10 +672,12 @@ const $ = (s,c=document)=>c.querySelector(s)
 const $$ = (s,c=document)=>[...c.querySelectorAll(s)]
 const fmt = n => '$' + Number(n||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})
 const icons = ()=>{ if(window.lucide) lucide.createIcons() }
+const isDark = ()=> document.documentElement.classList.contains('dark')
+
 function toast(msg, type='info'){
   const el = $('#toast')
   el.textContent = msg
-  el.className = `fixed bottom-24 md:bottom-6 right-4 left-4 md:left-auto md:right-6 z-50 rounded-lg px-4 py-3 text-sm shadow-lg text-white ${type==='error'?'bg-red-600':'bg-slate-900 dark:bg-slate-800'}`
+  el.className = `toast-anim fixed bottom-24 md:bottom-6 right-4 left-4 md:left-auto md:right-6 z-50 rounded-xl px-4 py-3 text-sm shadow-2xl text-white ${type==='error'?'bg-red-600':'bg-stone-900 dark:bg-stone-800'}`
   el.classList.remove('hidden')
   clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.add('hidden'),3200)
 }
@@ -450,7 +690,11 @@ function applyTheme(){
   if(p==='dark' || (!p && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
   else document.documentElement.classList.remove('dark')
 }
-function toggleTheme(){ const d = document.documentElement.classList.toggle('dark'); localStorage.setItem('theme', d?'dark':'light') }
+function toggleTheme(){
+  const d = document.documentElement.classList.toggle('dark')
+  localStorage.setItem('theme', d?'dark':'light')
+  if(state.view==='dashboard' && state.chart) renderChart()
+}
 applyTheme()
 $('#theme-toggle').addEventListener('click', toggleTheme)
 $('#theme-toggle-login').addEventListener('click', toggleTheme)
@@ -549,13 +793,70 @@ async function renderChart(){
   const sales = (data||[]).map(r=>Number(r.total_sales))
   const profit = (data||[]).map(r=>Number(r.total_profit))
   if(state.chart) state.chart.destroy()
-  state.chart = new Chart($('#chart-main').getContext('2d'), {
-    type:'line',
-    data:{ labels, datasets:[
-      { label:'Ventas', data:sales, borderColor:'#3567ff', backgroundColor:'rgba(53,103,255,.12)', fill:true, tension:.35, pointRadius:2 },
-      { label:'Ganancia', data:profit, borderColor:'#10b981', backgroundColor:'rgba(16,185,129,.12)', fill:true, tension:.35, pointRadius:2 }
+
+  const ctx = $('#chart-main').getContext('2d')
+  const gSales = ctx.createLinearGradient(0,0,0,320)
+  gSales.addColorStop(0, 'rgba(31,71,245,0.20)')
+  gSales.addColorStop(1, 'rgba(31,71,245,0.00)')
+  const gProfit = ctx.createLinearGradient(0,0,0,320)
+  gProfit.addColorStop(0, 'rgba(200,150,95,0.30)')
+  gProfit.addColorStop(1, 'rgba(200,150,95,0.00)')
+
+  const dark = isDark()
+  state.chart = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets: [
+      {
+        label: 'Ventas', data: sales,
+        borderColor: '#1f47f5', backgroundColor: gSales,
+        fill: true, tension: .4, borderWidth: 2.5,
+        pointRadius: 0, pointHoverRadius: 6,
+        pointHoverBackgroundColor: '#1f47f5', pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2.5
+      },
+      {
+        label: 'Ganancia', data: profit,
+        borderColor: '#c8965f', backgroundColor: gProfit,
+        fill: true, tension: .4, borderWidth: 2.5,
+        pointRadius: 0, pointHoverRadius: 6,
+        pointHoverBackgroundColor: '#c8965f', pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2.5
+      }
     ]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'top', labels:{ boxWidth:10, font:{size:11} } } }, scales:{ y:{ beginAtZero:true, ticks:{ font:{size:10} } }, x:{ ticks:{ font:{size:10} } } } }
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { intersect: false, mode: 'index' },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            usePointStyle: true, pointStyle: 'circle',
+            boxWidth: 6, boxHeight: 6, padding: 18,
+            font: { size: 11, weight: 500, family: 'Inter' },
+            color: dark ? '#a8a29e' : '#78716c'
+          }
+        },
+        tooltip: {
+          backgroundColor: dark ? '#1a1715' : '#1c1917',
+          titleColor: '#f5f5f4', bodyColor: '#e7e5e4',
+          padding: 12, cornerRadius: 12,
+          boxWidth: 6, boxHeight: 6, usePointStyle: true,
+          titleFont: { size: 12, weight: 600, family: 'Inter' },
+          bodyFont: { size: 12, family: 'Inter' },
+          borderColor: dark ? '#3a3633' : '#44403c', borderWidth: 1,
+          callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt(c.parsed.y) }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false }, border: { display: false },
+          ticks: { font: { size: 10, family: 'Inter' }, color: dark ? '#78716c' : '#a8a29e', maxRotation: 0, autoSkipPadding: 16 }
+        },
+        y: {
+          grid: { color: dark ? 'rgba(168,162,158,0.08)' : 'rgba(120,113,108,0.08)', drawBorder: false },
+          border: { display: false, dash: [4,4] },
+          ticks: { font: { size: 10, family: 'Inter' }, color: dark ? '#78716c' : '#a8a29e', padding: 8, callback: v => '$' + v }
+        }
+      }
+    }
   })
 }
 $$('.chart-tab').forEach(b=>b.addEventListener('click', ()=>{
@@ -578,37 +879,55 @@ function renderProducts(){
     if(!q) return true
     return p.name.toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q)
   })
-  const colors = {
-    red:'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
-    orange:'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
-    green:'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+  if(!list.length){
+    $('#product-grid').innerHTML = `
+      <div class="col-span-full card p-10 text-center">
+        <div class="empty-icon"><i data-lucide="package-open" class="w-6 h-6"></i></div>
+        <p class="font-display text-base font-semibold">Sin productos todavía</p>
+        <p class="text-sm text-stone-500 mt-1">Crea tu primer producto para empezar</p>
+      </div>`
+    icons(); return
   }
   $('#product-grid').innerHTML = list.map(p=>{
     const alert = p.stock <= 5 ? 'red' : p.stock <= p.min_stock ? 'orange' : 'green'
     return `
-      <div class="card p-3 md:p-4 flex gap-3 ${!p.is_active ? 'opacity-60' : ''}">
-        <div class="w-16 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex-shrink-0">
-          ${p.image_url ? `<img src="${p.image_url}" class="w-full h-full object-cover" alt=""/>` : `<div class="w-full h-full flex items-center justify-center text-slate-400"><i data-lucide="image" class="w-6 h-6"></i></div>`}
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="font-medium truncate flex items-center gap-2">
-            ${p.name}
-            ${!p.is_active ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Inactivo</span>` : ''}
+      <div class="card card-hover overflow-hidden ${!p.is_active ? 'opacity-60' : ''}">
+        <div class="flex gap-3 p-3 md:p-4">
+          <div class="w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden flex-shrink-0 ${!p.image_url ? 'img-placeholder' : ''}">
+            ${p.image_url
+              ? `<img src="${p.image_url}" class="w-full h-full object-cover" alt="${p.name}"/>`
+              : `<i data-lucide="image" class="w-7 h-7"></i>`}
           </div>
-          <div class="text-xs text-slate-500">${p.sku}</div>
-          <div class="flex items-center justify-between mt-2">
-            <span class="text-sm font-semibold">${fmt(p.sale_price)}</span>
-            <span class="text-xs px-2 py-0.5 rounded-full ${colors[alert]}">Stock ${p.stock}</span>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <h3 class="font-display font-semibold text-[15px] leading-tight truncate">${p.name}</h3>
+                <p class="text-xs text-stone-500 mt-0.5 truncate">
+                  ${p.sku}${p.category ? ' · ' + p.category : ''}
+                </p>
+              </div>
+              ${!p.is_active ? `<span class="badge-stone text-[10px] px-2 py-0.5 rounded-full font-semibold whitespace-nowrap">Inactivo</span>` : ''}
+            </div>
+            <div class="flex items-center justify-between mt-auto pt-2">
+              <span class="font-display font-semibold text-base">${fmt(p.sale_price)}</span>
+              <span class="badge-${alert} text-[11px] px-2 py-0.5 rounded-full font-semibold whitespace-nowrap">Stock ${p.stock}</span>
+            </div>
+            <div class="flex gap-1 mt-2 pt-2 border-t border-stone-100 dark:border-stone-800">
+              <button class="flex-1 p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition text-stone-600 dark:text-stone-400 flex items-center justify-center gap-1 text-xs font-medium" onclick="openProductModal(state.products.find(x=>x.id==='${p.id}'))">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Editar
+              </button>
+              ${p.is_active
+                ? `<button class="flex-1 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition text-red-600 flex items-center justify-center gap-1 text-xs font-medium" onclick="deleteProduct('${p.id}')">
+                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Eliminar
+                   </button>`
+                : `<button class="flex-1 p-1.5 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition text-emerald-600 flex items-center justify-center gap-1 text-xs font-medium" onclick="restoreProduct('${p.id}')">
+                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reactivar
+                   </button>`}
+            </div>
           </div>
-        </div>
-        <div class="flex flex-col gap-1">
-          <button class="p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800" onclick="openProductModal(state.products.find(x=>x.id==='${p.id}'))" title="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-          ${p.is_active
-            ? `<button class="p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-red-500" onclick="deleteProduct('${p.id}')" title="Eliminar/Desactivar"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
-            : `<button class="p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-emerald-600" onclick="restoreProduct('${p.id}')" title="Reactivar"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>`}
         </div>
       </div>`
-  }).join('') || '<div class="text-sm text-slate-500 col-span-full text-center py-8">Sin productos</div>'
+  }).join('')
   icons()
 }
 $('#product-search')?.addEventListener('input', renderProducts)
@@ -636,9 +955,9 @@ function renderCurrentImage(){
   const box = $('#pf-image-current')
   if(state.editingImageUrl && !state.imageRemoved){
     box.innerHTML = `
-      <img src="${state.editingImageUrl}" class="w-20 h-20 rounded-lg object-cover"/>
-      <button type="button" onclick="removeCurrentImage()" class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center shadow">
-        <i data-lucide="x" class="w-3 h-3"></i>
+      <img src="${state.editingImageUrl}" class="w-24 h-24 rounded-xl object-cover ring-2 ring-stone-200 dark:ring-stone-700"/>
+      <button type="button" onclick="removeCurrentImage()" class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center shadow-lg hover:bg-red-700 transition">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
       </button>`
     box.classList.remove('hidden')
   } else {
@@ -648,6 +967,25 @@ function renderCurrentImage(){
   icons()
 }
 function removeCurrentImage(){ state.imageRemoved = true; renderCurrentImage() }
+
+$('#pf-image').addEventListener('change', e => {
+  const file = e.target.files[0]
+  if(!file) return
+  const url = URL.createObjectURL(file)
+  state.imageRemoved = false
+  const box = $('#pf-image-current')
+  box.innerHTML = `
+    <img src="${url}" class="w-24 h-24 rounded-xl object-cover ring-2 ring-brand-300 dark:ring-brand-700"/>
+    <button type="button" onclick="clearNewImage()" class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center shadow-lg hover:bg-red-700 transition">
+      <i data-lucide="x" class="w-3.5 h-3.5"></i>
+    </button>`
+  box.classList.remove('hidden')
+  icons()
+})
+function clearNewImage(){
+  $('#pf-image').value = ''
+  renderCurrentImage()
+}
 
 async function deleteProduct(id){
   const p = state.products.find(x=>x.id===id); if(!p) return
@@ -660,9 +998,7 @@ async function deleteProduct(id){
       if(path) await sb.storage.from('product-images').remove([path])
     }
     toast('Producto eliminado')
-  } else {
-    toast('Producto desactivado (tiene movimientos)')
-  }
+  } else toast('Producto desactivado (tiene movimientos)')
   loadProducts()
 }
 async function restoreProduct(id){
@@ -684,7 +1020,6 @@ $('#product-form').addEventListener('submit', async e=>{
     stock: Number($('#pf-stock').value),
     min_stock: Number($('#pf-minstock').value)
   }
-
   const newFile = $('#pf-image').files[0]
   try{
     if(newFile){
@@ -704,13 +1039,12 @@ $('#product-form').addEventListener('submit', async e=>{
         if(oldPath) await sb.storage.from('product-images').remove([oldPath])
       }
     }
-
     const { error } = id ? await sb.from('products').update(payload).eq('id', id) : await sb.from('products').insert(payload)
     if(error) throw error
-    toast('Guardado')
+    toast('Guardado correctamente')
     closeModal('modal-product')
     loadProducts()
-  }catch(err){ toast(err.message || 'Error', 'error') }
+  }catch(err){ toast(err.message || 'Error','error') }
 })
 
 /* SALE */
@@ -727,12 +1061,27 @@ async function loadSaleView(){
 function renderSaleGrid(){
   const q = ($('#sale-search')?.value || '').toLowerCase()
   const list = state.products.filter(p=>p.is_active && (!q || p.name.toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q)))
+  if(!list.length){
+    $('#sale-product-grid').innerHTML = `<div class="col-span-full card p-10 text-center"><div class="empty-icon"><i data-lucide="package-search" class="w-6 h-6"></i></div><p class="font-display font-semibold">Sin productos disponibles</p><p class="text-sm text-stone-500 mt-1">Agrega productos primero</p></div>`
+    icons(); return
+  }
   $('#sale-product-grid').innerHTML = list.map(p=>`
-    <button class="text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition active:scale-95" onclick="addToCart('${p.id}')">
-      <div class="font-medium text-sm truncate">${p.name}</div>
-      <div class="text-xs text-slate-500">${fmt(p.sale_price)} · Stock ${p.stock}</div>
+    <button class="card card-hover text-left overflow-hidden active:scale-[0.98] transition" onclick="addToCart('${p.id}')">
+      <div class="aspect-square overflow-hidden ${!p.image_url ? 'img-placeholder' : ''}">
+        ${p.image_url
+          ? `<img src="${p.image_url}" class="w-full h-full object-cover" alt="${p.name}"/>`
+          : `<i data-lucide="image" class="w-8 h-8"></i>`}
+      </div>
+      <div class="p-2.5">
+        <div class="font-medium text-sm truncate">${p.name}</div>
+        <div class="flex items-center justify-between mt-1">
+          <span class="font-display font-semibold text-sm">${fmt(p.sale_price)}</span>
+          <span class="text-[10px] text-stone-500">${p.stock}</span>
+        </div>
+      </div>
     </button>
-  `).join('') || '<div class="text-sm text-slate-500 col-span-full text-center py-6">Sin productos</div>'
+  `).join('')
+  icons()
 }
 $('#sale-search')?.addEventListener('input', renderSaleGrid)
 function addToCart(id){
@@ -745,18 +1094,21 @@ function addToCart(id){
 }
 function renderCart(){
   $('#cart-items').innerHTML = state.cart.map((i,idx)=>`
-    <div class="flex items-center justify-between gap-2 text-sm">
+    <div class="flex items-center gap-2 text-sm bg-stone-50 dark:bg-stone-950/50 rounded-xl p-2">
+      <div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 ${!i.product.image_url ? 'img-placeholder' : ''}">
+        ${i.product.image_url ? `<img src="${i.product.image_url}" class="w-full h-full object-cover"/>` : `<i data-lucide="image" class="w-4 h-4"></i>`}
+      </div>
       <div class="min-w-0 flex-1">
-        <div class="truncate font-medium">${i.product.name}</div>
-        <div class="text-xs text-slate-500">${fmt(i.product.sale_price)}</div>
+        <div class="truncate font-medium text-[13px]">${i.product.name}</div>
+        <div class="text-[11px] text-stone-500">${fmt(i.product.sale_price)}</div>
       </div>
-      <div class="flex items-center gap-1">
-        <button class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-800" onclick="decQty(${idx})">−</button>
-        <span class="w-6 text-center">${i.quantity}</span>
-        <button class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-800" onclick="incQty(${idx})">+</button>
-        <button class="ml-1 p-1 text-red-500" onclick="removeFromCart(${idx})"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      <div class="flex items-center gap-0.5">
+        <button class="w-7 h-7 rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-700 transition" onclick="decQty(${idx})">−</button>
+        <span class="w-6 text-center text-xs font-semibold">${i.quantity}</span>
+        <button class="w-7 h-7 rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-700 transition" onclick="incQty(${idx})">+</button>
       </div>
-    </div>`).join('') || '<div class="text-sm text-slate-500">Carrito vacío</div>'
+      <button class="ml-0.5 p-1 text-red-500 hover:text-red-600 transition" onclick="removeFromCart(${idx})"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+    </div>`).join('') || `<div class="text-sm text-stone-500 text-center py-6">El carrito está vacío</div>`
   const total = state.cart.reduce((s,i)=>s + i.quantity * i.product.sale_price, 0)
   $('#cart-subtotal').textContent = fmt(total)
   $('#cart-total').textContent = fmt(total)
@@ -775,8 +1127,8 @@ function renderPayments(){
         <option value="card" ${p.method==='card'?'selected':''}>Tarjeta</option>
         <option value="transfer" ${p.method==='transfer'?'selected':''}>Transferencia</option>
       </select>
-      <input type="number" min="0" step="0.01" value="${p.amount}" class="input w-24 md:w-28" onchange="updatePayment(${i},'amount',this.value)"/>
-      <button onclick="removePayment(${i})" class="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <input type="number" min="0" step="0.01" value="${p.amount}" class="input w-24 md:w-28" onchange="updatePayment(${i},'amount',this.value)" placeholder="0.00"/>
+      <button onclick="removePayment(${i})" class="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition flex-shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>`).join('')
   icons(); renderPaymentSummary()
 }
@@ -789,11 +1141,11 @@ function renderPaymentSummary(){
   const remaining = total - paid
   const change = paid > total ? paid - total : 0
   $('#payment-summary').innerHTML = `
-    <div class="flex justify-between"><span class="text-slate-500">Total</span><span>${fmt(total)}</span></div>
-    <div class="flex justify-between"><span class="text-slate-500">Pagado</span><span>${fmt(paid)}</span></div>
+    <div class="flex justify-between text-stone-600 dark:text-stone-400"><span>Total</span><span class="font-medium">${fmt(total)}</span></div>
+    <div class="flex justify-between text-stone-600 dark:text-stone-400"><span>Pagado</span><span class="font-medium">${fmt(paid)}</span></div>
     ${remaining > 0
-      ? `<div class="flex justify-between text-orange-600 font-medium"><span>Falta</span><span>${fmt(remaining)}</span></div>`
-      : `<div class="flex justify-between text-emerald-600 font-medium"><span>Vuelto</span><span>${fmt(change)}</span></div>`}
+      ? `<div class="flex justify-between text-orange-600 font-semibold pt-1.5 border-t border-stone-100 dark:border-stone-800"><span>Falta</span><span>${fmt(remaining)}</span></div>`
+      : `<div class="flex justify-between text-emerald-600 font-semibold pt-1.5 border-t border-stone-100 dark:border-stone-800"><span>Vuelto</span><span>${fmt(change)}</span></div>`}
   `
 }
 $('#submit-sale').addEventListener('click', async ()=>{
@@ -821,7 +1173,7 @@ $('#submit-sale').addEventListener('click', async ()=>{
       const { error: payErr } = await sb.from('sale_payments').insert(pays)
       if(payErr) throw payErr
     }
-    toast('Venta registrada')
+    toast('Venta registrada con éxito')
     state.cart = []; state.payments = [{ method:'cash', amount:0 }]
     $('#sale-customer').value = ''
     await loadProducts(); loadSaleView()
@@ -833,23 +1185,20 @@ $('#submit-sale').addEventListener('click', async ()=>{
 async function loadHistory(){
   const { data } = await sb.from('sales').select('*').order('sale_date',{ascending:false}).limit(100)
   $('#history-body').innerHTML = (data||[]).map(s=>`
-    <tr class="border-t border-slate-100 dark:border-slate-800">
-      <td class="px-3 md:px-4 py-3 font-mono text-xs">${s.sale_number}</td>
+    <tr class="border-t border-stone-100 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-950/30 transition">
+      <td class="px-3 md:px-4 py-3 font-mono text-xs text-stone-600 dark:text-stone-400">${s.sale_number}</td>
       <td class="px-3 md:px-4 py-3 whitespace-nowrap">${new Date(s.sale_date).toLocaleString('es-ES')}</td>
       <td class="px-3 md:px-4 py-3">${s.customer_name || '—'}</td>
-      <td class="px-3 md:px-4 py-3 text-right">${fmt(s.total)}</td>
+      <td class="px-3 md:px-4 py-3 text-right font-medium">${fmt(s.total)}</td>
       <td class="px-3 md:px-4 py-3 text-right">${fmt(s.paid_amount)}</td>
-      <td class="px-3 md:px-4 py-3 text-right">${fmt(s.change_amount)}</td>
+      <td class="px-3 md:px-4 py-3 text-right text-emerald-600">${fmt(s.change_amount)}</td>
       <td class="px-3 md:px-4 py-3">${badge(s.status)}</td>
-    </tr>`).join('') || '<tr><td colspan="7" class="text-center py-6 text-slate-500">Sin ventas</td></tr>'
+    </tr>`).join('') || '<tr><td colspan="7" class="text-center py-8 text-stone-500">Sin ventas registradas</td></tr>'
 }
 function badge(s){
-  const m = {
-    paid:'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
-    partial:'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
-    pending:'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300'
-  }
-  return `<span class="px-2 py-0.5 rounded-full text-xs ${m[s] || ''}">${s}</span>`
+  const m = { paid:'badge-green', partial:'badge-orange', pending:'badge-red' }
+  const label = { paid:'Pagada', partial:'Parcial', pending:'Pendiente' }
+  return `<span class="${m[s] || 'badge-stone'} px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap">${label[s] || s}</span>`
 }
 
 /* PURCHASES */
@@ -857,14 +1206,14 @@ async function loadPurchases(){
   if(!state.products.length) await loadProducts()
   const { data } = await sb.from('purchases').select('*').order('purchase_date',{ascending:false}).limit(100)
   $('#purchases-body').innerHTML = (data||[]).map(p=>`
-    <tr class="border-t border-slate-100 dark:border-slate-800">
-      <td class="px-3 md:px-4 py-3 font-mono text-xs">${p.purchase_number}</td>
+    <tr class="border-t border-stone-100 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-950/30 transition">
+      <td class="px-3 md:px-4 py-3 font-mono text-xs text-stone-600 dark:text-stone-400">${p.purchase_number}</td>
       <td class="px-3 md:px-4 py-3 whitespace-nowrap">${new Date(p.purchase_date).toLocaleString('es-ES')}</td>
       <td class="px-3 md:px-4 py-3">${p.supplier_name || '—'}</td>
-      <td class="px-3 md:px-4 py-3 text-right">${fmt(p.total)}</td>
+      <td class="px-3 md:px-4 py-3 text-right font-medium">${fmt(p.total)}</td>
       <td class="px-3 md:px-4 py-3 text-right">${fmt(p.paid_amount)}</td>
       <td class="px-3 md:px-4 py-3">${badge(p.status)}</td>
-    </tr>`).join('') || '<tr><td colspan="6" class="text-center py-6 text-slate-500">Sin compras</td></tr>'
+    </tr>`).join('') || '<tr><td colspan="6" class="text-center py-8 text-stone-500">Sin compras registradas</td></tr>'
 }
 $('#new-purchase-btn').addEventListener('click', ()=>{
   state.purchaseItems = []
@@ -885,12 +1234,13 @@ $('#pur-add').addEventListener('click', ()=>{
   if(!pid || qty <= 0 || cost < 0) return toast('Datos inválidos','error')
   state.purchaseItems.push({ product, quantity:qty, unit_cost:cost })
   renderPurchaseItems()
+  $('#pur-qty').value = 1; $('#pur-cost').value = ''
 })
 function renderPurchaseItems(){
   $('#pur-items').innerHTML = state.purchaseItems.map((i,idx)=>`
-    <div class="flex justify-between items-center">
-      <span class="truncate">${i.product.name} × ${i.quantity} @ ${fmt(i.unit_cost)}</span>
-      <button type="button" onclick="state.purchaseItems.splice(${idx},1);renderPurchaseItems()" class="text-red-500 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <div class="flex justify-between items-center gap-2">
+      <span class="truncate"><b>${i.product.name}</b> × ${i.quantity} <span class="text-stone-500">@ ${fmt(i.unit_cost)}</span></span>
+      <button type="button" onclick="state.purchaseItems.splice(${idx},1);renderPurchaseItems()" class="text-red-500 p-1 flex-shrink-0 hover:bg-red-50 dark:hover:bg-red-950/30 rounded"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>`).join('')
   const t = state.purchaseItems.reduce((s,i)=>s + i.quantity * i.unit_cost, 0)
   $('#pur-total').textContent = fmt(t)
@@ -934,7 +1284,7 @@ $('#purchase-form').addEventListener('submit', async e=>{
         if(dpErr) throw dpErr
       }
     }
-    toast(paidNow < total ? 'Compra registrada con deuda' : 'Compra registrada y pagada')
+    toast(paidNow < total ? 'Compra registrada con deuda pendiente' : 'Compra registrada y pagada')
     closeModal('modal-purchase')
     await loadProducts(); loadPurchases()
   }catch(err){ toast(err.message || 'Error','error') }
@@ -947,11 +1297,11 @@ async function loadDebts(){
   $('#debts-body').innerHTML = (data||[]).map(d=>{
     const isPayable = d.debt_type === 'payable'
     const tipo = isPayable
-      ? `<span class="px-2 py-0.5 rounded-full text-xs bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300 whitespace-nowrap">Por pagar</span>`
-      : `<span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 whitespace-nowrap">Por cobrar</span>`
+      ? `<span class="badge-red px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap">Por pagar</span>`
+      : `<span class="badge-green px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap">Por cobrar</span>`
     const nombre = isPayable ? (d.supplier_name || '—') : (d.customer_name || '—')
     return `
-      <tr class="border-t border-slate-100 dark:border-slate-800">
+      <tr class="border-t border-stone-100 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-950/30 transition">
         <td class="px-3 md:px-4 py-3">${tipo}</td>
         <td class="px-3 md:px-4 py-3">${nombre}</td>
         <td class="px-3 md:px-4 py-3 text-right">${fmt(d.total_amount)}</td>
@@ -960,15 +1310,15 @@ async function loadDebts(){
         <td class="px-3 md:px-4 py-3">${badge(d.status)}</td>
         <td class="px-3 md:px-4 py-3 text-right">
           <button onclick="openDebtPay('${d.id}', ${d.pending_amount}, '${(nombre).replace(/'/g,"\\'")}', '${d.debt_type}')"
-                  class="text-sm text-brand-600 hover:underline whitespace-nowrap">Pagar</button>
+                  class="text-sm text-brand-600 hover:text-brand-700 font-semibold whitespace-nowrap transition">Pagar</button>
         </td>
       </tr>`
-  }).join('') || '<tr><td colspan="7" class="text-center py-6 text-slate-500">Sin deudas</td></tr>'
+  }).join('') || '<tr><td colspan="7" class="text-center py-8 text-stone-500">Sin deudas pendientes</td></tr>'
 }
 function openDebtPay(id, pending, nombre, tipo){
   $('#debt-id').value = id
   const etiqueta = tipo === 'payable' ? 'Proveedor' : 'Cliente'
-  $('#debt-info').textContent = `${etiqueta}: ${nombre || '—'} — Pendiente: ${fmt(pending)}`
+  $('#debt-info').innerHTML = `<b>${etiqueta}:</b> ${nombre || '—'}<br><span class="text-xs">Pendiente: <b class="text-orange-600">${fmt(pending)}</b></span>`
   $('#debt-amount').value = pending
   $('#debt-amount').max = pending
   openModal('modal-debt')
@@ -991,13 +1341,13 @@ async function loadMovements(){
   $('#movements-body').innerHTML = (data||[]).map(m=>{
     const color = m.quantity > 0 ? 'text-emerald-600' : 'text-red-600'
     const sign = m.quantity > 0 ? '+' : ''
-    return `<tr class="border-t border-slate-100 dark:border-slate-800">
-      <td class="px-3 md:px-4 py-3 whitespace-nowrap">${new Date(m.created_at).toLocaleString('es-ES')}</td>
-      <td class="px-3 md:px-4 py-3">${m.products?.name || '—'}</td>
+    return `<tr class="border-t border-stone-100 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-950/30 transition">
+      <td class="px-3 md:px-4 py-3 whitespace-nowrap text-stone-600 dark:text-stone-400">${new Date(m.created_at).toLocaleString('es-ES')}</td>
+      <td class="px-3 md:px-4 py-3 font-medium">${m.products?.name || '—'}</td>
       <td class="px-3 md:px-4 py-3">${types[m.movement_type] || m.movement_type}</td>
-      <td class="px-3 md:px-4 py-3 text-right ${color} font-medium">${sign}${m.quantity}</td>
+      <td class="px-3 md:px-4 py-3 text-right ${color} font-semibold">${sign}${m.quantity}</td>
     </tr>`
-  }).join('') || '<tr><td colspan="4" class="text-center py-6 text-slate-500">Sin movimientos</td></tr>'
+  }).join('') || '<tr><td colspan="4" class="text-center py-8 text-stone-500">Sin movimientos</td></tr>'
 }
 
 /* MODALES */
