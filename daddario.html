@@ -43,6 +43,7 @@ tailwind.config = {
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
   html { -webkit-text-size-adjust: 100%; font-family: Inter, ui-sans-serif, system-ui; }
   body {
@@ -940,9 +941,12 @@ tailwind.config = {
                 <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400"></i>
                 <input id="sale-search" placeholder="Buscar por nombre, SKU o color..." class="input has-icon"/>
               </div>
-              <div class="relative" style="min-width:200px;max-width:240px">
+              <div class="relative" style="min-width:180px;max-width:240px">
                 <i data-lucide="scan-line" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style="color:var(--muted)"></i>
-                <input id="sale-barcode" placeholder="Escanear o SKU + Enter" class="input" style="padding-left:2.4rem" autocomplete="off"/>
+                <input id="sale-barcode" placeholder="Escanear o SKU + Enter" class="input" style="padding-left:2.4rem;padding-right:2.5rem" autocomplete="off"/>
+                <button type="button" id="sale-scan-btn" class="absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition" title="Escanear con cámara" aria-label="Escanear con cámara" style="color:var(--pine)">
+                  <i data-lucide="camera" class="w-4 h-4"></i>
+                </button>
               </div>
             </div>
             <div id="sale-color-chips" class="flex gap-1.5 mb-3 flex-wrap empty:hidden"></div>
@@ -1404,6 +1408,26 @@ tailwind.config = {
     <div id="fp-status" class="fp-status hidden"></div>
     <div id="fp-actions" class="space-y-2 mt-5"></div>
     <p id="fp-note" class="fp-note">La huella se queda en este dispositivo. DadDario nunca la recibe.</p>
+  </div>
+</div>
+
+<!-- MODAL ESCANEAR CÁMARA -->
+<div id="modal-scan" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-0 md:p-4">
+  <div class="modal-panel w-full md:max-w-md h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 class="font-display text-xl font-semibold tracking-tight">Escanear con cámara</h3>
+      <button onclick="closeCameraScanner()" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="p-4 md:p-6 space-y-3">
+      <div id="scan-reader" style="width:100%;min-height:280px;background:#000;border-radius:14px;overflow:hidden"></div>
+      <p id="scan-status" class="text-xs text-center" style="color:var(--muted)">Apunta la cámara al código de barras del producto.</p>
+      <div id="scan-result" class="hidden text-sm rounded-xl px-3 py-2.5"></div>
+      <div class="flex gap-2">
+        <button type="button" id="scan-retry" class="btn-secondary flex-1 hidden"><i data-lucide="rotate-cw" class="w-4 h-4"></i> Seguir escaneando</button>
+        <button type="button" onclick="closeCameraScanner()" class="btn-secondary flex-1">Cerrar</button>
+      </div>
+      <p class="text-[11px] text-center" style="color:var(--muted)">Se solicita permiso de cámara. La lectura ocurre en tu dispositivo.</p>
+    </div>
   </div>
 </div>
 
@@ -3810,6 +3834,173 @@ $('#sale-barcode')?.addEventListener('keydown', e=>{
 // (comentado para no robar el foco en móvil; descomenta si usas lector fijo)
 // const _origLoadSaleView = loadSaleView
 // loadSaleView = async function(){ await _origLoadSaleView(); setTimeout(()=>$('#sale-barcode')?.focus(), 200) }
+
+
+/* ============================================================
+ *  ESCANEO CON CÁMARA · html5-qrcode
+ *  - Botón #sale-scan-btn abre el modal de escaneo
+ *  - Lee EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39
+ *  - Al detectar un código busca en state.products por SKU o codigo_barras
+ *  - Si lo encuentra y tiene stock: addToCart, vibración, cierre automático
+ *  - closeCameraScanner detiene el stream para liberar la cámara
+ * ============================================================ */
+
+let html5QrCode = null
+let scanLocked = false  // evita múltiples lecturas seguidas
+
+async function openCameraScanner(){
+  // Sólo en contexto seguro (https o localhost) — getUserMedia lo exige
+  if(!window.isSecureContext){
+    toast('Se requiere HTTPS para usar la cámara','error')
+    return
+  }
+  if(typeof Html5Qrcode === 'undefined'){
+    toast('Librería de escaneo no cargada. Verifica tu conexión.','error')
+    return
+  }
+  // Soporte opcional de detección nativa
+  openModal('modal-scan')
+  // Limpiar estado previo
+  $('#scan-result')?.classList.add('hidden')
+  $('#scan-result').innerHTML = ''
+  $('#scan-retry')?.classList.add('hidden')
+  $('#scan-status').textContent = 'Solicitando acceso a la cámara…'
+  $('#scan-status').style.color = ''
+
+  // Pequeño delay para que el contenedor tenga tamaño
+  await new Promise(r=>setTimeout(r,180))
+
+  try{
+    html5QrCode = new Html5Qrcode('scan-reader', { verbose:false })
+    const fmts = (window.Html5QrcodeSupportedFormats
+      ? {
+          formatsToSupport: [
+            Html5QrcodeSupportedFormats.EAN_13,
+            Html5QrcodeSupportedFormats.EAN_8,
+            Html5QrcodeSupportedFormats.UPC_A,
+            Html5QrcodeSupportedFormats.UPC_E,
+            Html5QrcodeSupportedFormats.CODE_128,
+            Html5QrcodeSupportedFormats.CODE_39,
+            Html5QrcodeSupportedFormats.QR_CODE
+          ]
+        }
+      : {})
+    const config = { fps: 10, qrbox: { width:260, height:160 }, aspectRatio: 1.4, ...fmts }
+    await html5QrCode.start(
+      { facingMode: 'environment' },
+      config,
+      onScanSuccess,
+      () => {}  // ignore per-frame failures
+    )
+    $('#scan-status').textContent = 'Apunta la cámara al código de barras del producto.'
+    scanLocked = false
+  }catch(err){
+    const msg = (err && err.message) ? err.message : String(err)
+    $('#scan-status').textContent = 'No se pudo acceder a la cámara: ' + msg
+    $('#scan-status').style.color = 'var(--clay)'
+  }
+}
+
+function onScanSuccess(decodedText){
+  if(scanLocked || !html5QrCode) return
+  scanLocked = true
+  const v = (decodedText || '').trim().toLowerCase()
+  if(!v){ scanLocked = false; return }
+
+  const p = state.products.find(x=>
+    x.is_active !== false && (
+      (x.sku||'').toLowerCase() === v ||
+      (x.codigo_barras||'').toLowerCase() === v
+    )
+  )
+  const result = $('#scan-result')
+  if(!result) return
+
+  if(p){
+    if(p.stock <= 0){
+      result.className = 'text-sm rounded-xl px-3 py-2.5'
+      result.style.background = 'rgba(169,67,47,.08)'
+      result.style.color = 'var(--clay)'
+      result.style.border = '1px solid rgba(169,67,47,.35)'
+      result.innerHTML = `<b>${p.name}</b> · sin stock disponible`
+      result.classList.remove('hidden')
+      if(navigator.vibrate) navigator.vibrate([60,60,60])
+    } else {
+      addToCart(p.id)
+      result.className = 'text-sm rounded-xl px-3 py-2.5'
+      result.style.background = 'rgba(36,80,63,.10)'
+      result.style.color = 'var(--pine)'
+      result.style.border = '1px solid rgba(36,80,63,.30)'
+      result.innerHTML = `<b>✓ Agregado al carrito:</b> ${p.name} <span class="text-xs" style="color:var(--muted)">· ${decodedText}</span>`
+      result.classList.remove('hidden')
+      if(navigator.vibrate) navigator.vibrate(120)
+      // Cerrar automáticamente tras breve pausa
+      setTimeout(()=> closeCameraScanner(), 900)
+    }
+  } else {
+    result.className = 'text-sm rounded-xl px-3 py-2.5'
+    result.style.background = 'rgba(178,134,68,.10)'
+    result.style.color = 'var(--saddle)'
+    result.style.border = '1px solid rgba(178,134,68,.30)'
+    result.innerHTML = `Código <b>${decodedText}</b> no encontrado en el catálogo. Verifica o agrégalo en Productos.`
+    result.classList.remove('hidden')
+    if(navigator.vibrate) navigator.vibrate([50,40,50])
+    // Permitir reintentar tras 1.5s
+    setTimeout(()=>{ scanLocked = false }, 1500)
+    // Mostrar botón "Seguir escaneando"
+    $('#scan-retry')?.classList.remove('hidden')
+  }
+}
+
+async function closeCameraScanner(){
+  // Detener cámara primero para liberar el dispositivo
+  if(html5QrCode){
+    try{
+      if(html5QrCode.isScanning) await html5QrCode.stop()
+      await html5QrCode.clear()
+    }catch(e){ /* ignore */ }
+    html5QrCode = null
+  }
+  scanLocked = false
+  closeModal('modal-scan')
+}
+
+// Detener la cámara si el modal se cierra por cualquier vía (ESC, click en overlay, etc.)
+// usando MutationObserver sobre la clase 'hidden' del modal-scan.
+;(() => {
+  const el = document.getElementById('modal-scan')
+  if(!el) return
+  const stopOnly = async () => {
+    if(!html5QrCode) return
+    try{
+      if(html5QrCode.isScanning) await html5QrCode.stop()
+      await html5QrCode.clear()
+    }catch(e){ /* ignore */ }
+    html5QrCode = null
+    scanLocked = false
+  }
+  const obs = new MutationObserver((mutations)=>{
+    for(const m of mutations){
+      if(m.attributeName === 'class' && el.classList.contains('hidden')){
+        stopOnly()
+      }
+    }
+  })
+  obs.observe(el, { attributes:true, attributeFilter:['class'] })
+})()
+
+// Listener del botón de escaneo en venta
+$('#sale-scan-btn')?.addEventListener('click', openCameraScanner)
+
+// Botón "Seguir escaneando" tras un fallo
+$('#scan-retry')?.addEventListener('click', ()=>{
+  $('#scan-result')?.classList.add('hidden')
+  $('#scan-result').innerHTML = ''
+  $('#scan-retry').classList.add('hidden')
+  $('#scan-status').textContent = 'Apunta la cámara al código de barras del producto.'
+  scanLocked = false
+})
+
 
 /* MODALES */
 $$('[data-close]').forEach(b=>b.addEventListener('click', ()=> closeModal(b.dataset.close)))
