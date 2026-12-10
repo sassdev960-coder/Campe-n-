@@ -798,13 +798,20 @@ tailwind.config = {
     </div>
     <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
       <p class="rail-caption">Tu taller</p>
-      <div class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Resumen</div>
-      <div class="nav-item" data-view="sale"><i data-lucide="shopping-bag" class="w-5 h-5"></i>Nueva venta</div>
-      <div class="nav-item" data-view="history"><i data-lucide="receipt-text" class="w-5 h-5"></i>Historial</div>
-      <div class="nav-item" data-view="products"><i data-lucide="package" class="w-5 h-5"></i>Productos</div>
-      <div class="nav-item" data-view="purchases"><i data-lucide="truck" class="w-5 h-5"></i>Compras</div>
-      <div class="nav-item" data-view="debts"><i data-lucide="hand-coins" class="w-5 h-5"></i>Deudas</div>
-      <div class="nav-item" data-view="movements"><i data-lucide="arrow-left-right" class="w-5 h-5"></i>Movimientos</div>
+      <div class="nav-item active" data-view="dashboard" data-perm="dashboard:ver"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Resumen</div>
+      <div class="nav-item" data-view="sale" data-perm="ventas:ver"><i data-lucide="shopping-bag" class="w-5 h-5"></i>Nueva venta</div>
+      <div class="nav-item" data-view="history" data-perm="ventas:ver"><i data-lucide="receipt-text" class="w-5 h-5"></i>Historial</div>
+      <p class="rail-caption" style="margin-top:.6rem">Inventario</p>
+      <div class="nav-item" data-view="products" data-perm="productos:ver"><i data-lucide="package" class="w-5 h-5"></i>Productos</div>
+      <div class="nav-item" data-view="almacenes" data-perm="almacenes:ver"><i data-lucide="warehouse" class="w-5 h-5"></i>Almacenes</div>
+      <div class="nav-item" data-view="movements" data-perm="almacenes:ver"><i data-lucide="arrow-left-right" class="w-5 h-5"></i>Movimientos</div>
+      <div class="nav-item" data-view="purchases" data-perm="compras:ver"><i data-lucide="truck" class="w-5 h-5"></i>Compras</div>
+      <div class="nav-item" data-view="debts" data-perm="deudas:ver"><i data-lucide="hand-coins" class="w-5 h-5"></i>Deudas</div>
+      <p class="rail-caption" style="margin-top:.6rem">Gestión</p>
+      <div class="nav-item" data-view="costos" data-perm="costos:ver"><i data-lucide="calculator" class="w-5 h-5"></i>Costos</div>
+      <div class="nav-item" data-view="cotizaciones" data-perm="cotizaciones:ver"><i data-lucide="file-text" class="w-5 h-5"></i>Cotizaciones</div>
+      <p class="rail-caption" style="margin-top:.6rem">Administración</p>
+      <div class="nav-item" data-view="usuarios" data-perm="usuarios:ver"><i data-lucide="users" class="w-5 h-5"></i>Usuarios y roles</div>
     </nav>
     <div class="rail-footer">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -1044,6 +1051,118 @@ tailwind.config = {
           </table>
         </div></div>
       </section>
+
+      <!-- ALMACENES (multi-almacén) -->
+      <section id="view-almacenes" class="view space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <p class="text-[13px]" style="color:var(--muted)">Cuero semiprocesado, terminado, insumos químicos, marroquinería, consignación.</p>
+          <div class="flex gap-2">
+            <button id="transfer-btn" class="btn-secondary"><i data-lucide="arrow-right-left" class="w-4 h-4"></i> Transferir</button>
+            <button id="new-almacen-btn" class="btn-primary"><i data-lucide="plus" class="w-4 h-4"></i> Nuevo almacén</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4" id="almacenes-grid"></div>
+
+        <div class="card overflow-hidden mt-4">
+          <div class="px-4 md:px-5 py-3 border-b" style="border-color:var(--line)">
+            <h3 class="font-display text-base">Stock por almacén</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)">Existencias detalladas por producto y almacén.</p>
+          </div>
+          <div class="tbl-wrap">
+            <table class="w-full text-sm">
+              <thead class="bg-stone-50 dark:bg-stone-950/50 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+                <tr>
+                  <th class="text-left px-3 md:px-4 py-3">Producto</th>
+                  <th class="text-left px-3 md:px-4 py-3">Almacén</th>
+                  <th class="text-right px-3 md:px-4 py-3">Cantidad</th>
+                  <th class="text-right px-3 md:px-4 py-3">Mínimo</th>
+                  <th class="text-left px-3 md:px-4 py-3">Estado</th>
+                  <th class="text-right px-3 md:px-4 py-3">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="stock-almacen-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- COSTOS -->
+      <section id="view-costos" class="view space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <p class="text-[13px]" style="color:var(--muted)">Calcula el costo de cada producto a partir de sus componentes (materia prima, mano de obra, indirectos).</p>
+        </div>
+        <div class="card overflow-hidden"><div class="tbl-wrap">
+          <table class="w-full text-sm">
+            <thead class="bg-stone-50 dark:bg-stone-950/50 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+              <tr>
+                <th class="text-left px-3 md:px-4 py-3">Producto</th>
+                <th class="text-left px-3 md:px-4 py-3">SKU</th>
+                <th class="text-right px-3 md:px-4 py-3">Costo calculado</th>
+                <th class="text-right px-3 md:px-4 py-3">Precio venta</th>
+                <th class="text-right px-3 md:px-4 py-3">Margen</th>
+                <th class="text-right px-3 md:px-4 py-3">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="costos-body"></tbody>
+          </table>
+        </div></div>
+      </section>
+
+      <!-- COTIZACIONES -->
+      <section id="view-cotizaciones" class="view space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <p class="text-[13px]" style="color:var(--muted)">Cotizaciones para clientes: costos, margen y descuento por línea.</p>
+          <button id="new-cotizacion-btn" class="btn-primary"><i data-lucide="plus" class="w-4 h-4"></i> Nueva cotización</button>
+        </div>
+        <div class="card overflow-hidden"><div class="tbl-wrap">
+          <table class="w-full text-sm">
+            <thead class="bg-stone-50 dark:bg-stone-950/50 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+              <tr>
+                <th class="text-left px-3 md:px-4 py-3">Folio</th>
+                <th class="text-left px-3 md:px-4 py-3">Cliente</th>
+                <th class="text-left px-3 md:px-4 py-3">Fecha</th>
+                <th class="text-right px-3 md:px-4 py-3">Total</th>
+                <th class="text-left px-3 md:px-4 py-3">Estado</th>
+                <th class="text-right px-3 md:px-4 py-3">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="cotizaciones-body"></tbody>
+          </table>
+        </div></div>
+      </section>
+
+      <!-- USUARIOS Y ROLES -->
+      <section id="view-usuarios" class="view space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-lg">Usuarios</h3>
+              <button id="new-usuario-btn" class="btn-primary"><i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">Nuevo usuario</span></button>
+            </div>
+            <div class="card overflow-hidden"><div class="tbl-wrap">
+              <table class="w-full text-sm">
+                <thead class="bg-stone-50 dark:bg-stone-950/50 text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+                  <tr>
+                    <th class="text-left px-3 md:px-4 py-3">Nombre</th>
+                    <th class="text-left px-3 md:px-4 py-3">Rol</th>
+                    <th class="text-left px-3 md:px-4 py-3">Oficina</th>
+                    <th class="text-left px-3 md:px-4 py-3">Estado</th>
+                    <th class="text-right px-3 md:px-4 py-3">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="usuarios-body"></tbody>
+              </table>
+            </div></div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-lg">Roles y permisos</h3>
+              <button id="new-rol-btn" class="btn-secondary"><i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">Nuevo rol</span></button>
+            </div>
+            <div id="roles-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -1068,9 +1187,13 @@ tailwind.config = {
     <div class="more-sheet-panel absolute bottom-0 left-0 right-0 p-4 pt-3 space-y-1" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
       <div class="sheet-handle mb-3"></div>
       <p class="more-caption">Más del taller</p>
-      <div class="nav-item" data-view="debts"><i data-lucide="hand-coins" class="w-5 h-5"></i>Deudas</div>
-      <div class="nav-item" data-view="history"><i data-lucide="receipt-text" class="w-5 h-5"></i>Historial de ventas</div>
-      <div class="nav-item" data-view="movements"><i data-lucide="arrow-left-right" class="w-5 h-5"></i>Movimientos</div>
+      <div class="nav-item" data-view="almacenes" data-perm="almacenes:ver"><i data-lucide="warehouse" class="w-5 h-5"></i>Almacenes</div>
+      <div class="nav-item" data-view="debts" data-perm="deudas:ver"><i data-lucide="hand-coins" class="w-5 h-5"></i>Deudas</div>
+      <div class="nav-item" data-view="history" data-perm="ventas:ver"><i data-lucide="receipt-text" class="w-5 h-5"></i>Historial de ventas</div>
+      <div class="nav-item" data-view="movements" data-perm="almacenes:ver"><i data-lucide="arrow-left-right" class="w-5 h-5"></i>Movimientos</div>
+      <div class="nav-item" data-view="costos" data-perm="costos:ver"><i data-lucide="calculator" class="w-5 h-5"></i>Costos</div>
+      <div class="nav-item" data-view="cotizaciones" data-perm="cotizaciones:ver"><i data-lucide="file-text" class="w-5 h-5"></i>Cotizaciones</div>
+      <div class="nav-item" data-view="usuarios" data-perm="usuarios:ver"><i data-lucide="users" class="w-5 h-5"></i>Usuarios y roles</div>
       <div class="nav-item" id="fingerprint-mobile"><i data-lucide="fingerprint" class="w-5 h-5"></i>Ingreso con huella<span id="fp-dot-mobile" class="fp-dot hidden" style="position:static;margin-left:auto"></span></div>
       <div class="nav-item" id="logout-mobile" style="color:var(--clay)"><i data-lucide="log-out" class="w-5 h-5"></i>Cerrar sesión</div>
     </div>
@@ -1260,6 +1383,351 @@ tailwind.config = {
   </div>
 </div>
 
+<!-- MODAL ALMACEN -->
+<div id="modal-almacen" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
+  <div class="modal-panel w-full md:max-w-lg h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 id="almacen-modal-title" class="font-display text-xl font-semibold tracking-tight">Nuevo almacén</h3>
+      <button data-close="modal-almacen" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="almacen-form" class="flex-1 flex flex-col min-h-0">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
+        <input type="hidden" id="al-id"/>
+        <div>
+          <label class="lbl" for="al-nombre">Nombre *</label>
+          <input id="al-nombre" required placeholder="Ej. Almacén de cuero terminado" class="input"/>
+        </div>
+        <div>
+          <label class="lbl" for="al-tipo">Tipo *</label>
+          <select id="al-tipo" required class="input">
+            <option value="producto_terminado">Producto terminado</option>
+            <option value="cuero_semiprocesado">Cuero semiprocesado</option>
+            <option value="cuero_terminado">Cuero terminado</option>
+            <option value="insumos_quimicos">Insumos químicos</option>
+            <option value="insumos_marroquineria">Insumos para marroquinería</option>
+            <option value="consignacion">Consignación</option>
+            <option value="general">General</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="al-oficina">Oficina</label>
+            <select id="al-oficina" class="input"><option value="">—</option></select>
+          </div>
+          <div>
+            <label class="lbl" for="al-ubicacion">Ubicación</label>
+            <input id="al-ubicacion" placeholder="Ej. Pasillo B, racks 4-6" class="input"/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="filter-pill">
+            <input id="al-consignacion" type="checkbox"/>
+            Es almacén de consignación
+          </label>
+          <div>
+            <label class="lbl" for="al-comision">Comisión %</label>
+            <input id="al-comision" type="number" min="0" max="100" step="0.01" value="0" class="input"/>
+          </div>
+        </div>
+        <div id="al-consignacion-extra" class="hidden">
+          <label class="lbl" for="al-propietario">Propietario externo / sucursal</label>
+          <input id="al-propietario" placeholder="Nombre del propietario de la mercancía" class="input"/>
+        </div>
+        <div>
+          <label class="lbl" for="al-estado">Estado</label>
+          <select id="al-estado" class="input">
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </div>
+      </div>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex gap-2 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="button" data-close="modal-almacen" class="btn-secondary flex-1">Cancelar</button>
+        <button type="submit" class="btn-primary flex-1">Guardar almacén</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL TRANSFERENCIA -->
+<div id="modal-transfer" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
+  <div class="modal-panel w-full md:max-w-md h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 class="font-display text-xl font-semibold tracking-tight">Transferir stock</h3>
+      <button data-close="modal-transfer" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="transfer-form" class="flex-1 flex flex-col min-h-0">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
+        <div>
+          <label class="lbl" for="tr-producto">Producto *</label>
+          <select id="tr-producto" required class="input"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="tr-origen">Origen</label>
+            <select id="tr-origen" class="input"><option value="">— Entrada directa —</option></select>
+          </div>
+          <div>
+            <label class="lbl" for="tr-destino">Destino *</label>
+            <select id="tr-destino" required class="input"></select>
+          </div>
+        </div>
+        <div>
+          <label class="lbl" for="tr-cantidad">Cantidad *</label>
+          <input id="tr-cantidad" type="number" min="1" value="1" required class="input"/>
+        </div>
+        <div>
+          <label class="lbl" for="tr-motivo">Motivo</label>
+          <input id="tr-motivo" placeholder="Ej. Reubicación por reorganización" class="input"/>
+        </div>
+        <p class="text-xs text-stone-500 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2.5">
+          La transferencia descuenta del origen y suma al destino. Si no seleccionas origen, se registra como entrada nueva.
+        </p>
+      </div>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex gap-2 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="button" data-close="modal-transfer" class="btn-secondary flex-1">Cancelar</button>
+        <button type="submit" class="btn-primary flex-1">Transferir</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL STOCK (ajustar mínimo / ajuste rápido) -->
+<div id="modal-stock" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
+  <div class="modal-panel w-full md:max-w-sm h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 class="font-display text-xl font-semibold tracking-tight">Ajustar stock</h3>
+      <button data-close="modal-stock" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="stock-form" class="flex-1 flex flex-col min-h-0">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
+        <input type="hidden" id="st-id"/>
+        <div id="st-info" class="text-sm text-stone-600 dark:text-stone-400 bg-stone-50 dark:bg-stone-950/50 rounded-xl px-3 py-2.5"></div>
+        <div>
+          <label class="lbl" for="st-cantidad">Nueva cantidad *</label>
+          <input id="st-cantidad" type="number" min="0" required class="input"/>
+        </div>
+        <div>
+          <label class="lbl" for="st-minimo">Stock mínimo</label>
+          <input id="st-minimo" type="number" min="0" value="0" class="input"/>
+        </div>
+        <div>
+          <label class="lbl" for="st-motivo">Motivo del ajuste</label>
+          <input id="st-motivo" placeholder="Ej. Conteo físico, merma" class="input"/>
+        </div>
+      </div>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex gap-2 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="button" data-close="modal-stock" class="btn-secondary flex-1">Cancelar</button>
+        <button type="submit" class="btn-primary flex-1">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL COSTO -->
+<div id="modal-costo" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
+  <div class="modal-panel w-full md:max-w-2xl h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 id="costo-modal-title" class="font-display text-xl font-semibold tracking-tight">Componentes de costo</h3>
+      <button data-close="modal-costo" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="costo-form" class="flex-1 flex flex-col min-h-0">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
+        <input type="hidden" id="co-producto-id"/>
+        <div id="co-producto-info" class="text-sm text-stone-600 dark:text-stone-400 bg-stone-50 dark:bg-stone-950/50 rounded-xl px-3 py-2.5"></div>
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-12 md:col-span-5">
+            <label class="lbl" for="co-desc">Descripción del componente</label>
+            <input id="co-desc" placeholder="Ej. Cuero vacuno 1.5 m²" class="input"/>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <label class="lbl" for="co-cant">Cantidad</label>
+            <input id="co-cant" type="number" min="0" step="0.01" value="1" class="input"/>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <label class="lbl" for="co-unit">Costo unit.</label>
+            <input id="co-unit" type="number" min="0" step="0.01" value="0" class="input"/>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <label class="lbl" for="co-tipo">Tipo</label>
+            <select id="co-tipo" class="input">
+              <option value="material">Material</option>
+              <option value="mano_obra">Mano de obra</option>
+              <option value="indirecto">Indirecto</option>
+            </select>
+          </div>
+          <div class="col-span-12 md:col-span-1 flex items-end">
+            <button type="button" id="co-add" class="w-full rounded-xl bg-stone-800 dark:bg-stone-700 text-white px-3 py-2.5 text-sm font-medium hover:bg-stone-700 dark:hover:bg-stone-600 transition h-[42px] md:h-[38px]">+</button>
+          </div>
+        </div>
+        <div id="co-items" class="space-y-2 text-sm bg-stone-50 dark:bg-stone-950/50 rounded-xl p-3"></div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="card p-3">
+            <p class="text-xs" style="color:var(--muted)">Material</p>
+            <p id="co-total-material" class="font-display text-lg mt-1" style="color:var(--saddle)">$0</p>
+          </div>
+          <div class="card p-3">
+            <p class="text-xs" style="color:var(--muted)">Mano de obra</p>
+            <p id="co-total-mano" class="font-display text-lg mt-1" style="color:var(--saddle)">$0</p>
+          </div>
+          <div class="card p-3">
+            <p class="text-xs" style="color:var(--muted)">Costo total</p>
+            <p id="co-total" class="font-display text-lg mt-1" style="color:var(--pine)">$0</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="co-precio">Precio de venta sugerido</label>
+            <input id="co-precio" type="number" min="0" step="0.01" class="input"/>
+          </div>
+          <div>
+            <label class="lbl" for="co-margen">Margen %</label>
+            <input id="co-margen" type="number" min="0" max="100" step="0.01" value="30" class="input"/>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex gap-2 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="button" data-close="modal-costo" class="btn-secondary flex-1">Cancelar</button>
+        <button type="submit" class="btn-primary flex-1">Guardar costo</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL COTIZACION -->
+<div id="modal-cotizacion" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
+  <div class="modal-panel w-full md:max-w-2xl h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 class="font-display text-xl font-semibold tracking-tight">Nueva cotización</h3>
+      <button data-close="modal-cotizacion" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="cotizacion-form" class="flex-1 flex flex-col min-h-0">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
+        <input type="hidden" id="cot-id"/>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="cot-cliente">Cliente *</label>
+            <input id="cot-cliente" required placeholder="Nombre del cliente" class="input"/>
+          </div>
+          <div>
+            <label class="lbl" for="cot-validez">Validez (días)</label>
+            <input id="cot-validez" type="number" min="1" value="7" class="input"/>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-12 md:col-span-6">
+            <label class="lbl" for="cot-producto">Producto</label>
+            <select id="cot-producto" class="input"></select>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <label class="lbl" for="cot-cant">Cantidad</label>
+            <input id="cot-cant" type="number" min="1" value="1" class="input"/>
+          </div>
+          <div class="col-span-4 md:col-span-2">
+            <label class="lbl" for="cot-precio">Precio unit.</label>
+            <input id="cot-precio" type="number" min="0" step="0.01" class="input"/>
+          </div>
+          <div class="col-span-4 md:col-span-2 flex items-end">
+            <button type="button" id="cot-add" class="w-full rounded-xl bg-stone-800 dark:bg-stone-700 text-white px-3 py-2.5 text-sm font-medium hover:bg-stone-700 dark:hover:bg-stone-600 transition h-[42px] md:h-[38px]">Agregar</button>
+          </div>
+        </div>
+        <div id="cot-items" class="space-y-2 text-sm bg-stone-50 dark:bg-stone-950/50 rounded-xl p-3"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="cot-descuento">Descuento global %</label>
+            <input id="cot-descuento" type="number" min="0" max="100" step="0.01" value="0" class="input"/>
+          </div>
+          <div>
+            <label class="lbl" for="cot-notas">Notas</label>
+            <input id="cot-notas" placeholder="Observaciones para el cliente" class="input"/>
+          </div>
+        </div>
+        <div class="flex justify-between items-baseline font-display">
+          <span class="text-sm font-medium text-stone-600 dark:text-stone-400">Total cotización</span>
+          <span class="text-xl font-bold" id="cot-total">$0</span>
+        </div>
+      </div>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="submit" class="btn-primary w-full" style="padding:.9rem 1rem">Guardar cotización</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL USUARIO -->
+<div id="modal-usuario" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
+  <div class="modal-panel w-full md:max-w-lg h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 id="usuario-modal-title" class="font-display text-xl font-semibold tracking-tight">Nuevo usuario</h3>
+      <button data-close="modal-usuario" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="usuario-form" class="flex-1 flex flex-col min-h-0">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
+        <input type="hidden" id="us-id"/>
+        <input type="hidden" id="us-user-id"/>
+        <div>
+          <label class="lbl" for="us-email">Correo del usuario (auth) *</label>
+          <input id="us-email" required type="email" placeholder="usuario@correo.com" class="input"/>
+          <p class="text-xs mt-1" style="color:var(--muted)">Debe ser una cuenta ya registrada en Supabase Auth.</p>
+        </div>
+        <div>
+          <label class="lbl" for="us-nombre">Nombre para mostrar *</label>
+          <input id="us-nombre" required placeholder="Ej. María González" class="input"/>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="us-rol">Rol *</label>
+            <select id="us-rol" required class="input"></select>
+          </div>
+          <div>
+            <label class="lbl" for="us-oficina">Oficina</label>
+            <select id="us-oficina" class="input"><option value="">—</option></select>
+          </div>
+        </div>
+        <label class="filter-pill">
+          <input id="us-activo" type="checkbox" checked/>
+          Usuario activo
+        </label>
+      </div>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex gap-2 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="button" data-close="modal-usuario" class="btn-secondary flex-1">Cancelar</button>
+        <button type="submit" class="btn-primary flex-1">Guardar usuario</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL ROL -->
+<div id="modal-rol" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-0 md:p-4">
+  <div class="modal-panel w-full md:max-w-lg h-full md:h-auto md:max-h-[92vh] rounded-none md:rounded-3xl flex flex-col shadow-2xl">
+    <div class="p-5 md:p-6 border-b border-stone-200/60 dark:border-stone-800 flex items-center justify-between flex-shrink-0">
+      <h3 id="rol-modal-title" class="font-display text-xl font-semibold tracking-tight">Nuevo rol</h3>
+      <button data-close="modal-rol" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="rol-form" class="flex-1 flex flex-col min-h-0">
+      <div class="p-5 md:p-6 space-y-4 overflow-y-auto flex-1">
+        <input type="hidden" id="ro-id"/>
+        <div>
+          <label class="lbl" for="ro-nombre">Nombre del rol *</label>
+          <input id="ro-nombre" required placeholder="Ej. Almacenista" class="input"/>
+        </div>
+        <div>
+          <label class="lbl" for="ro-desc">Descripción</label>
+          <input id="ro-desc" placeholder="Qué puede hacer este perfil" class="input"/>
+        </div>
+        <div>
+          <label class="lbl">Permisos</label>
+          <div id="ro-permisos" class="space-y-2 max-h-72 overflow-y-auto p-3 rounded-xl" style="background:var(--surface-2);border:1px solid var(--line)"></div>
+        </div>
+      </div>
+      <div class="p-4 md:p-6 border-t border-stone-200/60 dark:border-stone-800 flex gap-2 flex-shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))">
+        <button type="button" data-close="modal-rol" class="btn-secondary flex-1">Cancelar</button>
+        <button type="submit" class="btn-primary flex-1">Guardar rol</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div id="toast" class="fixed bottom-24 md:bottom-6 right-4 left-4 md:left-auto md:right-6 z-50 hidden rounded-xl px-4 py-3 text-sm shadow-2xl text-white"></div>
 
@@ -1274,7 +1742,13 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 const state = {
   products: [], cart: [], payments: [], purchaseItems: [],
   chart: null, chartMode: 'day', view: 'dashboard', user: null,
-  editingImageUrl: null, imageRemoved: false
+  editingImageUrl: null, imageRemoved: false,
+  // Multi-almacén, costos, cotizaciones, RBAC
+  almacenes: [], stockPorAlmacen: [],
+  cotizaciones: [], cotItems: [], cotEditId: null,
+  componentesCosto: [], coItems: [], coProductoId: null,
+  roles: [], permisos: [], usuarios: [], oficinas: [],
+  userProfile: null, userPermisos: new Set()
 }
 
 const $ = (s,c=document)=>c.querySelector(s)
@@ -1548,6 +2022,8 @@ function showLogin(){
 }
 function showApp(user){
   state.user = user
+  state.userProfile = null
+  state.userPermisos = new Set()
   $('#login-screen').classList.add('hidden'); $('#login-screen').classList.remove('flex')
   $('#app').classList.remove('hidden')
   if(!$('#modal-fingerprint').classList.contains('hidden')) closeModal('modal-fingerprint')
@@ -1555,7 +2031,11 @@ function showApp(user){
   $('#user-initial').textContent = (user.email||'?')[0].toUpperCase()
   updateDateLabels()
   updateFingerprintUI()
-  showView('dashboard'); icons()
+  // Cargar perfil + permisos antes de mostrar la app
+  loadUserProfile(user.id).finally(()=>{
+    applyNavVisibility()
+    showView('dashboard'); icons()
+  })
 }
 $('#login-form').addEventListener('submit', async e=>{
   e.preventDefault()
@@ -1581,18 +2061,24 @@ $('#logout-btn').addEventListener('click', ()=> sb.auth.signOut())
 $('#logout-mobile').addEventListener('click', ()=> sb.auth.signOut())
 
 /* NAV */
-const TITLES = { dashboard:'Resumen del día', sale:'Nueva venta', history:'Historial de ventas', products:'Productos', purchases:'Compras', debts:'Deudas', movements:'Movimientos' }
+const TITLES = { dashboard:'Resumen del día', sale:'Nueva venta', history:'Historial de ventas', products:'Productos', purchases:'Compras', debts:'Deudas', movements:'Movimientos', almacenes:'Almacenes', costos:'Costos y componentes', cotizaciones:'Cotizaciones', usuarios:'Usuarios y roles' }
 function showView(name){
   state.view = name
   $$('.view').forEach(v=>v.classList.remove('active'))
   $('#view-'+name).classList.add('active')
   $$('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.view === name))
   $$('.bnav-item').forEach(n=>n.classList.toggle('active', n.dataset.view === name))
-  const moreViews = ['debts','history','movements']
+  const moreViews = ['debts','history','movements','almacenes','costos','cotizaciones','usuarios']
   $('#more-btn').classList.toggle('active', moreViews.includes(name))
   $('#view-title').textContent = TITLES[name]
   toggleMoreSheet(false)
   updateMobileCartFab()
+  // RBAC: bloquear vistas no autorizadas
+  if(!canView(name)){
+    toast('No tienes permiso para ver esta sección','error')
+    showView('dashboard')
+    return
+  }
   if(name==='dashboard') loadDashboard()
   else if(name==='products') loadProducts()
   else if(name==='sale') loadSaleView()
@@ -1600,6 +2086,10 @@ function showView(name){
   else if(name==='purchases') loadPurchases()
   else if(name==='debts') loadDebts()
   else if(name==='movements') loadMovements()
+  else if(name==='almacenes') loadAlmacenes()
+  else if(name==='costos') loadCostos()
+  else if(name==='cotizaciones') loadCotizaciones()
+  else if(name==='usuarios') loadUsuarios()
   icons()
   window.scrollTo(0,0)
 }
@@ -2294,6 +2784,859 @@ async function loadMovements(){
     </tr>`
   }).join('') || '<tr><td colspan="4" class="text-center py-8 text-stone-500">Sin movimientos</td></tr>'
 }
+
+/* ============================================================
+ *  DADDARIO · MÓDULOS NUEVOS
+ *  1) Multi-almacén (almacenes, stock_almacen, movimientos_almacen)
+ *  2) Costos (componentes_costo) + Cotizaciones
+ *  3) Usuarios / Roles / Permisos (RBAC)
+ * ============================================================ */
+
+/* ---------- utilidades RBAC ---------- */
+const MODULOS_RBAC = [
+  ['dashboard','Resumen'],
+  ['ventas','Ventas'],
+  ['productos','Productos'],
+  ['almacenes','Almacenes'],
+  ['compras','Compras'],
+  ['deudas','Deudas'],
+  ['costos','Costos'],
+  ['cotizaciones','Cotizaciones'],
+  ['caja','Caja'],
+  ['usuarios','Usuarios'],
+  ['reportes','Reportes']
+]
+const ACCIONES_RBAC = ['ver','crear','editar','eliminar','exportar','aprobar']
+const VIEW_PERM = {
+  dashboard:'dashboard:ver', sale:'ventas:ver', history:'ventas:ver',
+  products:'productos:ver', almacenes:'almacenes:ver', movements:'almacenes:ver',
+  purchases:'compras:ver', debts:'deudas:ver',
+  costos:'costos:ver', cotizaciones:'cotizaciones:ver', usuarios:'usuarios:ver'
+}
+
+async function loadUserProfile(userId){
+  try{
+    const { data: perfil } = await sb.from('perfiles')
+      .select('*, roles(id, nombre, roles_permisos(permisos(*)))')
+      .eq('user_id', userId)
+      .maybeSingle()
+    if(!perfil){
+      state.userProfile = null
+      state.userPermisos = new Set()
+      return
+    }
+    state.userProfile = perfil
+    const perms = new Set()
+    const rs = perfil.roles?.roles_permisos || []
+    rs.forEach(rp => {
+      if(rp?.permisos){
+        const p = rp.permisos
+        perms.add(`${p.modulo}:${p.accion}`)
+      }
+    })
+    state.userPermisos = perms
+  }catch(e){
+    console.error('loadUserProfile', e)
+    state.userProfile = null
+    state.userPermisos = new Set()
+  }
+}
+
+/* Sin perfil => modo admin implícito (para configurar el sistema al arranque) */
+const hasAdminBypass = () => !state.userProfile
+function can(perm){
+  if(!state.user) return false
+  if(hasAdminBypass()) return true
+  return state.userPermisos.has(perm)
+}
+function canView(viewName){
+  const required = VIEW_PERM[viewName]
+  if(!required) return true
+  return can(required)
+}
+function applyNavVisibility(){
+  $$('[data-perm]').forEach(el=>{
+    const perm = el.dataset.perm
+    const allow = can(perm)
+    el.style.display = allow ? '' : 'none'
+  })
+  // Mostrar etiqueta de rol en el footer del rail
+  const subEl = document.querySelector('.rail-footer .rail-sub')
+  if(subEl){
+    const rol = state.userProfile?.roles?.nombre || (hasAdminBypass() ? 'Sin rol (admin)' : 'Sin acceso')
+    subEl.textContent = rol
+  }
+}
+
+/* ============================================================
+ *  MÓDULO 1 · ALMACENES + STOCK + TRANSFERENCIAS
+ * ============================================================ */
+async function loadAlmacenes(){
+  // Cargar oficinas y almacenes en paralelo
+  const [{ data: oficinas }, { data: almacenes, error: aErr }] = await Promise.all([
+    sb.from('oficinas').select('id, nombre').eq('estado','activa').order('nombre'),
+    sb.from('almacenes').select('*').order('created_at',{ascending:false})
+  ])
+  if(aErr) return toast(aErr.message,'error')
+  state.oficinas = oficinas || []
+  state.almacenes = almacenes || []
+  renderAlmacenes()
+  await loadStockAlmacen()
+}
+
+function tipoAlmacenLabel(t){
+  return {
+    producto_terminado:'Producto terminado',
+    cuero_semiprocesado:'Cuero semiprocesado',
+    cuero_terminado:'Cuero terminado',
+    insumos_quimicos:'Insumos químicos',
+    insumos_marroquineria:'Insumos marroquinería',
+    consignacion:'Consignación',
+    general:'General'
+  }[t] || t
+}
+function tipoAlmacenBadge(t){
+  const m = {
+    producto_terminado:'badge-green', cuero_semiprocesado:'badge-orange',
+    cuero_terminado:'badge-orange', insumos_quimicos:'badge-blue',
+    insumos_marroquineria:'badge-blue', consignacion:'badge-stone', general:'badge-stone'
+  }
+  return m[t] || 'badge-stone'
+}
+
+function renderAlmacenes(){
+  const grid = $('#almacenes-grid')
+  if(!state.almacenes.length){
+    grid.innerHTML = `
+      <div class="col-span-full card p-10 text-center">
+        <div class="empty-icon"><i data-lucide="warehouse" class="w-6 h-6"></i></div>
+        <p class="font-display text-base font-semibold">Sin almacenes configurados</p>
+        <p class="text-sm mt-1" style="color:var(--muted)">Crea tu primer almacén (cuero terminado, insumos, consignación…)</p>
+      </div>`
+    icons(); return
+  }
+  grid.innerHTML = state.almacenes.map(a=>{
+    const oficina = state.oficinas.find(o=>o.id===a.oficina_id)
+    return `
+      <div class="card card-hover p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <h3 class="font-display text-base truncate" style="color:var(--ink)">${a.nombre}</h3>
+            <p class="text-xs mt-0.5 truncate" style="color:var(--muted)">${a.ubicacion || 'Sin ubicación'}</p>
+          </div>
+          <span class="${tipoAlmacenBadge(a.tipo)} text-[10px] px-2 py-0.5 rounded-full font-semibold whitespace-nowrap">${tipoAlmacenLabel(a.tipo)}</span>
+        </div>
+        ${a.es_consignacion ? `
+          <div class="mt-2 text-xs px-2 py-1 rounded-md inline-flex items-center gap-1" style="background:rgba(178,134,68,.12);color:var(--saddle)">
+            <i data-lucide="users" class="w-3 h-3"></i> ${a.propietario_externo || 'Consignación'} · ${a.comision_pct}%
+          </div>` : ''}
+        ${oficina ? `<p class="text-xs mt-2" style="color:var(--muted)">Oficina: ${oficina.nombre}</p>` : ''}
+        <div class="flex gap-1 mt-3 pt-2" style="border-top:1px solid var(--line)">
+          <button class="flex-1 p-1.5 rounded-lg transition flex items-center justify-center gap-1 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-800" style="color:var(--ink-2)" onclick="openAlmacenModal(state.almacenes.find(x=>x.id==='${a.id}'))">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Editar
+          </button>
+          ${a.estado==='activo'
+            ? `<button class="flex-1 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition flex items-center justify-center gap-1 text-xs font-medium" style="color:var(--clay)" onclick="deleteAlmacen('${a.id}')">
+                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Eliminar
+               </button>`
+            : `<span class="badge-stone text-[10px] px-2 py-0.5 rounded-full font-semibold">Inactivo</span>`}
+        </div>
+      </div>`
+  }).join('')
+  icons()
+}
+
+$('#new-almacen-btn')?.addEventListener('click', ()=> openAlmacenModal(null))
+
+function openAlmacenModal(a){
+  $('#almacen-modal-title').textContent = a ? 'Editar almacén' : 'Nuevo almacén'
+  $('#al-id').value = a?.id || ''
+  $('#al-nombre').value = a?.nombre || ''
+  $('#al-tipo').value = a?.tipo || 'producto_terminado'
+  $('#al-ubicacion').value = a?.ubicacion || ''
+  // Llenar oficinas
+  $('#al-oficina').innerHTML = '<option value="">—</option>' +
+    state.oficinas.map(o=>`<option value="${o.id}" ${a?.oficina_id===o.id?'selected':''}>${o.nombre}</option>`).join('')
+  $('#al-consignacion').checked = !!a?.es_consignacion
+  $('#al-comision').value = a?.comision_pct ?? 0
+  $('#al-propietario').value = a?.propietario_externo || ''
+  $('#al-estado').value = a?.estado || 'activo'
+  toggleConsignacionExtra()
+  openModal('modal-almacen')
+}
+function toggleConsignacionExtra(){
+  const checked = $('#al-consignacion').checked
+  $('#al-consignacion-extra').classList.toggle('hidden', !checked)
+  if(checked && $('#al-tipo').value !== 'consignacion'){
+    $('#al-tipo').value = 'consignacion'
+  }
+}
+$('#al-consignacion')?.addEventListener('change', toggleConsignacionExtra)
+$('#al-tipo')?.addEventListener('change', ()=>{
+  if($('#al-tipo').value === 'consignacion'){
+    $('#al-consignacion').checked = true
+    toggleConsignacionExtra()
+  }
+})
+
+$('#almacen-form')?.addEventListener('submit', async e=>{
+  e.preventDefault()
+  const id = $('#al-id').value
+  const payload = {
+    nombre: $('#al-nombre').value.trim(),
+    tipo: $('#al-tipo').value,
+    oficina_id: $('#al-oficina').value || null,
+    ubicacion: $('#al-ubicacion').value.trim() || null,
+    es_consignacion: $('#al-consignacion').checked,
+    comision_pct: Number($('#al-comision').value) || 0,
+    propietario_externo: $('#al-consignacion').checked ? ($('#al-propietario').value.trim() || null) : null,
+    estado: $('#al-estado').value
+  }
+  if(payload.es_consignacion) payload.tipo = 'consignacion'
+  try{
+    const { error } = id
+      ? await sb.from('almacenes').update(payload).eq('id', id)
+      : await sb.from('almacenes').insert(payload)
+    if(error) throw error
+    toast(id ? 'Almacén actualizado' : 'Almacén creado')
+    closeModal('modal-almacen'); loadAlmacenes()
+  }catch(err){ toast(err.message || 'Error','error') }
+})
+
+async function deleteAlmacen(id){
+  const a = state.almacenes.find(x=>x.id===id); if(!a) return
+  if(!confirm(`¿Eliminar el almacén "${a.nombre}"? El stock asociado queda huérfano.`)) return
+  const { error } = await sb.from('almacenes').delete().eq('id', id)
+  if(error) return toast(error.message,'error')
+  toast('Almacén eliminado'); loadAlmacenes()
+}
+
+/* ---------- Stock por almacén ---------- */
+async function loadStockAlmacen(){
+  const { data, error } = await sb.from('stock_almacen')
+    .select('*, productos(id,nombre,sku), almacenes(id,nombre)')
+    .order('created_at',{ascending:false})
+    .limit(300)
+  if(error){ $('#stock-almacen-body').innerHTML = `<tr><td colspan="6" class="text-center py-6 text-xs" style="color:var(--muted)">${error.message}</td></tr>`; return }
+  state.stockPorAlmacen = data || []
+  renderStockAlmacen()
+}
+function renderStockAlmacen(){
+  const body = $('#stock-almacen-body')
+  if(!state.stockPorAlmacen.length){
+    body.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-stone-500">Sin stock registrado por almacén. Usa el botón Transferir para registrar entradas.</td></tr>`
+    return
+  }
+  body.innerHTML = state.stockPorAlmacen.map(s=>{
+    const minOk = s.cantidad > s.minimo
+    const alert = s.cantidad <= 0 ? 'red' : !minOk ? 'orange' : 'green'
+    return `
+      <tr class="border-t border-stone-100 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-950/30 transition">
+        <td class="px-3 md:px-4 py-3 font-medium">${s.productos?.nombre || '—'}<div class="text-[10px]" style="color:var(--muted)">${s.productos?.sku||''}</div></td>
+        <td class="px-3 md:px-4 py-3">${s.almacenes?.nombre || '—'}</td>
+        <td class="px-3 md:px-4 py-3 text-right font-medium">${s.cantidad}</td>
+        <td class="px-3 md:px-4 py-3 text-right" style="color:var(--muted)">${s.minimo}</td>
+        <td class="px-3 md:px-4 py-3"><span class="badge-${alert} text-[11px] px-2 py-0.5 rounded-full font-semibold">${s.cantidad<=0?'Sin stock':!minOk?'Bajo':'OK'}</span></td>
+        <td class="px-3 md:px-4 py-3 text-right">
+          <button onclick="openStockModal('${s.id}')" class="text-sm hover:underline font-semibold" style="color:var(--pine)">Ajustar</button>
+        </td>
+      </tr>`
+  }).join('')
+}
+
+function openStockModal(stockId){
+  const s = state.stockPorAlmacen.find(x=>x.id===stockId); if(!s) return
+  $('#st-id').value = s.id
+  $('#st-info').innerHTML = `<b>${s.productos?.nombre||'—'}</b><br><span class="text-xs">Almacén: ${s.almacenes?.nombre||'—'}</span>`
+  $('#st-cantidad').value = s.cantidad
+  $('#st-minimo').value = s.minimo
+  $('#st-motivo').value = ''
+  openModal('modal-stock')
+}
+$('#stock-form')?.addEventListener('submit', async e=>{
+  e.preventDefault()
+  const id = $('#st-id').value
+  const nuevaCant = Number($('#st-cantidad').value)
+  const minimo = Number($('#st-minimo').value)
+  const s = state.stockPorAlmacen.find(x=>x.id===id); if(!s) return
+  const diff = nuevaCant - s.cantidad
+  try{
+    const { error: uErr } = await sb.from('stock_almacen')
+      .update({ cantidad: nuevaCant, minimo }).eq('id', id)
+    if(uErr) throw uErr
+    // Registrar movimiento de ajuste si hubo cambio
+    if(diff !== 0){
+      await sb.from('movimientos_almacen').insert({
+        producto_id: s.producto_id,
+        almacen_origen_id: null,
+        almacen_destino_id: s.almacen_id,
+        tipo: 'ajuste',
+        cantidad: diff,
+        motivo: $('#st-motivo').value || 'Ajuste manual'
+      })
+    }
+    toast('Stock ajustado'); closeModal('modal-stock'); loadAlmacenes()
+  }catch(err){ toast(err.message||'Error','error') }
+})
+
+/* ---------- Transferencia ---------- */
+$('#transfer-btn')?.addEventListener('click', ()=>{
+  if(!state.almacenes.length) return toast('Primero crea un almacén','error')
+  if(!state.products.length) return toast('No hay productos para transferir','error')
+  $('#tr-producto').innerHTML = state.products
+    .filter(p=>p.is_active!==false)
+    .map(p=>`<option value="${p.id}">${p.name}</option>`).join('')
+  $('#tr-origen').innerHTML = '<option value="">— Entrada directa —</option>' +
+    state.almacenes.filter(a=>a.estado==='activo').map(a=>`<option value="${a.id}">${a.nombre}</option>`).join('')
+  $('#tr-destino').innerHTML = state.almacenes.filter(a=>a.estado==='activo').map(a=>`<option value="${a.id}">${a.nombre}</option>`).join('')
+  $('#tr-cantidad').value = 1
+  $('#tr-motivo').value = ''
+  openModal('modal-transfer')
+})
+
+$('#transfer-form')?.addEventListener('submit', async e=>{
+  e.preventDefault()
+  const productoId = $('#tr-producto').value
+  const origenId = $('#tr-origen').value || null
+  const destinoId = $('#tr-destino').value
+  const cantidad = Number($('#tr-cantidad').value)
+  const motivo = $('#tr-motivo').value.trim() || null
+  if(!productoId || !destinoId || cantidad <= 0) return toast('Datos inválidos','error')
+  if(origenId === destinoId) return toast('Origen y destino deben ser distintos','error')
+
+  const btn = e.target.querySelector('button[type="submit"]')
+  btn.disabled = true; btn.textContent = 'Procesando...'
+  try{
+    // Descontar del origen si hay
+    if(origenId){
+      const { data: orig } = await sb.from('stock_almacen')
+        .select('id, cantidad').eq('producto_id', productoId).eq('almacen_id', origenId).maybeSingle()
+      if(!orig) throw new Error('No hay stock en el almacén de origen')
+      if(orig.cantidad < cantidad) throw new Error(`Stock insuficiente en origen (${orig.cantidad})`)
+      const { error: decErr } = await sb.from('stock_almacen')
+        .update({ cantidad: orig.cantidad - cantidad }).eq('id', orig.id)
+      if(decErr) throw decErr
+    }
+    // Sumar al destino (upsert)
+    const { data: dest } = await sb.from('stock_almacen')
+      .select('id, cantidad').eq('producto_id', productoId).eq('almacen_id', destinoId).maybeSingle()
+    if(dest){
+      const { error: incErr } = await sb.from('stock_almacen')
+        .update({ cantidad: dest.cantidad + cantidad }).eq('id', dest.id)
+      if(incErr) throw incErr
+    } else {
+      const { error: insErr } = await sb.from('stock_almacen')
+        .insert({ producto_id: productoId, almacen_id: destinoId, cantidad, minimo: 0 })
+      if(insErr) throw insErr
+    }
+    // Registrar movimiento
+    await sb.from('movimientos_almacen').insert({
+      producto_id: productoId,
+      almacen_origen_id: origenId,
+      almacen_destino_id: destinoId,
+      tipo: origenId ? 'transferencia' : 'entrada',
+      cantidad, motivo
+    })
+    toast(origenId ? 'Transferencia completada' : 'Entrada registrada')
+    closeModal('modal-transfer'); loadAlmacenes()
+  }catch(err){ toast(err.message||'Error','error') }
+  finally{ btn.disabled = false; btn.textContent = 'Transferir' }
+})
+
+/* ============================================================
+ *  MÓDULO 2a · COSTOS (componentes_costo)
+ * ============================================================ */
+async function loadCostos(){
+  if(!state.products.length) await loadProducts()
+  // Cargar todos los componentes por producto
+  const { data: comps, error } = await sb.from('componentes_costo').select('*').order('orden',{ascending:true})
+  if(error) return toast(error.message,'error')
+  state.componentesCosto = comps || []
+  renderCostos()
+}
+function costoCalculado(productoId){
+  return state.componentesCosto
+    .filter(c=>c.producto_id === productoId)
+    .reduce((s,c)=> s + Number(c.cantidad) * Number(c.costo_unitario), 0)
+}
+function renderCostos(){
+  const body = $('#costos-body')
+  if(!state.products.length){
+    body.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-stone-500">Sin productos. Crea productos primero.</td></tr>`; return
+  }
+  body.innerHTML = state.products.map(p=>{
+    const costo = p.cost_price || costoCalculado(p.id)
+    const precio = p.sale_price || 0
+    const margen = costo > 0 ? ((precio - costo) / precio * 100) : 0
+    const margenColor = margen >= 30 ? 'text-emerald-600' : margen >= 15 ? 'text-orange-600' : 'text-red-600'
+    return `
+      <tr class="border-t border-stone-100 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-950/30 transition">
+        <td class="px-3 md:px-4 py-3 font-medium">${p.name}</td>
+        <td class="px-3 md:px-4 py-3 font-mono text-xs" style="color:var(--muted)">${p.sku || '—'}</td>
+        <td class="px-3 md:px-4 py-3 text-right font-medium" style="color:var(--pine)">${fmt(costo)}</td>
+        <td class="px-3 md:px-4 py-3 text-right" style="color:var(--saddle)">${fmt(precio)}</td>
+        <td class="px-3 md:px-4 py-3 text-right ${margenColor} font-semibold">${margen.toFixed(1)}%</td>
+        <td class="px-3 md:px-4 py-3 text-right">
+          <button onclick="openCostoModal('${p.id}')" class="text-sm hover:underline font-semibold" style="color:var(--pine)">Componentes</button>
+        </td>
+      </tr>`
+  }).join('')
+}
+
+function openCostoModal(productId){
+  const p = state.products.find(x=>x.id===productId); if(!p) return
+  state.coProductoId = productId
+  state.coItems = state.componentesCosto
+    .filter(c=>c.producto_id === productId)
+    .map(c=>({...c, isNew:false}))
+  $('#costo-modal-title').textContent = `Componentes · ${p.name}`
+  $('#co-producto-id').value = productId
+  const costoFicha = p.cost_price || 0
+  $('#co-producto-info').innerHTML = `<b>${p.name}</b> · SKU ${p.sku||'—'}<br><span class="text-xs">Costo actual en ficha: <b style="color:var(--pine)">${fmt(costoFicha)}</b></span>`
+  $('#co-desc').value = ''
+  $('#co-cant').value = 1
+  $('#co-unit').value = 0
+  $('#co-tipo').value = 'material'
+  $('#co-precio').value = p.sale_price || 0
+  $('#co-margen').value = 30
+  renderCoItems()
+  openModal('modal-costo')
+}
+function renderCoItems(){
+  const wrap = $('#co-items')
+  if(!state.coItems.length){
+    wrap.innerHTML = `<p class="text-xs text-center py-3" style="color:var(--muted)">Agrega componentes (materia prima, mano de obra, indirectos).</p>`
+  } else {
+    wrap.innerHTML = state.coItems.map((c,idx)=>`
+      <div class="flex justify-between items-center gap-2">
+        <span class="truncate"><b>${c.descripcion || '(sin descripción)'}</b>
+          <span class="text-xs" style="color:var(--muted)"> · ${c.cantidad} × ${fmt(c.costo_unitario)} · ${c.tipo}</span>
+        </span>
+        <span class="font-semibold" style="color:var(--pine)">${fmt(Number(c.cantidad)*Number(c.costo_unitario))}</span>
+        <button type="button" onclick="removeCoItem(${idx})" class="text-red-500 p-1 hover:bg-red-50 dark:hover:bg-red-950/30 rounded"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>`).join('')
+  }
+  const material = state.coItems.filter(c=>c.tipo==='material').reduce((s,c)=>s+Number(c.cantidad)*Number(c.costo_unitario),0)
+  const mano = state.coItems.filter(c=>c.tipo==='mano_obra').reduce((s,c)=>s+Number(c.cantidad)*Number(c.costo_unitario),0)
+  const total = material + mano + state.coItems.filter(c=>c.tipo==='indirecto').reduce((s,c)=>s+Number(c.cantidad)*Number(c.costo_unitario),0)
+  $('#co-total-material').textContent = fmt(material)
+  $('#co-total-mano').textContent = fmt(mano)
+  $('#co-total').textContent = fmt(total)
+  // Precio sugerido con margen
+  const margen = Number($('#co-margen').value) || 0
+  if(total > 0){
+    const sugerido = total / (1 - margen/100)
+    if(!$('#co-precio').dataset.touched) $('#co-precio').value = sugerido.toFixed(2)
+  }
+  icons()
+}
+$('#co-margen')?.addEventListener('input', ()=>{
+  const total = state.coItems.reduce((s,c)=>s+Number(c.cantidad)*Number(c.costo_unitario),0)
+  const margen = Number($('#co-margen').value) || 0
+  if(total > 0 && margen < 100){
+    $('#co-precio').value = (total / (1 - margen/100)).toFixed(2)
+  }
+})
+$('#co-precio')?.addEventListener('input', ()=>{ $('#co-precio').dataset.touched = '1' })
+
+$('#co-add')?.addEventListener('click', ()=>{
+  const descripcion = $('#co-desc').value.trim()
+  const cantidad = Number($('#co-cant').value)
+  const unit = Number($('#co-unit').value)
+  const tipo = $('#co-tipo').value
+  if(!descripcion || cantidad <= 0 || unit < 0) return toast('Completa descripción, cantidad y costo','error')
+  state.coItems.push({ descripcion, cantidad, costo_unitario: unit, tipo, isNew:true })
+  $('#co-desc').value = ''
+  $('#co-cant').value = 1
+  $('#co-unit').value = 0
+  renderCoItems()
+})
+function removeCoItem(idx){ state.coItems.splice(idx,1); renderCoItems() }
+
+$('#costo-form')?.addEventListener('submit', async e=>{
+  e.preventDefault()
+  const productoId = state.coProductoId
+  if(!productoId) return
+  const precioSugerido = Number($('#co-precio').value) || 0
+  const btn = e.target.querySelector('button[type="submit"]')
+  btn.disabled = true; btn.textContent = 'Guardando...'
+  try{
+    // Reemplazar componentes: borrar existentes y reinsertar
+    await sb.from('componentes_costo').delete().eq('producto_id', productoId)
+    if(state.coItems.length){
+      const rows = state.coItems.map((c,i)=>({
+        producto_id: productoId,
+        insumo_id: c.insumo_id || null,
+        descripcion: c.descripcion,
+        cantidad: Number(c.cantidad),
+        unidad: c.unidad || null,
+        costo_unitario: Number(c.costo_unitario),
+        tipo: c.tipo,
+        orden: i
+      }))
+      const { error: insErr } = await sb.from('componentes_costo').insert(rows)
+      if(insErr) throw insErr
+    }
+    // Actualizar costo y precio del producto
+    const costoTotal = state.coItems.reduce((s,c)=>s+Number(c.cantidad)*Number(c.costo_unitario),0)
+    const p = state.products.find(x=>x.id===productoId)
+    const { error: pErr } = await sb.from('products')
+      .update({ cost_price: costoTotal, sale_price: precioSugerido || p.sale_price })
+      .eq('id', productoId)
+    if(pErr) throw pErr
+    toast('Costo y componentes guardados')
+    closeModal('modal-costo')
+    await loadProducts(); loadCostos()
+  }catch(err){ toast(err.message||'Error','error') }
+  finally{ btn.disabled = false; btn.textContent = 'Guardar costo' }
+})
+
+/* ============================================================
+ *  MÓDULO 2b · COTIZACIONES
+ * ============================================================ */
+async function loadCotizaciones(){
+  const { data, error } = await sb.from('cotizaciones')
+    .select('*, cotizaciones_detalle(*)')
+    .order('fecha',{ascending:false})
+    .limit(100)
+  if(error) return toast(error.message,'error')
+  state.cotizaciones = data || []
+  renderCotizaciones()
+}
+function cotBadge(s){
+  const m = { borrador:'badge-stone', enviada:'badge-blue', aprobada:'badge-green', rechazada:'badge-red', vencida:'badge-orange', convertida:'badge-green' }
+  const lbl = { borrador:'Borrador', enviada:'Enviada', aprobada:'Aprobada', rechazada:'Rechazada', vencida:'Vencida', convertida:'Convertida' }
+  return `<span class="${m[s]||'badge-stone'} px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap">${lbl[s]||s}</span>`
+}
+function cotTotal(c){
+  const subtotal = (c.cotizaciones_detalle||[]).reduce((s,d)=>s+Number(d.total),0)
+  const desc = Number(c.descuento_pct)||0
+  return subtotal * (1 - desc/100)
+}
+function renderCotizaciones(){
+  const body = $('#cotizaciones-body')
+  if(!state.cotizaciones.length){
+    body.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-stone-500">Sin cotizaciones. Crea la primera con el botón de arriba.</td></tr>`; return
+  }
+  body.innerHTML = state.cotizaciones.map(c=>`
+    <tr class="border-t border-stone-100 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-950/30 transition">
+      <td class="px-3 md:px-4 py-3 font-mono text-xs">${c.folio}</td>
+      <td class="px-3 md:px-4 py-3">${c.cliente_nombre || c.cliente_id || '—'}</td>
+      <td class="px-3 md:px-4 py-3 whitespace-nowrap text-xs" style="color:var(--muted)">${new Date(c.fecha).toLocaleDateString('es-ES')}</td>
+      <td class="px-3 md:px-4 py-3 text-right font-medium">${fmt(cotTotal(c))}</td>
+      <td class="px-3 md:px-4 py-3">${cotBadge(c.estado)}</td>
+      <td class="px-3 md:px-4 py-3 text-right">
+        <button onclick="editCotizacion('${c.id}')" class="text-sm hover:underline font-semibold" style="color:var(--pine)">Abrir</button>
+      </td>
+    </tr>`).join('')
+}
+
+$('#new-cotizacion-btn')?.addEventListener('click', ()=> openCotizacionModal(null))
+
+function openCotizacionModal(c){
+  state.cotEditId = c?.id || null
+  state.cotItems = (c?.cotizaciones_detalle || []).map(d=>({
+    id: d.id, producto_id: d.producto_id,
+    descripcion: d.descripcion, cantidad: Number(d.cantidad),
+    costo_unitario: Number(d.costo_unitario), margen_pct: Number(d.margen_pct),
+    precio_unitario: Number(d.precio_unitario), total: Number(d.total)
+  }))
+  $('#cot-id').value = c?.id || ''
+  $('#cot-cliente').value = c?.cliente_nombre || ''
+  $('#cot-validez').value = c?.validez_dias || 7
+  $('#cot-descuento').value = c?.descuento_pct || 0
+  $('#cot-notas').value = c?.notas || ''
+  // Llenar select de productos
+  $('#cot-producto').innerHTML = '<option value="">— Producto —</option>' +
+    state.products.filter(p=>p.is_active!==false).map(p=>`<option value="${p.id}">${p.name}</option>`).join('')
+  $('#cot-cant').value = 1
+  $('#cot-precio').value = ''
+  renderCotItems()
+  openModal('modal-cotizacion')
+}
+function editCotizacion(id){
+  const c = state.cotizaciones.find(x=>x.id===id); if(!c) return
+  openCotizacionModal(c)
+}
+$('#cot-producto')?.addEventListener('change', ()=>{
+  const pid = $('#cot-producto').value
+  const p = state.products.find(x=>x.id===pid); if(!p) return
+  $('#cot-precio').value = p.sale_price || 0
+})
+$('#cot-add')?.addEventListener('click', ()=>{
+  const pid = $('#cot-producto').value
+  const p = state.products.find(x=>x.id===pid)
+  const desc = p?.name || $('#cot-producto').selectedOptions[0]?.text || 'Producto'
+  const cant = Number($('#cot-cant').value)
+  const precio = Number($('#cot-precio').value)
+  if(!pid || cant <= 0 || precio < 0) return toast('Selecciona producto, cantidad y precio','error')
+  const costo = p?.cost_price || costoCalculado(pid) || 0
+  const margen = precio > 0 ? ((precio - costo) / precio * 100) : 0
+  state.cotItems.push({
+    producto_id: pid, descripcion: desc, cantidad: cant,
+    costo_unitario: costo, margen_pct: margen,
+    precio_unitario: precio, total: cant * precio
+  })
+  $('#cot-producto').value = ''
+  $('#cot-cant').value = 1
+  $('#cot-precio').value = ''
+  renderCotItems()
+})
+function renderCotItems(){
+  const wrap = $('#cot-items')
+  if(!state.cotItems.length){
+    wrap.innerHTML = `<p class="text-xs text-center py-3" style="color:var(--muted)">Agrega productos a la cotización.</p>`
+  } else {
+    wrap.innerHTML = state.cotItems.map((i,idx)=>`
+      <div class="flex justify-between items-center gap-2">
+        <span class="truncate"><b>${i.descripcion}</b> × ${i.cantidad}
+          <span class="text-xs" style="color:var(--muted)">@ ${fmt(i.precio_unitario)} · margen ${i.margen_pct.toFixed(1)}%</span>
+        </span>
+        <span class="font-semibold" style="color:var(--pine)">${fmt(i.total)}</span>
+        <button type="button" onclick="state.cotItems.splice(${idx},1);renderCotItems()" class="text-red-500 p-1 hover:bg-red-50 dark:hover:bg-red-950/30 rounded"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>`).join('')
+  }
+  const subtotal = state.cotItems.reduce((s,i)=>s+Number(i.total),0)
+  const desc = Number($('#cot-descuento').value) || 0
+  $('#cot-total').textContent = fmt(subtotal * (1 - desc/100))
+  icons()
+}
+$('#cot-descuento')?.addEventListener('input', renderCotItems)
+
+$('#cotizacion-form')?.addEventListener('submit', async e=>{
+  e.preventDefault()
+  if(!state.cotItems.length) return toast('Agrega al menos un producto','error')
+  const cliente = $('#cot-cliente').value.trim()
+  if(!cliente) return toast('Indica el cliente','error')
+  const validez = Number($('#cot-validez').value) || 7
+  const descuento = Number($('#cot-descuento').value) || 0
+  const notas = $('#cot-notas').value.trim() || null
+  const subtotal = state.cotItems.reduce((s,i)=>s+Number(i.total),0)
+  const btn = e.target.querySelector('button[type="submit"]')
+  btn.disabled = true; btn.textContent = 'Guardando...'
+  try{
+    const folio = 'COT-' + Date.now().toString().slice(-6)
+    let cotId = state.cotEditId
+    const payload = {
+      folio, cliente_nombre: cliente,
+      estado: 'borrador', validez_dias: validez,
+      descuento_pct: descuento, notas
+    }
+    if(cotId){
+      const { error: updErr } = await sb.from('cotizaciones').update({
+        cliente_nombre: cliente, validez_dias: validez, descuento_pct: descuento, notas
+      }).eq('id', cotId)
+      if(updErr) throw updErr
+      await sb.from('cotizaciones_detalle').delete().eq('cotizacion_id', cotId)
+    } else {
+      const { data: newCot, error: insErr } = await sb.from('cotizaciones').insert(payload).select().single()
+      if(insErr) throw insErr
+      cotId = newCot.id
+    }
+    const rows = state.cotItems.map(i=>({
+      cotizacion_id: cotId, producto_id: i.producto_id,
+      descripcion: i.descripcion, cantidad: i.cantidad,
+      costo_unitario: i.costo_unitario, margen_pct: i.margen_pct,
+      precio_unitario: i.precio_unitario, total: i.total
+    }))
+    const { error: dErr } = await sb.from('cotizaciones_detalle').insert(rows)
+    if(dErr) throw dErr
+    toast(`Cotización ${folio} · ${fmt(subtotal*(1-descuento/100))}`)
+    closeModal('modal-cotizacion'); loadCotizaciones()
+  }catch(err){ toast(err.message||'Error','error') }
+  finally{ btn.disabled = false; btn.textContent = 'Guardar cotización' }
+})
+
+/* ============================================================
+ *  MÓDULO 3 · USUARIOS, ROLES Y PERMISOS
+ * ============================================================ */
+async function loadUsuarios(){
+  if(!state.roles.length) await loadRoles()
+  if(!state.oficinas.length){
+    const { data: ofs } = await sb.from('oficinas').select('id, nombre').order('nombre')
+    state.oficinas = ofs || []
+  }
+  // Perfiles con rol join
+  const { data, error } = await sb.from('perfiles')
+    .select('*, roles(id, nombre), oficinas(id, nombre)')
+    .order('created_at',{ascending:false})
+  if(error) return toast(error.message,'error')
+  state.usuarios = data || []
+  renderUsuarios()
+  renderRoles()
+}
+function renderUsuarios(){
+  const body = $('#usuarios-body')
+  if(!state.usuarios.length){
+    body.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-stone-500">Sin usuarios con perfil. Asigna el primer rol.</td></tr>`; return
+  }
+  body.innerHTML = state.usuarios.map(u=>`
+    <tr class="border-t border-stone-100 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-950/30 transition">
+      <td class="px-3 md:px-4 py-3">
+        <div class="font-medium">${u.nombre}</div>
+        <div class="text-[10px]" style="color:var(--muted)">${u.user_id?.slice(0,8)||''}</div>
+      </td>
+      <td class="px-3 md:px-4 py-3"><span class="badge-blue text-[11px] px-2 py-0.5 rounded-full font-semibold">${u.roles?.nombre || '—'}</span></td>
+      <td class="px-3 md:px-4 py-3 text-xs">${u.oficinas?.nombre || '—'}</td>
+      <td class="px-3 md:px-4 py-3">${u.activo ? '<span class="badge-green text-[11px] px-2 py-0.5 rounded-full font-semibold">Activo</span>' : '<span class="badge-stone text-[11px] px-2 py-0.5 rounded-full font-semibold">Inactivo</span>'}</td>
+      <td class="px-3 md:px-4 py-3 text-right">
+        <button onclick="openUsuarioModal(state.usuarios.find(x=>x.id==='${u.id}'))" class="text-sm hover:underline font-semibold" style="color:var(--pine)">Editar</button>
+      </td>
+    </tr>`).join('')
+}
+
+async function loadRoles(){
+  const [{ data: roles }, { data: perms }] = await Promise.all([
+    sb.from('roles').select('*, roles_permisos(permisos(*))').order('nombre'),
+    sb.from('permisos').select('*').order('modulo, accion')
+  ])
+  state.roles = roles || []
+  state.permisos = perms || []
+}
+function renderRoles(){
+  const wrap = $('#roles-list')
+  if(!state.roles.length){
+    wrap.innerHTML = `<div class="card p-6 text-center"><p class="text-sm" style="color:var(--muted)">Sin roles. Crea el primero.</p></div>`; return
+  }
+  wrap.innerHTML = state.roles.map(r=>{
+    const perms = (r.roles_permisos || []).map(rp=>rp.permisos).filter(Boolean)
+    const byMod = {}
+    perms.forEach(p=>{ (byMod[p.modulo] = byMod[p.modulo]||[]).push(p.accion) })
+    return `
+      <div class="card p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h4 class="font-display text-base">${r.nombre} ${r.es_sistema ? '<span class="badge-stone text-[10px] px-1.5 py-0.5 rounded-full font-semibold ml-1">sistema</span>' : ''}</h4>
+            <p class="text-xs mt-0.5" style="color:var(--muted)">${r.descripcion || ''}</p>
+          </div>
+          ${!r.es_sistema ? `<button onclick="openRolModal(state.roles.find(x=>x.id==='${r.id}'))" class="text-xs hover:underline font-semibold" style="color:var(--pine)">Editar</button>` : ''}
+        </div>
+        <div class="mt-3 flex flex-wrap gap-1">
+          ${Object.entries(byMod).map(([mod,accs])=>`<span class="badge-blue text-[10px] px-1.5 py-0.5 rounded-full font-semibold">${mod}: ${accs.join(',')}</span>`).join('') || '<span class="text-xs" style="color:var(--muted)">Sin permisos asignados</span>'}
+        </div>
+      </div>`
+  }).join('')
+}
+
+$('#new-usuario-btn')?.addEventListener('click', ()=>{
+  if(!state.roles.length) return toast('Crea un rol primero','error')
+  openUsuarioModal(null)
+})
+function openUsuarioModal(u){
+  $('#usuario-modal-title').textContent = u ? 'Editar usuario' : 'Nuevo usuario'
+  $('#us-id').value = u?.id || ''
+  $('#us-user-id').value = u?.user_id || ''
+  $('#us-email').value = ''
+  $('#us-email').placeholder = u ? 'No se modifica el correo' : 'usuario@correo.com'
+  $('#us-email').disabled = !!u
+  $('#us-nombre').value = u?.nombre || ''
+  $('#us-rol').innerHTML = state.roles.map(r=>`<option value="${r.id}" ${u?.rol_id===r.id?'selected':''}>${r.nombre}</option>`).join('')
+  $('#us-oficina').innerHTML = '<option value="">—</option>' + state.oficinas.map(o=>`<option value="${o.id}" ${u?.oficina_id===o.id?'selected':''}>${o.nombre}</option>`).join('')
+  $('#us-activo').checked = u ? u.activo : true
+  openModal('modal-usuario')
+}
+$('#usuario-form')?.addEventListener('submit', async e=>{
+  e.preventDefault()
+  const id = $('#us-id').value
+  const rolId = $('#us-rol').value
+  if(!rolId) return toast('Selecciona un rol','error')
+  const payload = {
+    nombre: $('#us-nombre').value.trim(),
+    rol_id: rolId,
+    oficina_id: $('#us-oficina').value || null,
+    activo: $('#us-activo').checked
+  }
+  try{
+    if(id){
+      const { error } = await sb.from('perfiles').update(payload).eq('id', id)
+      if(error) throw error
+    } else {
+      // El user_id debe venir de un auth.user existente; para simplificar,
+      // pedimos al admin que ingrese el correo y buscamos en auth (no es posible desde el cliente
+      // sin service_role). Solución: pedimos el user_id directamente o usamos un RPC.
+      const email = $('#us-email').value.trim()
+      if(!email) throw new Error('Indica el correo del usuario ya registrado')
+      toast('Para vincular un usuario por correo, necesitas un RPC en Supabase. Por ahora pega el user_id (UUID) en el campo correo y se guardará tal cual.','info')
+      // Si lo ingresado parece un UUID, lo usamos
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(email)
+      if(!isUuid) throw new Error('Ingresa el UUID del usuario (auth.users.id) o crea un RPC buscar_usuario_por_email(email)')
+      payload.user_id = email
+      const { error } = await sb.from('perfiles').insert(payload)
+      if(error) throw error
+    }
+    toast('Usuario guardado'); closeModal('modal-usuario'); loadUsuarios()
+    // Recargar propio perfil si es el usuario actual
+    if(state.user && id && state.userProfile?.id === id){
+      await loadUserProfile(state.user.id); applyNavVisibility()
+    }
+  }catch(err){ toast(err.message||'Error','error') }
+})
+
+$('#new-rol-btn')?.addEventListener('click', ()=>{
+  if(!state.permisos.length){
+    toast('No hay permisos cargados. Crea los registros en la tabla permisos (módulo × acción).','error')
+    return
+  }
+  openRolModal(null)
+})
+function openRolModal(r){
+  $('#rol-modal-title').textContent = r ? 'Editar rol' : 'Nuevo rol'
+  $('#ro-id').value = r?.id || ''
+  $('#ro-nombre').value = r?.nombre || ''
+  $('#ro-desc').value = r?.descripcion || ''
+  const marked = new Set((r?.roles_permisos||[]).map(rp=>rp.permisos?.id).filter(Boolean))
+  // Renderizar matriz módulo × acción
+  const html = MODULOS_RBAC.map(([mod,label])=>{
+    const cells = ACCIONES_RBAC.map(a=>{
+      const perm = state.permisos.find(p=>p.modulo===mod && p.accion===a)
+      const checked = perm && marked.has(perm.id)
+      return `<label class="filter-pill" style="font-size:.7rem;padding:.35rem .55rem">
+        <input type="checkbox" data-mod="${mod}" data-acc="${a}" data-id="${perm?.id||''}" ${checked?'checked':''} ${!perm?'disabled':''}/>
+        ${a}
+      </label>`
+    }).join('')
+    return `<div class="flex items-center gap-2 flex-wrap py-1.5">
+      <span class="text-xs font-semibold w-32 flex-shrink-0" style="color:var(--ink-2)">${label}</span>
+      <div class="flex gap-1 flex-wrap">${cells}</div>
+    </div>`
+  }).join('')
+  $('#ro-permisos').innerHTML = html
+  icons()
+}
+$('#rol-form')?.addEventListener('submit', async e=>{
+  e.preventDefault()
+  const id = $('#ro-id').value
+  const nombre = $('#ro-nombre').value.trim()
+  const descripcion = $('#ro-desc').value.trim() || null
+  if(!nombre) return toast('Indica el nombre del rol','error')
+  // Recoger permisos marcados
+  const checkedIds = []
+  $$('#ro-permisos input[type=checkbox]:checked').forEach(cb=>{
+    if(cb.dataset.id) checkedIds.push(cb.dataset.id)
+  })
+  try{
+    let rolId = id
+    if(id){
+      const { error } = await sb.from('roles').update({ nombre, descripcion }).eq('id', id)
+      if(error) throw error
+      await sb.from('roles_permisos').delete().eq('rol_id', id)
+    } else {
+      const { data: newRol, error } = await sb.from('roles').insert({ nombre, descripcion }).select().single()
+      if(error) throw error
+      rolId = newRol.id
+    }
+    if(checkedIds.length){
+      const rows = checkedIds.map(pid=>({ rol_id: rolId, permiso_id: pid }))
+      const { error: rpErr } = await sb.from('roles_permisos').insert(rows)
+      if(rpErr) throw rpErr
+    }
+    toast('Rol guardado'); closeModal('modal-rol'); loadUsuarios()
+    // Si el rol editado es el del usuario actual, refrescar permisos
+    if(state.userProfile?.rol_id === rolId){
+      await loadUserProfile(state.user.id); applyNavVisibility()
+    }
+  }catch(err){ toast(err.message||'Error','error') }
+})
 
 /* MODALES */
 $$('[data-close]').forEach(b=>b.addEventListener('click', ()=> closeModal(b.dataset.close)))
