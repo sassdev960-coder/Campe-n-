@@ -935,11 +935,18 @@ tailwind.config = {
       <section id="view-sale" class="view">
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6">
           <div class="xl:col-span-2 card p-4 md:p-5">
-            <div class="relative mb-3">
-              <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400"></i>
-              <input id="sale-search" placeholder="Buscar producto por nombre o SKU..." class="input has-icon"/>
+            <div class="flex gap-2 mb-3">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400"></i>
+                <input id="sale-search" placeholder="Buscar por nombre, SKU o color..." class="input has-icon"/>
+              </div>
+              <div class="relative" style="min-width:200px;max-width:240px">
+                <i data-lucide="scan-line" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style="color:var(--muted)"></i>
+                <input id="sale-barcode" placeholder="Escanear o SKU + Enter" class="input" style="padding-left:2.4rem" autocomplete="off"/>
+              </div>
             </div>
-            <div id="sale-product-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3 md:max-h-[65vh] md:overflow-y-auto"></div>
+            <div id="sale-color-chips" class="flex gap-1.5 mb-3 flex-wrap empty:hidden"></div>
+            <div id="sale-product-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3 md:max-h-[60vh] md:overflow-y-auto"></div>
           </div>
           <div id="cart-container" class="card p-4 md:p-5 space-y-4">
             <div class="flex items-center justify-between">
@@ -997,8 +1004,11 @@ tailwind.config = {
         <div class="flex items-center gap-2 flex-wrap">
           <div class="relative flex-1 min-w-[160px]">
             <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400"></i>
-            <input id="product-search" placeholder="Buscar producto..." class="input has-icon"/>
+            <input id="product-search" placeholder="Buscar por nombre, SKU, color o código de barras..." class="input has-icon"/>
           </div>
+          <select id="product-color-filter" class="input" style="max-width:180px">
+            <option value="">Todos los colores</option>
+          </select>
           <label class="filter-pill">
             <input id="show-inactive" type="checkbox"/>
             Inactivos
@@ -1222,6 +1232,20 @@ tailwind.config = {
           <div>
             <label class="lbl" for="pf-category">Categoría</label>
             <input id="pf-category" placeholder="Ej. Billeteras" class="input"/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="lbl" for="pf-color">Color</label>
+            <input id="pf-color" placeholder="Ej. Rojo, Negro, Café" class="input" list="pf-color-list"/>
+            <datalist id="pf-color-list"></datalist>
+          </div>
+          <div>
+            <label class="lbl" for="pf-barcode">Código de barras</label>
+            <div class="relative">
+              <i data-lucide="scan-line" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style="color:var(--muted)"></i>
+              <input id="pf-barcode" placeholder="Escanear o escribir" class="input" style="padding-left:2.4rem" autocomplete="off"/>
+            </div>
           </div>
         </div>
         <div>
@@ -2309,11 +2333,17 @@ async function loadProducts(){
 function renderProducts(){
   const q = ($('#product-search')?.value || '').toLowerCase()
   const showInactive = $('#show-inactive')?.checked
+  const colorFiltro = $('#product-color-filter')?.value || ''
   const list = state.products.filter(p=>{
     if(!showInactive && !p.is_active) return false
+    if(colorFiltro && (p.color||'').toLowerCase() !== colorFiltro.toLowerCase()) return false
     if(!q) return true
-    return p.name.toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q)
+    return p.name.toLowerCase().includes(q)
+      || (p.sku||'').toLowerCase().includes(q)
+      || (p.color||'').toLowerCase().includes(q)
+      || (p.codigo_barras||'').toLowerCase().includes(q)
   })
+  refreshColorFilter()
   if(!list.length){
     $('#product-grid').innerHTML = `
       <div class="col-span-full card p-10 text-center">
@@ -2340,6 +2370,7 @@ function renderProducts(){
                 <p class="text-xs mt-1 truncate" style="color:var(--muted)">
                   ${p.sku}${p.category ? ' · ' + p.category : ''}
                 </p>
+                ${p.color ? `<div class="flex items-center gap-1.5 mt-1.5"><span class="text-[10px] uppercase font-semibold tracking-wide" style="color:var(--muted)">Color</span>${colorSwatch(p.color)}</div>` : ''}
               </div>
               ${!p.is_active ? `<span class="badge-stone text-[10px] px-2 py-0.5 rounded-full font-semibold whitespace-nowrap">Inactivo</span>` : ''}
             </div>
@@ -2378,6 +2409,9 @@ function openProductModal(p){
   $('#pf-name').value = p?.name || ''
   $('#pf-desc').value = p?.description || ''
   $('#pf-category').value = p?.category || ''
+  $('#pf-color').value = p?.color || ''
+  $('#pf-barcode').value = p?.codigo_barras || ''
+  refreshColorDatalist()
   $('#pf-cost').value = p?.cost_price ?? ''
   $('#pf-price').value = p?.sale_price ?? ''
   $('#pf-stock').value = p?.stock ?? ''
@@ -2450,6 +2484,8 @@ $('#product-form').addEventListener('submit', async e=>{
     name: $('#pf-name').value.trim(),
     description: $('#pf-desc').value.trim(),
     category: $('#pf-category').value.trim(),
+    color: $('#pf-color').value.trim() || null,
+    codigo_barras: $('#pf-barcode').value.trim() || null,
     cost_price: Number($('#pf-cost').value),
     sale_price: Number($('#pf-price').value),
     stock: Number($('#pf-stock').value),
@@ -2495,7 +2531,14 @@ async function loadSaleView(){
 }
 function renderSaleGrid(){
   const q = ($('#sale-search')?.value || '').toLowerCase()
-  const list = state.products.filter(p=>p.is_active && (!q || p.name.toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q)))
+  const colorSel = $('#sale-color-chips')?.dataset.sel || ''
+  const list = state.products.filter(p=>p.is_active && (!q ||
+    p.name.toLowerCase().includes(q) ||
+    (p.sku||'').toLowerCase().includes(q) ||
+    (p.color||'').toLowerCase().includes(q) ||
+    (p.codigo_barras||'').toLowerCase().includes(q)
+  ) && (!colorSel || (p.color||'').toLowerCase() === colorSel))
+  refreshSaleColorChips()
   if(!list.length){
     $('#sale-product-grid').innerHTML = `<div class="col-span-full card p-10 text-center"><div class="empty-icon"><i data-lucide="package-search" class="w-6 h-6"></i></div><p class="font-display font-semibold">Sin productos disponibles</p><p class="text-sm text-stone-500 mt-1">Agrega productos primero</p></div>`
     icons(); return
@@ -2509,6 +2552,7 @@ function renderSaleGrid(){
       </div>
       <div class="p-3">
         <div class="font-medium text-sm leading-snug" style="color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em">${p.name}</div>
+        ${p.color ? `<div class="mt-1">${colorSwatch(p.color)}</div>` : ''}
         <div class="flex items-center justify-between mt-1.5 gap-2">
           <span class="font-display text-[15px] whitespace-nowrap" style="color:var(--saddle)">${fmt(p.sale_price)}</span>
           <span class="text-[10.5px] whitespace-nowrap ${p.stock<=0?'font-semibold':''}" style="color:${p.stock<=0?'var(--clay)':'var(--muted)'}">${p.stock} disp.</span>
@@ -3637,6 +3681,135 @@ $('#rol-form')?.addEventListener('submit', async e=>{
     }
   }catch(err){ toast(err.message||'Error','error') }
 })
+
+/* ============================================================
+ *  MÓDULO ADICIONAL · Color y código de barras
+ *  - colorSwatch: badge visual con el color del producto
+ *  - refreshColorFilter: llena el select de productos con colores únicos
+ *  - refreshColorDatalist: llena el datalist del modal producto
+ *  - refreshSaleColorChips: chips clicables en la vista de venta
+ *  - listener #sale-barcode: al pulsar Enter busca por SKU o código de barras
+ * ============================================================ */
+
+// Tabla de colores conocidos con su hex. Cualquier color no listado se
+// muestra como badge gris con el nombre.
+const COLOR_PALETTE = {
+  rojo:'#c0392b', roja:'#c0392b', carmesí:'#9b1b30', bordo:'#7a1f2b', vino:'#5e2129',
+  naranja:'#e67e22', ámbar:'#d68910', mostaza:'#c79a00',
+  amarillo:'#f1c40f', dorado:'#b8860b',
+  verde:'#27ae60', esmeralda:'#2e8b57', oliva:'#6b7a32', menta:'#98ff98',
+  turquesa:'#1abc9c', aqua:'#00ced1',
+  azul:'#2980b9', marino:'#1c2833', celeste:'#5dade2', índigo:'#4b0082',
+  violeta:'#8e44ad', morado:'#6c3483', lila:'#b08bd6',
+  rosa:'#f5b7b1', fucsia:'#ff00ff', magenta:'#c71585',
+  marrón:'#7b4f2a', café:'#6f4e37', chocolate:'#3e2723', cuero:'#8b4d2c', terracota:'#b06a3b',
+  beige:'#f5f5dc', arena:'#e8d8b0', crudo:'#f8f3e9', marfil:'#fffff0',
+  negro:'#1a1a1a', gris:'#7f8c8d', plomo:'#566573', plateado:'#c0c0c0',
+  blanco:'#ffffff', perla:'#eae0d0'
+}
+
+function colorHex(nombre){
+  if(!nombre) return null
+  const key = nombre.trim().toLowerCase()
+  return COLOR_PALETTE[key] || null
+}
+
+function colorSwatch(nombre){
+  if(!nombre) return ''
+  const hex = colorHex(nombre)
+  const label = nombre.trim()
+  if(hex){
+    // Determinar si el color es claro (para contraste del texto)
+    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16)
+    const lum = (0.299*r + 0.587*g + 0.114*b) / 255
+    const textColor = lum > 0.6 ? '#1a1a1a' : '#fff'
+    return `<span class="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full" style="background:${hex};color:${textColor};border:1px solid rgba(0,0,0,.12)">
+      <span class="w-2 h-2 rounded-full" style="background:${textColor};opacity:.85"></span>${label}
+    </span>`
+  }
+  // Color no reconocido: badge gris con muestra genérica
+  return `<span class="badge-stone text-[11px] px-2 py-0.5 rounded-full font-semibold whitespace-nowrap inline-flex items-center gap-1">
+    <span class="w-2 h-2 rounded-full" style="background:linear-gradient(45deg,#c0392b,#f1c40f,#2980b9,#27ae60)"></span>${label}
+  </span>`
+}
+
+function coloresUnicos(){
+  const set = new Set()
+  state.products.forEach(p=>{
+    if(p.color && p.color.trim()) set.add(p.color.trim())
+  })
+  return [...set].sort((a,b)=>a.localeCompare(b,'es'))
+}
+
+function refreshColorFilter(){
+  const sel = $('#product-color-filter')
+  if(!sel) return
+  const actual = sel.value
+  const colores = coloresUnicos()
+  sel.innerHTML = '<option value="">Todos los colores</option>' +
+    colores.map(c=>`<option value="${c}" ${c===actual?'selected':''}>${c}</option>`).join('')
+  if(actual && colores.includes(actual)) sel.value = actual
+}
+
+function refreshColorDatalist(){
+  const dl = $('#pf-color-list')
+  if(!dl) return
+  dl.innerHTML = coloresUnicos().map(c=>`<option value="${c}">`).join('')
+}
+
+$('#product-color-filter')?.addEventListener('change', renderProducts)
+
+function refreshSaleColorChips(){
+  const wrap = $('#sale-color-chips')
+  if(!wrap) return
+  const sel = wrap.dataset.sel || ''
+  const colores = coloresUnicos()
+  if(!colores.length){ wrap.innerHTML = ''; return }
+  wrap.innerHTML = colores.map(c=>{
+    const active = c === sel
+    return `<button type="button" onclick="toggleSaleColorChip('${c.replace(/'/g,"\\'")}')"
+      class="text-xs px-2.5 py-1 rounded-full font-semibold border transition ${active?'':'opacity-70 hover:opacity-100'}"
+      style="${active ? `background:${colorHex(c)||'var(--pine)'};color:#fff;border-color:${colorHex(c)||'var(--pine)'}` : `background:var(--surface-2);color:var(--ink-2);border-color:var(--line)`}">
+      ${c}
+    </button>`
+  }).join('')
+  icons()
+}
+
+function toggleSaleColorChip(c){
+  const wrap = $('#sale-color-chips')
+  if(!wrap) return
+  const current = wrap.dataset.sel || ''
+  wrap.dataset.sel = current === c ? '' : c
+  renderSaleGrid()
+}
+
+// Listener del input de escaneo / SKU: Enter agrega al carrito
+$('#sale-barcode')?.addEventListener('keydown', e=>{
+  if(e.key !== 'Enter') return
+  e.preventDefault()
+  const v = (e.target.value || '').trim().toLowerCase()
+  if(!v) return
+  const p = state.products.find(x=>
+    x.is_active !== false && (
+      (x.sku||'').toLowerCase() === v ||
+      (x.codigo_barras||'').toLowerCase() === v
+    )
+  )
+  if(p){
+    if(p.stock <= 0){ toast(`Sin stock de ${p.name}`,'error'); return }
+    addToCart(p.id)
+    e.target.value = ''
+    toast(`${p.name} agregado`)
+  } else {
+    toast('No se encontró producto con ese SKU / código','error')
+  }
+})
+
+// Auto-focus del input de escaneo al entrar a la vista de venta
+// (comentado para no robar el foco en móvil; descomenta si usas lector fijo)
+// const _origLoadSaleView = loadSaleView
+// loadSaleView = async function(){ await _origLoadSaleView(); setTimeout(()=>$('#sale-barcode')?.focus(), 200) }
 
 /* MODALES */
 $$('[data-close]').forEach(b=>b.addEventListener('click', ()=> closeModal(b.dataset.close)))
