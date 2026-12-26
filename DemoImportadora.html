@@ -390,6 +390,67 @@ select{appearance:none;cursor:pointer;padding-right:34px;text-overflow:ellipsis}
  .search input::placeholder{font-size:.77rem}
  .move{font-size:.8rem}
 }
+#quickMatches{margin-top:8px;background:var(--panel);border-radius:var(--r);padding:6px 12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+#quickMatches .btn{margin:4px;padding:0 10px;font-size:.82rem}
+.quickRow,.partHit,.saleTools,.saleSelected,.saleSearch{display:flex;align-items:center;gap:10px}
+.quickRow+.quickRow,.partHit+.partHit{border-top:1px solid var(--line)}
+.quickRow>.btn,.itemQty{flex:none}
+.quickRow .partHit{flex:1}
+.partHit{width:100%;text-align:left;padding:11px 6px;min-height:56px;justify-content:space-between}
+.partHit:hover,.partHit:focus-visible,.partHit.highlight{background:var(--soft);color:var(--blue);border-radius:9px}
+.itemText,.itemQty{display:grid;gap:3px;line-height:1.35}
+.itemText{min-width:0;flex:1;font-size:.88rem}
+.itemQty{font-size:.84rem;text-align:right}
+.itemText span,.itemQty small,.hitCount,.saleForm .operator{font-size:.76rem;color:var(--muted);font-weight:600}
+.itemQty small.zero{color:var(--red)}
+.hitCount{padding:7px 5px}
+.salePicker,.saleForm,.saleFields>*{min-width:0}
+.saleForm{gap:12px}
+.saleForm .btn:disabled{opacity:.48;box-shadow:none;cursor:default}
+.saleTools{justify-content:space-between;margin-bottom:6px}
+.saleTools .btn{min-height:38px;padding:0 10px;font-size:.82rem}
+.saleSearch{position:relative}
+.saleSearch input{padding-left:38px;line-height:1.25}
+.saleSearch .icon{position:absolute;left:12px;color:var(--blue);pointer-events:none}
+.saleSearch input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.saleSearch input::placeholder{font-size:.9rem;color:var(--muted)}
+.saleFields{display:grid;grid-template-columns:minmax(0,1fr) 6.2rem;gap:10px}
+.saleFields input{text-align:center}
+.saleFields select{padding-left:9px;padding-right:27px;text-overflow:ellipsis}
+.hitList:not(:empty){max-height:clamp(125px,23dvh,220px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:11px;padding:0 5px;scrollbar-width:thin}
+.saleSelected{border:1px solid var(--line);margin-top:10px;padding:11px;border-radius:12px;background:var(--pale);gap:8px}
+.saleSelected>.icon{color:var(--green);width:17px}
+.saleSelected .btn{padding:0 7px;color:var(--blue);font-size:.81rem;flex:none;min-height:42px}
+.saleForm #result:empty{display:none}
+.saleForm #result{padding:11px 13px;font-size:.83rem}
+.saleForm #result strong{font-size:1.02rem}
+.opening{padding:12px;border-radius:12px;background:var(--soft);color:var(--txt);font-size:.84rem}
+.opening p{margin:7px 0 0;font-size:.78rem}
+#form>.link{justify-self:start;padding:0 4px}
+@media(max-width:500px){
+ .saleFields{grid-template-columns:minmax(0,1fr) 5.6rem}
+ .saleFields select{font-size:1rem}
+ .saleForm .itemText{font-size:.84rem}
+ .saleSelected .btn .icon{display:none}
+ .quickRow .itemQty{display:none}
+ .quickRow .partHit{padding-left:0}
+ #quickMatches{padding-inline:9px}
+ .itemText span,.itemQty small{font-size:.73rem}
+ .saleForm .operator{margin:0}
+ .saleForm .full{min-height:46px}
+}
+@media(max-width:360px){
+ .saleSelected>.icon{display:none}
+ .saleFields{grid-template-columns:minmax(0,1fr) 4.6rem;gap:6px}
+ .saleTools .btn{font-size:.76rem}
+ .saleSearch input::placeholder{font-size:.79rem}
+ .itemQty{font-size:.76rem}
+}
+@media(max-width:350px){
+ .saleFields{grid-template-columns:100%;gap:10px}
+ .saleFields label:last-child{flex-direction:row;align-items:center;justify-content:space-between}
+ .saleFields input{width:45%}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
  aside,header,footer,.actions,.btn,#toast,#dayRange{display:none!important}
@@ -472,8 +533,19 @@ const Stock=(()=>{
   return d;
  }
  function matches(p,query){
-  const key=norm([p.code,p.name,p.fit,groups[p.g],...p.bins].join(' '));
-  return query.trim().split(/\s+/).every(word=>key.includes(norm(word)));
+  const fields=[p.code,p.name,p.fit,groups[p.g],...p.bins].map(norm);
+  const range=p.fit.match(/\b(\d{4})\s*(?:[-–—]|a)\s*(\d{4})\b/i);
+  return query.trim().split(/\s+/).map(norm).every(word=>fields.some(f=>f.includes(word))||
+    (range&&word.length===4&&/^\d+$/.test(word)&&+range[1]<=+word&&+word<=+range[2]));
+ }
+ function searchParts(parts,query){
+  const q=norm(query);
+  if(!q)return query.trim()?[]:parts.slice();
+  const rank=p=>norm(p.code)===q?0:norm(p.code).startsWith(q)?1:norm(p.name).startsWith(q)?2:3;
+  return parts.filter(p=>matches(p,query)).sort((a,b)=>rank(a)-rank(b));
+ }
+ function bestMatch(items,query){
+  return items.length===1||items.length&&norm(items[0].code)===norm(query)?items[0]:null;
  }
  function processMove(d,uid,input,time=Date.now()){
   const u=member(d,uid),kind=input.kind,closing=kind==='receive'||kind==='cancel';
@@ -498,7 +570,7 @@ const Stock=(()=>{
   p.q[site]+=n*sign;
   d.moves.push(m);return m;
  }
- function savePart(d,uid,input){
+ function savePart(d,uid,input,opening){
    check(can(member(d,uid),'manage'),'Solo administración puede modificar el catálogo.');
    const p={...input,code:clean(input.code).toUpperCase(),name:clean(input.name),fit:clean(input.fit)};
    const old=part(d,p.id);
@@ -508,7 +580,10 @@ const Stock=(()=>{
    check(int(p.min,0,9999),'Usa un mínimo entero entre 0 y 9999.');
    check(p.bins?.length===4&&p.bins.every(b=>clean(b)),'Asigna un estante a cada ubicación.');
    if(old){p.q=old.q;p.id=old.id;Object.assign(old,p);return old}
-   p.id=d.parts.length+1;p.q=[0,0,0,0];d.parts.push(p);return p;
+   if(opening)check(int(opening.site,0,3)&&int(opening.n,1,9999),'Indica entre 1 y 9999 unidades iniciales en la sede elegida.');
+   p.id=d.parts.length+1;p.q=[0,0,0,0];d.parts.push(p);
+   if(opening)processMove(d,uid,{kind:'in',site:opening.site,n:opening.n,pid:p.id,note:'Stock inicial'});
+   return p;
  }
  function saveUser(d,uid,input){
   check(can(member(d,uid),'manage'),'Solo administración puede modificar el equipo.');
@@ -522,7 +597,7 @@ const Stock=(()=>{
   if(old)Object.assign(old,user);else d.users.push(user);
   return user;
  }
- return {loc,small,groups,roles,verbs,sum,norm,total,stamp,part,member,onWay,can,seed,matches,processMove,savePart,saveUser};
+ return {loc,small,groups,roles,verbs,sum,norm,total,stamp,part,member,onWay,can,seed,matches,searchParts,bestMatch,processMove,savePart,saveUser};
 })();
 if(typeof module!=='undefined')module.exports=Stock;
 
@@ -599,7 +674,25 @@ function render(){
  $('top').innerHTML=logo+`<div class="date">${svg('calendar')}${dateLabel(new Date().toLocaleDateString('sv-SE'),{weekday:'long',day:'numeric',month:'long'})}</div><div class="tools">${btn('guide','Demo','play','soft')}${single('theme',dark?'sun':'moon',dark?'Tema claro':'Tema oscuro')}<button class="profile" data-a="switch" aria-label="Cambiar perfil de prueba"><span class="avatar">${initials(u)}</span><span class="who"><b>${esc(u.name)}</b><small>${roles[u.role]}</small></span>${svg('down')}</button></div>`;
  $('main').innerHTML=(admin()?'':`<button class="viewAs" data-a="switch">${roles[u.role]} · ${label(u)} <b>Cambiar perfil</b></button>`)+[inventory,historyPage,transferPage,teamPage,reports][page]();
  $('foot').innerHTML='Arnel System · Demo con datos ficticios. '+(limited?'Los cambios duran hasta recargar.':'Cambios solo en este navegador.')+' '+btn('guide','Ver guía','','link');
- if(page===0){$('query').oninput=e=>{query=e.target.value;catalog()};$('cat').onchange=e=>{cat=+e.target.value;catalog()};catalog()}
+ if(page===0){
+  const input=$('query');
+  input.setAttribute('enterkeyhint','search');
+  input.setAttribute('aria-controls','quickMatches rows');
+  input.oninput=()=>{query=input.value;catalog()};
+  input.onkeydown=e=>{
+   if(e.isComposing)return;
+   if(e.key==='Escape'){e.preventDefault();query=input.value='';catalog();return}
+   if(!query.trim())return;
+   if(e.key==='ArrowDown'){e.preventDefault();$('quickMatches').querySelector('button')?.focus()}
+   if(e.key==='Enter'){
+    e.preventDefault();input.blur();
+    const item=Stock.bestMatch(catalogItems(),query);
+    if(item)detail(item.id);
+    else $('quickMatches').scrollIntoView({block:'nearest'});
+   }
+  };
+  $('cat').onchange=e=>{cat=+e.target.value;catalog()};catalog()
+ }
  if($('dayRange')){setPlot(days-1);$('dayRange').oninput=e=>setPlot(+e.target.value);document.querySelector('.trend svg').onclick=e=>{const box=e.currentTarget.getBoundingClientRect(),i=Math.max(0,Math.min(days-1,Math.round((e.clientX-box.left)*(days-1)/box.width)));$('dayRange').value=i;setPlot(i)}}
  if($('days'))$('days').onchange=e=>{days=+e.target.value;render()};
 }
@@ -610,6 +703,7 @@ function operate(p){
 }
 function inventory(){
  return `<section class="hero"><div><h1>Inventario de repuestos</h1><p>${db.parts.length} referencias <span>·</span> ${whole(allTotal())} piezas en stock</p><label class="search">${svg('search')}<input type="search" id="query" aria-label="Buscar repuesto" placeholder="Código, pieza o vehículo" autocomplete="off" value="${esc(query)}"></label></div></section>
+ <div id="quickMatches" hidden></div>
  <div class="places">${loc.map((l,i)=>{let n=currentStock(i);return `<button data-a="place" data-v="${i}" aria-pressed="${place===i}"><span class="chip">${svg(i<2?'warehouse':'shop')}</span><span><small>${l}</small><strong>${whole(n)}</strong> <small>uds.</small></span><span class="track"><i style="width:${100*n/Math.max(1,allTotal())}%"></i></span></button>`}).join('')}</div>
  <div class="head stockHead"><div><h2>${place<0?'Existencias por sede':loc[place]}</h2><small id="matches"></small></div><div class="actions">${operate()}</div></div>
  <section class="panel catalog"><div class="bar">${choose('cat','Categoría',[[-1,'Categorías'],...groups.map((v,i)=>[i,v])],cat)}
@@ -617,8 +711,21 @@ function inventory(){
  ${admin()?btn('part','Nuevo repuesto','plus','soft'):''}</div>
  <div id="rows"></div></section>`
 }
+function catalogItems(){
+ return Stock.searchParts(db.parts,query).filter(p=>(cat<0||p.g===cat)&&(!lowOnly||(place<0?p.q.some(n=>n<=p.min):p.q[place]<=p.min)));
+}
+function partSummary(p,i){
+ const amount=i<0?total(p):p.q[i];
+ return `<span class="itemText"><b>${esc(p.name)}</b><span>${esc(p.code)} · ${esc(p.fit)}</span></span><span class="itemQty"><b>${money(p.price)}</b><small class="${amount===0?'zero':''}">${amount} uds.${i<0?' en total':''}</small></span>`
+}
 function catalog(){
- const items=db.parts.filter(p=>matches(p,query)&&(cat<0||p.g===cat)&&(!lowOnly||(place<0?p.q.some(n=>n<=p.min):p.q[place]<=p.min)));
+ const items=catalogItems(),quick=$('quickMatches');
+ quick.hidden=!query.trim();
+ if(!quick.hidden){
+  quick.innerHTML=`<div class="hitCount" role="status">${items.length?items.length===1?'1 resultado · Toca para abrir':'Coincidencias · '+items.length:'Sin coincidencias'}</div>`+
+   items.slice(0,4).map(p=>`<div class="quickRow"><button class="partHit" data-a="detail" data-v="${p.id}">${partSummary(p,-1)}</button>${allowed('out')?btn('out','Vender','','soft',p.id):''}</div>`).join('')+
+   (!items.length?btn('clear','Limpiar filtros','reset','soft')+(admin()?btn('part','Nuevo repuesto','plus','soft'):''):'')
+ }
  $('matches').innerHTML=items.length+' de '+db.parts.length+' referencias'+(place<0?'':btn('place','Ver todas las sedes','','link',-1));
  $('rows').innerHTML=!items.length?empty('No hay coincidencias. Prueba con otro código o categoría.')+btn('clear','Limpiar filtros','reset','soft'):
  `<div class="stockRow labels"><span>Repuesto / Código de fábrica</span>${loc.map((l,i)=>`<span class="${place===i?'chosen':''}">${l.split(' ').join('<br>')}</span>`).join('')}<span>Total</span></div>`+
@@ -692,12 +799,18 @@ function reports(){
 }
 
 const info=items=>`<dl>${items.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+let returnToSale=null;
 function modal(title,html){
+ returnToSale=null;
  const box=$('modal');
  box.innerHTML=`<div class="row modalTop"><h2 id="title">${esc(title)}</h2>${single('close','close','Cerrar')}</div>${html}`;
  if(!box.open)box.showModal();box.scrollTop=0;
 }
-function closeBox(){if($('modal').open)$('modal').close()}
+function closeBox(){
+ if(returnToSale){const resume=returnToSale;returnToSale=null;resume();return}
+ if($('modal').open)$('modal').close()
+}
+$('modal').oncancel=e=>{if(returnToSale){e.preventDefault();closeBox()}};
 function done(text,n){save();closeBox();if(n==null)render();else go(n);notify(text)}
 const field=(id,name,value='',type='',req=true,max=55)=>`<label>${name}<input id="${id}" value="${esc(value)}" autocomplete="off" maxlength="${max}" ${type?'inputmode="'+type+'"':''} ${req?'required':''}></label>`;
 const val=id=>$(id).value.trim();
@@ -718,20 +831,96 @@ function movement(id){
  const m=db.moves.find(m=>m.id===+id&&inView(m));if(!m)return;
  modal(verbs[m.kind]+' #'+m.id,info([['Pieza',esc(m.name)],['Código',esc(m.code)],['Fecha',fmt(m.time)],['Sede',loc[m.site]],['Responsable',esc(m.by)],['Unidades',m.n],...(m.tid?[['Traslado','#'+m.tid]]:[]),...(m.unit&&(admin()||m.kind==='out')?[['Total',money(m.unit*m.n)]]:[]),['Referencia',esc(m.note||'Sin referencia')]])+btn('detail','Ver ficha','box','soft',m.pid))
 }
+function sale(id,draft){
+ if(!allowed('out'))return;
+ const sites=locOptions().filter(([i])=>allowed('out',i));
+ const site=draft?.site??(sites.some(([i])=>i===place)?place:sites[0][0]);
+ const initial=draft?.search??(page===0?query.trim():'');
+ let selected=part(db,id)||(!draft&&initial?Stock.bestMatch(catalogItems(),initial):null);
+ let results=[],cursor=-1;
+ form('Registrar venta',
+  `<div class="salePicker">
+    <div class="saleTools"><label for="saleQuery">Repuesto</label>${admin()?btn('saleNew','Nuevo repuesto','plus','soft'):''}</div>
+    <div class="saleSearch">${svg('search')}<input type="search" id="saleQuery" aria-label="Buscar repuesto en venta" placeholder="Código, pieza o vehículo" autocomplete="off" enterkeyhint="search" maxlength="90" aria-controls="saleHits" value="${esc(selected?'':initial)}"></div>
+    <div id="saleHits"></div><div id="chosenPart"></div>
+   </div>`+
+  '<div class="saleFields">'+wrap('Ubicación',choose('site','Sede de operación',sites,site))+
+  field('qty','Unidades',draft?.qty??'1','numeric',true,4)+'</div>'+
+  '<div id="result" aria-live="polite"></div>'+field('note','Referencia (opcional)',draft?.note??'','',false,90)+
+  '<p class="operator">Responsable · '+esc(user().name)+'</p>',
+  'Confirmar venta',()=>{
+   if(!selected||input.value.trim())throw Error('Selecciona un repuesto antes de confirmar.');
+   const m=Stock.processMove(db,uid,{kind:'out',site:+val('site'),pid:selected.id,n:+val('qty'),note:val('note')});
+   mode='all';if(page===0){query=selected.code;cat=-1;lowOnly=false}
+   done('Venta registrada · '+m.n+' uds. en '+loc[m.site]);
+  });
+ const input=$('saleQuery'),hits=$('saleHits'),chosen=$('chosenPart'),submit=$('form').querySelector('[type=submit]');
+ $('form').classList.add('saleForm');
+ function update(){
+  const i=+val('site'),n=Number(val('qty')),p=selected;
+  $('error').textContent='';
+  chosen.innerHTML=p?`<div class="saleSelected">${svg('check')}<div class="itemText"><b>${esc(p.name)}</b><span>${esc(p.code)} · ${esc(p.fit)}</span></div>${admin()?btn('saleEdit','Editar','edit','plain'):''}</div>`:'';
+  const valid=Number.isInteger(n)&&n>0&&n<=9999;
+  submit.disabled=!p||!valid||n>p.q[i];
+  $('result').innerHTML=p?`<span>Estante ${esc(p.bins[i])} · ${money(p.price)} por unidad</span><b>${p.q[i]} disponibles · ${!valid?'Revisa las unidades':n>p.q[i]?'Stock insuficiente':(p.q[i]-n)+' al finalizar'}</b>${valid?'<strong>Total '+money(p.price*n)+'</strong>':''}`:'';
+  input.placeholder=p?'Buscar otro repuesto':'Código, pieza o vehículo';
+ }
+ function showMatches(){
+  cursor=-1;
+  results=Stock.searchParts(db.parts,val('saleQuery'));
+  const i=+val('site');
+  hits.innerHTML=`<div class="hitCount" role="status">${results.length===1?'1 coincidencia · Toca para elegir':results.length?'Elige un repuesto · '+results.length+' resultados':'Sin coincidencias. Prueba otro código o nombre.'}</div>`+
+   '<div class="hitList">'+results.map(p=>`<button type="button" class="partHit" data-pick="${p.id}">${partSummary(p,i)}</button>`).join('')+'</div>';
+ }
+ function choosePart(p){
+  selected=p;input.value='';input.blur();hits.innerHTML='';cursor=-1;update();$('modal').scrollTop=0;
+ }
+ function editFromSale(p){
+  const state={search:input.value,site:+val('site'),qty:$('qty').value,note:$('note').value,selected:selected?.id};
+  editPart(p?.id||0,state)
+ }
+ if(admin()){
+  $('form').querySelector('[data-a="saleNew"]').onclick=()=>editFromSale(null);
+  chosen.onclick=e=>{if(e.target.closest('[data-a="saleEdit"]'))editFromSale(selected)};
+ }
+ hits.onclick=e=>{const b=e.target.closest('[data-pick]');if(b)choosePart(part(db,b.dataset.pick))};
+ input.oninput=()=>{selected=null;showMatches();update()};
+ input.onfocus=()=>{if(!selected)showMatches()};
+ input.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==='Escape'&&input.value){e.preventDefault();input.value='';input.oninput();return}
+  if(e.key==='Enter'){
+   e.preventDefault();
+   const p=cursor>=0?results[cursor]:Stock.bestMatch(results,input.value);
+   if(p)choosePart(p);else if(!selected){input.blur();hits.scrollIntoView({block:'nearest'})}
+   return;
+  }
+  if(!['ArrowDown','ArrowUp'].includes(e.key)||!results.length||selected)return;
+  e.preventDefault();
+  cursor=e.key==='ArrowDown'?Math.min(cursor+1,results.length-1):Math.max(0,cursor-1);
+  hits.querySelectorAll('[data-pick]').forEach((b,j)=>b.classList.toggle('highlight',j===cursor));
+  hits.querySelector('.highlight')?.scrollIntoView({block:'nearest'});
+ };
+ $('site').onchange=()=>{if(!selected)showMatches();update()};
+ $('qty').oninput=update;
+ if(!selected)showMatches();
+ update();
+}
 function operation(kind,id){
  if(!allowed(kind))return;
+ if(kind==='out')return sale(id);
  const options=locOptions().filter(([i])=>allowed(kind,i));
  const first=options.some(([i])=>i===place)?place:options[0][0];
  const sending=kind==='send';
  const selected=id||db.parts.find(p=>matches(p,query)&&(cat===-1||p.g===cat))?.id||1;
- form(sending?'Nuevo traslado':kind==='in'?'Entrada de mercadería':'Registrar venta',
+ form(sending?'Nuevo traslado':'Entrada de mercadería',
  wrap('Repuesto',choose('pid','Repuesto',db.parts.map(p=>[p.id,p.code+' · '+p.name]),selected))+
  wrap(sending?'Origen':'Ubicación',choose('site','Sede de operación',options,first))+
  (sending?'<div id="destination"></div>':'')+
  field('qty','Unidades','1','numeric',true,4)+
  '<div id="result"></div>'+field('note','Referencia (opcional)','','',false,90)+
  '<p>Responsable de la operación · '+esc(user().name)+(sending?'. El destino debe confirmar la recepción.':'.')+'</p>',
- sending?'Confirmar despacho':kind==='in'?'Registrar entrada':'Confirmar venta',()=>{
+ sending?'Confirmar despacho':'Registrar entrada',()=>{
  const m=Stock.processMove(db,uid,{kind,site:+val('site'),pid:+val('pid'),to:sending?+val('dest'):null,n:+val('qty'),note:val('note')});
  mode='all';done((sending?'Despacho en tránsito':verbs[kind]+' registrada')+' · '+m.n+' uds.',sending?2:null)
  });
@@ -753,18 +942,35 @@ function finishTransfer(kind,id){
    Stock.processMove(db,uid,{kind,tid:t.id});done('Stock actualizado en '+loc[i],2);
  })
 }
-function editPart(id){
+function editPart(id,draft){
+ if(!admin())return;
  const p=part(db,id);
+ const q=draft?.search.trim()||'',prefill=q&&!Stock.searchParts(db.parts,q).length;
+ const isCode=prefill&&/\d/.test(q)&&!/\s/.test(q)&&q.length<=32;
+ const opening=draft&&!p;
  const moneyInput=(k,title)=>field(k,title+' (Bs)',p?(p[k]/100).toFixed(2):'','decimal',true,10);
  const cents=k=>/^\d{1,7}([,.]\d{1,2})?$/.test(val(k))?Math.round(Number(val(k).replace(',','.'))*100):0;
- form(p?'Editar repuesto':'Nuevo repuesto',field('code','Código de fábrica',p?.code||'','','required',32)+field('partName','Nombre del repuesto',p?.name||'')+
+ form(p?'Editar repuesto':'Nuevo repuesto',(draft?btn('close','Volver a la venta','','link'):'')+
+ field('code','Código de fábrica',p?.code||(isCode?q:''),'',true,32)+field('partName','Nombre del repuesto',p?.name||(prefill&&!isCode?q.slice(0,55):''))+
  wrap('Categoría',choose('group','Categoría',groups.map((g,i)=>[i,g]),p?.g??0))+
  field('fit','Marca, modelo y años',p?.fit||'')+'<div class="two">'+moneyInput('cost','Costo')+moneyInput('price','Precio')+'</div>'+
- field('min','Stock mínimo por sede',p?.min??3,'numeric',true,4)+'<h3>Estantes por sede</h3><div class="two">'+loc.map((l,i)=>field('bin'+i,l,p?.bins[i]||'','',true,14)).join('')+
- '</div><p>Las existencias se actualizan mediante entradas, ventas y traslados.</p>','Guardar repuesto',()=>{
-   const item=Stock.savePart(db,uid,{id:+id,name:val('partName'),code:val('code'),fit:val('fit'),g:+val('group'),price:cents('price'),cost:cents('cost'),min:+val('min'),bins:loc.map((_,i)=>val('bin'+i))});
-   save();go(0);detail(item.id);
+ (opening?'<div class="opening">'+field('opening','Stock inicial en '+loc[draft.site]+' (unidades)','','numeric',true,4)+
+  '<p>Se registra una entrada al guardar. Confirma la venta en el siguiente paso.</p></div>':'')+
+ field('min','Stock mínimo por sede',p?.min??3,'numeric',true,4)+
+ (opening?field('bin'+draft.site,'Estante en '+loc[draft.site]+' (opcional)','','',false,14):
+ '<h3>Estantes por sede</h3><div class="two">'+loc.map((l,i)=>field('bin'+i,l,p?.bins[i]||'','',true,14)).join('')+
+ '</div><p>Las existencias se actualizan mediante entradas, ventas y traslados.</p>')+
+ (draft&&p?'<p class="opening">Los cambios se aplican al catálogo. Las ventas anteriores conservan su precio.</p>':''),
+ draft?'Guardar y volver a la venta':'Guardar repuesto',()=>{
+   const item=Stock.savePart(db,uid,{id:+id,name:val('partName'),code:val('code'),fit:val('fit'),g:+val('group'),price:cents('price'),cost:cents('cost'),min:+val('min'),bins:loc.map((_,i)=>opening?$('bin'+i)?.value.trim()||'Sin asignar':val('bin'+i))},opening?{site:draft.site,n:+val('opening')}:null);
+   save();
+   if(draft){
+    if(page===0){query=item.code;cat=-1;lowOnly=false}
+    render();sale(item.id,{...draft,search:''});return
+   }
+   go(0);detail(item.id);
  })
+ if(draft)returnToSale=()=>sale(draft.selected,draft);
 }
 function editUser(id){
  const u=member(db,id);
