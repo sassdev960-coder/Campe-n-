@@ -257,3 +257,83 @@ progress::-moz-progress-bar{background:var(--curve)}
  .hero.shopModule:after{background:linear-gradient(90deg,#3d0b1ff7,#491025ed 44%,#471324b3 55%,transparent 74%)}
 }
 @media(prefers-reduced-motion:reduce){.linePath,.fillPath{animation:none}*{transition:none!important}}
+.latapin dialog{scroll-padding-block:80px 92px}
+.latapin .negative,.latapin .repTiles strong.negative{color:var(--danger)}
+.latapin .repTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.latapin .repTiles button{gap:6px;padding:16px;min-height:90px}
+.latapin .repTiles strong{font-size:clamp(20px,2vw,29px);white-space:normal}
+.costBox,.sellerBox{border:1px solid var(--line);border-radius:16px;min-width:0}
+.costBox>summary,.profitRow>summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:14px 0;list-style:none;font-weight:730}
+.costBox>summary::-webkit-details-marker,.profitRow>summary::-webkit-details-marker{display:none}
+.costBox>summary{padding:14px;color:var(--action);background:var(--pale);border-radius:15px}
+.costBox>summary small,.profitRow small{font-weight:500}
+.costBox>summary span,.profitRow>summary span{flex:1;min-width:0;overflow-wrap:anywhere}
+.costBox[open]>summary{border-radius:15px 15px 0 0}
+.costBox[open]>summary svg:last-child,.profitRow[open]>summary svg{transform:rotate(90deg)}
+.costContent,.privateSale,.sellerBox{display:grid;gap:12px;padding:16px}
+.costContent>small{margin:0;line-height:1.45}
+.costContent .link{justify-self:start;padding:4px 0;min-height:38px}
+.costInputs,.costHint,.stockCost,.costPreview,.profitTotals,.extraCost,.sellerGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.costContent>*,.costInputs>*,.extraCost>*,.costHint>*,.profitRow>*{min-width:0}
+.extraCost{grid-template-columns:1.3fr 1fr auto;gap:9px}
+.extraCost+.extraCost{margin-top:10px}
+#extraCosts:empty,#commissionAmount:empty{display:none}
+.extraCost .square{color:var(--danger)}
+.costHint{border-top:1px solid var(--line);padding-top:14px}
+.costHint>div{align-self:end;padding:0 0 8px 6px}
+.costHint b,.costPreview b,.profitTotals b,.commissionTotal b{font-size:20px;display:block;color:var(--action);font-variant-numeric:tabular-nums}
+.costHint small,.costPreview small,.stockCost small,.profitTotals small{margin:0 0 4px}
+.costPreview,.profitTotals,.commissionTotal{background:var(--pale);border-radius:12px;padding:14px;align-items:start}
+.costPreview>small{grid-column:1/-1;margin:0}
+.costLink{min-height:34px;padding:4px 0;color:var(--action);justify-content:start;font-size:13px}
+.costLink svg,.profitPanel small svg{height:15px;width:15px;vertical-align:middle}
+.stockCost{gap:6px;padding:9px 0;border-block:1px solid var(--line);font-size:13px;align-items:start}
+.stockCost small{font-size:12px;margin:0 0 2px}
+.privateSale{border-top:1px solid var(--line);padding:12px 0 0;gap:8px}
+.privateSale button{overflow-wrap:anywhere;justify-content:flex-start;text-align:left}
+.profitPanel,.missingCosts{margin-bottom:18px}
+.profitPanel h2{font-size:21px}
+.profitPanel>p,.missingCosts p{font-size:14px;line-height:1.55}
+.profitTotals{grid-template-columns:repeat(5,minmax(0,1fr));padding:18px}
+.profitRow{border-top:1px solid var(--line)}
+.profitRow>summary>b,.profitRow .item>b{max-width:45%;font-variant-numeric:tabular-nums}
+.profitRow>summary svg{width:16px;height:16px;color:var(--action)}
+.profitRow .item{font-size:14px;padding:12px 0}
+.sellerBox{align-content:start;gap:16px}
+.sellerBox .profitRow summary{padding-bottom:0}
+.sellerBox .profitRow[open] summary{padding-bottom:14px}
+.sellerBox .row h3{font-size:17px}
+.sellerGrid{align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.commissionTotal{align-items:center;font-weight:700}
+.commissionTotal small{font-weight:500}
+.missingCosts{display:block;border:1px solid var(--redline)}
+.missingCosts summary{cursor:pointer;color:var(--action);font-weight:700}
+.missingCosts p{margin-top:12px}
+.zeroLine{stroke:var(--muted);stroke-width:1.5;vector-effect:non-scaling-stroke}
+@media(min-width:1250px){.latapin .repTiles{grid-template-columns:repeat(6,minmax(0,1fr))}.latapin .repTiles strong{font-size:clamp(20px,1.55vw,25px)}}
+@media(max-width:800px){
+ .latapin .repTiles,.profitTotals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .latapin .repTiles button{min-height:79px;padding:12px}
+ .profitPanel h2{font-size:19px}
+ .profitTotals{padding:14px}
+ .profitPanel>.row>small{font-size:12px;text-align:right}
+ .latapin .readout{max-width:43%}
+}
+@media(max-width:580px){
+ .sellerBox,.costContent{padding:12px}
+ .costInputs,.costHint,.extraCost,.costPreview{gap:9px}
+ .costContent label,.costContent small{font-size:12px}
+ .costContent input{padding:10px 8px}
+ .extraCost .square{width:30px}
+ .costHint b,.costPreview b,.profitTotals b,.commissionTotal b{font-size:18px}
+ .stockCost{grid-template-columns:1fr;gap:4px}
+ .stockCost>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px}
+ .stockCost small{font-size:11px;margin:0}
+ .stockCost b{font-size:12px}
+ .profitRow summary,.commissionTotal{font-size:14px}
+ .sellerBox .tint{font-size:13px;padding-inline:10px}
+ .latapin .repTiles span{font-size:13px}
+ .latapin .repTiles strong{font-size:clamp(17px,5vw,21px)}
+ .latapin .reportTools .datePick{gap:5px}
+ .latapin #repCut{padding-inline:5px}
+}
