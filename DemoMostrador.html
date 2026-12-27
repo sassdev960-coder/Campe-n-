@@ -221,9 +221,9 @@ function render(){
 }
 function results(){
  const list=db.products.filter(p=>(cat<0||p.cat===cat)&&(!vol||vol===p.L)&&(!low||p.stock<=p.min)&&findPart(p,q))
- $('cats').innerHTML=['Todos',...CATS].map((c,i)=>btn('cat:'+(i-1),c,'',cat===i-1?'on':'')).join('')+(page?btn('low','Stock bajo','',low?'on':''):'')+`<small class="count">${list.length} resultados</small>`
+ $('cats').innerHTML=['Todos',...CATS].map((c,i)=>btn('cat:'+(i-1),c,'',cat===i-1?'on':'')).join('')+(page?btn('low','Stock bajo','',low?'on':''):'')+`<small class="count">${list.length} ${list.length===1?'resultado':'resultados'}</small>`
  $('view').innerHTML=(cat===2?' <div class="filters">'+[0,...LTS].map(L=>btn('vol:'+L,L?L+' L':'Todos los litros','',vol===L?'on':'')).join('')+'</div>':'')+
- (!list.length?'<div class="panel">'+empty('Sin coincidencias','Pruebe otro nombre o código.')+'<div class="row wrap">'+btn('clear','Limpiar filtros')+btn('new','Crear producto','add','soft')+'</div></div>':page?`<section class="panel"><div class="row heading"><h2>${list.length} productos</h2>${btn('new','Nuevo producto','add','primary')}</div>${list.map(stockRow).join('')}</section>`:`<div class="catalog">${list.map(card).join('')}</div>`)
+ (!list.length?'<div class="panel">'+empty('Sin coincidencias','Pruebe otro nombre o código.')+'<div class="row wrap">'+btn('clear','Limpiar filtros')+btn('new','Crear producto','add','soft')+'</div></div>':page?`<section class="panel"><div class="row heading"><h2>${list.length} ${list.length===1?'producto':'productos'}</h2>${btn('new','Nuevo producto','add','primary')}</div>${list.map(stockRow).join('')}</section>`:`<div class="catalog">${list.map(card).join('')}</div>`)
 }
 function card(p){
  let n=p.stock-reserve(lines,p.id)
@@ -253,7 +253,7 @@ function report(){
  const byProd=new Map()
  for(const l of all){let prev=byProd.get(l.id)||{name:l.name,n:0,sum:0};prev.n+=units(l);prev.sum+=amount(l);byProd.set(l.id,prev)}
  root.insertAdjacentHTML('beforeend',`<div class="row wrap heading"><div class="filters" style="margin:0">${[1,7,30].map(d=>btn('range:'+d,d===1?'Hoy':d+' días','',d===range?'on':'')).join('')}</div>${btn('csv','Exportar CSV','down','soft')}</div><div class="stat">${stats.map(([a,b])=>'<div class="panel"><small>'+a+'</small><strong>'+b+'</strong></div>').join('')}</div>
- <div class="layout"><div class="panel"><div class="row"><h2>Ventas por día</h2>${badge(sales.length+' ventas')}</div><div class="chart">${data.map((v,i)=>`<div class="col" title="${days[i].toLocaleDateString('es-BO')} · ${money(v)}"><b>${range<=7?Math.round(v/100):''}</b><i style="height:${Math.max(3,v*138/peak)}px;animation-delay:${i*.012}s"></i><small>${range<=7||i%6===0?days[i].getDate():'&nbsp;'}</small></div>`).join('')}</div><small style="margin-top:15px">Importes en Bs · La ganancia bruta resta el costo de los productos vendidos.</small></div><section class="panel"><h2>Productos más vendidos</h2>${[...byProd.values()].sort((a,b)=>b.n-a.n).slice(0,5).map(l=>`<div class="row item"><div class="g"><b>${esc(l.name)}</b><small>${l.n} uds.</small></div><b>${money(l.sum)}</b></div>`).join('')||empty('Sin ventas','Pruebe una venta en Mostrador.')}</section></div>`)
+ <div class="layout"><div class="panel"><div class="row"><h2>Ventas por día</h2>${badge(sales.length+(sales.length===1?' venta':' ventas'))}</div><div class="chart">${data.map((v,i)=>`<div class="col" title="${days[i].toLocaleDateString('es-BO')} · ${money(v)}"><b>${range<=7?Math.round(v/100):''}</b><i style="height:${Math.max(3,v*138/peak)}px;animation-delay:${i*.012}s"></i><small>${range<=7||i%6===0?days[i].getDate():'&nbsp;'}</small></div>`).join('')}</div><small style="margin-top:15px">Importes en Bs · La ganancia bruta resta el costo de los productos vendidos.</small></div><section class="panel"><h2>Productos más vendidos</h2>${[...byProd.values()].sort((a,b)=>b.n-a.n).slice(0,5).map(l=>`<div class="row item"><div class="g"><b>${esc(l.name)}</b><small>${l.n} uds.</small></div><b>${money(l.sum)}</b></div>`).join('')||empty('Sin ventas','Pruebe una venta en Mostrador.')}</section></div>`)
 }
 function csv(){
  const keys=Array.from({length:range},(_,i)=>day(date(-i)))
@@ -323,7 +323,7 @@ function edit(id){
 }
 function pay(){
  validateCart(db,lines)
- modal('Confirmar venta',`<div>${lines.map(detailLine).join('')}</div><div class="money"><b>Total a cobrar</b><strong>${money(total(lines))}</strong></div>${field('customer','Nombre del cliente (opcional)','','placeholder="Mostrador" maxlength="50"')+select('method','Forma de pago',['QR','Efectivo','Transferencia'].map(m=>[m,m]),'QR')}<div class="tip">Se descontarán ${sum(lines,units)} unidades del inventario de prueba. Esta demo no procesa pagos reales.</div>`,'Confirmar · '+money(total(lines)),v=>{
+ modal('Confirmar venta',`<div>${lines.map(detailLine).join('')}</div><div class="money"><b>Total a cobrar</b><strong>${money(total(lines))}</strong></div>${field('customer','Nombre del cliente (opcional)','','placeholder="Mostrador" maxlength="50"')+select('method','Forma de pago',['QR','Efectivo','Transferencia'].map(m=>[m,m]),'QR')}<div class="tip">${sum(lines,units)===1?'Se descontará 1 unidad':'Se descontarán '+sum(lines,units)+' unidades'} del inventario de prueba. Esta demo no procesa pagos reales.</div>`,'Confirmar · '+money(total(lines)),v=>{
  const rec=commit(d=>sale(d,lines,v.customer,v.method));lines=[];q='';cat=-1;vol=0;render();showReceipt(rec.id,true)
  })
 }
