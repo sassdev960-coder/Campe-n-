@@ -108,17 +108,17 @@ main{padding:24px 0 0}.hero{color:#fff;position:relative;isolation:isolate;borde
 <div class="wide firma">Arnel System <b>·</b> Datos de ejemplo guardados solo en este navegador</div>
 <dialog id="dlg" aria-labelledby="hd"></dialog><div role="status" id="toast" hidden></div>
 <script>'use strict';
-const CATS=['Repuestos','Filtros','Lubricantes'],LTS=[1,4,19,20,209],key='as.mostrador.ultimate.v1';
-const clean=s=>String(s||'').trim(),norm=s=>clean(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const CATS=['Repuestos','Filtros','Lubricantes'],LTS=[1,4,19,20,209],key='as.mostrador.ultimate.cajas6y3.v2';
+const clean=s=>String(s||'').trim(),norm=s=>clean(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/×/g,'x').replace(/[^a-z0-9]/g,'');
 const sum=(a,fn)=>a.reduce((s,x)=>s+fn(x),0),check=(ok,txt)=>{if(!ok)throw Error(txt)},int=(n,min=1)=>Number.isSafeInteger(n)&&n>=min&&n<10000000;
 const date=(n=0)=>{let d=new Date();d.setDate(d.getDate()+n);return d},day=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
 const money=n=>'Bs '+(n/100).toLocaleString('es-BO',{minimumFractionDigits:n%100?2:0,maximumFractionDigits:2});
 const seed=()=>{
 const products=[
  ['Filtro de aceite','OF-315','W 712/52','90915-YZZD2',1,0,18,39,68,1,'A-01'],
- ['Sintético 5W-30','LU-501','SYN-01','API-SP-1',2,1,48,52,79,12,'L-01'],
+ ['Sintético 5W-30','LU-501','SYN-01','API-SP-1',2,1,48,52,79,6,'L-01'],
  ['Disco de freno','DF-112','BR-426','43512-0K060',0,0,9,175,285,1,'B-02'],
- ['Sintético 5W-30','LU-504','SYN-04','API-SP-4',2,4,20,172,275,4,'L-02'],
+ ['Sintético 5W-30','LU-504','SYN-04','API-SP-4',2,4,18,172,275,3,'L-02'],
  ['Filtro de aire','AF-412','C 24 005','28113-1R100',1,0,23,49,95,1,'A-02'],
  ['Diésel 15W-40','LU-619','DIE-19','CI4-19L',2,19,4,655,840,1,'L-03'],
  ['Diésel 15W-40','LU-620','DIE-20','CI4-20L',2,20,10,710,920,1,'L-04'],
@@ -126,7 +126,7 @@ const products=[
  ['Rodamiento','RD-620','6204-ZZ','90363-20070',0,0,6,62,98,1,'B-04'],
  ['Filtro de combustible','FC-682','WK 820','23390-0L041',1,0,2,65,115,1,'A-03'],
  ['Bujía de encendido','BU-308','K16-R','90919-01210',0,0,33,22,44,1,'B-03'],
- ['Mineral 20W-50','LU-804','MIN-04','SL-04L',2,4,12,135,197,4,'L-05']
+ ['Mineral 20W-50','LU-804','MIN-04','SL-04L',2,4,12,135,197,3,'L-05']
 ].map(([name,part,ref,oe,cat,L,stock,cost,price,pack,bin],i)=>({id:i+1,name,part,ref,oe,cat,L,stock,cost:cost*100,price:price*100,pack,bin,box:pack>1?Math.round(price*pack*.93)*100:0,min:pack>1?pack:3}));
 const sales=[];
 for(let j=0;j<16;j++){
@@ -145,7 +145,7 @@ function validate(p,list){
 }
 const labelUnit=(p,n)=>p.cat===2?(n===1?'envase':'envases'):(n===1?'unidad':'unidades');
 function findPart(p,s){
- const fields=[p.part,p.ref,p.oe,p.name,p.bin,CATS[p.cat],p.L?p.L+' L':'',title(p)].map(norm),n=norm(s)
+ const fields=[p.part,p.ref,p.oe,p.name,p.bin,CATS[p.cat],p.pack>1&&p.L?'caja'+p.pack+'x'+p.L+'L':'',p.L?p.L+' L':'',title(p)].map(norm),n=norm(s)
  return !n||fields.some(f=>f.includes(n))||clean(s).split(/\s+/).map(norm).every(w=>fields.some(f=>f.includes(w)))
 }
 function reserve(lines,id){return sum(lines.filter(l=>l.id===id),units)}
@@ -215,7 +215,7 @@ function render(){
  const notes=['Busque una pieza o elija un envase para vender.','Entradas, existencias y presentaciones.','Consulte los cobros y el detalle de cada venta.','Resultados y productos con mayor venta.']
  root.innerHTML=`<section class="hero"><small>Demo interactiva</small><h1>${pages[page]}</h1><p>${notes[page]}</p></section>`
  if(page<2){
- root.insertAdjacentHTML('beforeend',`<div class="${!page?'layout':''}"><section style="min-width:0"><div class="row"><label class="search">${ic('find')}<input id="q" type="search" value="${esc(q)}" aria-label="Buscar por parte, referencia o código original" placeholder="N.º de parte, referencia o código original"></label>${page?mini('new','add','Nuevo producto'):''}</div><div class="filters" id="cats"></div><div id="view"></div></section>${page?'':'<aside id="desk"></aside><div id="mobile"></div>'}</div>`)
+ root.insertAdjacentHTML('beforeend',`<div class="${!page?'layout':''}"><section style="min-width:0"><div class="row"><label class="search">${ic('find')}<input id="q" type="search" value="${esc(q)}" aria-label="Buscar por parte, referencia o código original" placeholder="Parte, referencia, código original o caja"></label>${page?mini('new','add','Nuevo producto'):''}</div><div class="filters" id="cats"></div><div id="view"></div></section>${page?'':'<aside id="desk"></aside><div id="mobile"></div>'}</div>`)
  results();if(!page)cartPanel()
  }else if(page===2)historyPage();else report()
 }
@@ -227,13 +227,13 @@ function results(){
 }
 function card(p){
  let n=p.stock-reserve(lines,p.id)
- return `<button class="product" type="button" data-a="pick:${p.id}"><span class="art">${badge(p.L?p.L+' L':CATS[p.cat])}${art(p)}</span><span class="pd"><b>${esc(title(p))}</b><small>${esc(p.part)} · ${esc(p.ref)}</small><span class="qty ${n<=p.min?'low':''}">${n? n+' '+labelUnit(p,n):'Sin stock'}${p.pack>1?' · Caja × '+p.pack:''}</span><span class="money"><strong>${money(p.price)}</strong><span class="add">${ic('add')}</span></span></span></button>`
+ return `<button class="product" type="button" data-a="pick:${p.id}"><span class="art">${badge(p.L?p.L+' L':CATS[p.cat])}${art(p)}</span><span class="pd"><b>${esc(title(p))}</b><small>${esc(p.part)} · ${esc(p.ref)}</small><span class="qty ${n<=p.min?'low':''}">${n? n+' '+labelUnit(p,n):'Sin stock'}${p.pack>1?' · Caja '+p.pack+(p.L?'×'+p.L:' uds.'):''}</span><span class="money"><strong>${money(p.price)}</strong><span class="add">${ic('add')}</span></span></span></button>`
 }
 function stockRow(p){return `<div class="row item stockrow"><span class="mini">${art(p)}</span><div class="g"><b>${esc(title(p))}</b><small>${esc(p.part)} · ${esc(p.ref)}</small><small>Original ${esc(p.oe)} · ${esc(p.bin)}</small></div><div class="stocknum">${badge(p.stock+' '+labelUnit(p,p.stock),p.stock<=p.min)}<small>${p.pack>1?'Caja × '+p.pack+' · ':''}${money(p.price)}</small></div><div class="stockActions">${btn('in:'+p.id,'Entrada','add','soft')+btn('edit:'+p.id,'Editar','edit')}</div></div>`}
 const infoLine=l=>l.box?l.qty+' '+(l.qty===1?'caja':'cajas')+' × '+l.mult+' uds.':l.qty+' × '+money(l.price)
 function detailLine(l){return `<div class="row item"><div class="g"><b>${esc(l.name)}</b><small>${esc(l.part)} · ${infoLine(l)}</small></div><strong>${money(amount(l))}</strong></div>`}
 function cartContent(){
- const body=lines.length?lines.map((l,i)=>`<div class="item stack"><div class="row"><div class="g"><b>${esc(l.name)}</b><small>${l.box?'Caja × '+l.mult:'Unidad'} · ${money(l.price)}</small></div>${btn('remove:'+i,'','x','remove','aria-label="Quitar producto"')}</div><div class="money"><div class="qtybar">${btn('dec:'+i,'','less','ghost','aria-label="Restar"')}<b>${l.qty}</b>${btn('inc:'+i,'','add','ghost','aria-label="Sumar"')}</div><b>${money(amount(l))}</b></div></div>`).join(''):empty('Inicie una venta','Seleccione un producto para comenzar.','cart')+`<div class="tip"><b>Pruebe una venta por caja</b>Busque LU-501 y elija «Caja cerrada». Verá cuántos envases se descuentan.</div>`
+ const body=lines.length?lines.map((l,i)=>`<div class="item stack"><div class="row"><div class="g"><b>${esc(l.name)}</b><small>${l.box?'Caja × '+l.mult:'Unidad'} · ${money(l.price)}</small></div>${btn('remove:'+i,'','x','remove','aria-label="Quitar producto"')}</div><div class="money"><div class="qtybar">${btn('dec:'+i,'','less','ghost','aria-label="Restar"')}<b>${l.qty}</b>${btn('inc:'+i,'','add','ghost','aria-label="Sumar"')}</div><b>${money(amount(l))}</b></div></div>`).join(''):empty('Inicie una venta','Seleccione un producto para comenzar.','cart')+`<div class="tip"><b>Pruebe una venta por caja</b>Busque 6×1 o 3×4 y elija «Caja cerrada». El stock se descuenta por envase.</div>`
  return `<div class="items">${body}</div><div class="money totals"><span>Total</span><strong>${money(total(lines))}</strong></div>${btn('pay','Revisar y cobrar','next','primary block',lines.length?'':'disabled')}`
 }
 function cartPanel(){
@@ -288,7 +288,7 @@ function choose(id,incoming=false){
  <div class="row"><b>${incoming?'En inventario':'Disponibles'}</b>${badge((incoming?p.stock:avail)+' '+labelUnit(p,incoming?p.stock:avail),avail<=p.min)}</div>
  ${p.pack>1?`<div class="seg">${btn('mode:unit',u+'<small>'+money(p.price)+'</small>','','on','id="one" aria-pressed="true"')+btn('mode:box','Caja cerrada<small>× '+p.pack+' · '+money(p.box)+'</small>','','','id="boxes" aria-pressed="false"')}</div>`:''}
  <label class="field"><span id="ql">Cantidad</span><input name="qty" id="qty" value="1" type="number" min="1" max="99999" required step="1" inputmode="numeric"></label>
- <div class="result" id="calc" role="status"></div><small>${p.pack>1?'La caja contiene '+p.pack+' '+labelUnit(p,p.pack)+'. Cantidad y precio de ejemplo editables en Inventario.':p.L?'Esta presentación se maneja por envase cerrado.':'Este repuesto se vende por unidad.'}</small>
+ <div class="result" id="calc" role="status"></div><small>${p.pack>1?'La caja contiene '+p.pack+' '+labelUnit(p,p.pack)+'. El precio de ejemplo y el contenido se editan en Inventario.':p.L?'Esta presentación se maneja por envase cerrado.':'Este repuesto se vende por unidad.'}</small>
  <div class="row wrap">${!incoming?btn('in:'+id,'Entrada','add','ghost'):''}${btn('edit:'+id,'Editar producto','edit','soft')}</div>`,incoming?'Registrar entrada':'Agregar a la venta',v=>{
  const qty=Number(v.qty);check(int(qty),'Indique una cantidad válida.')
  if(incoming){commit(d=>intake(d,product(id),qty,box));finish('Entrada registrada · '+units(lineFor(p,box,qty))+' uds.');return}
@@ -333,7 +333,7 @@ function showReceipt(id,fresh=false){
  <div>${s.lines.map(detailLine).join('')}</div><div class="money"><span>Total</span><strong>${money(total(s.lines))}</strong></div>${fresh?`<div class="result">Stock actualizado</div>${s.lines.map(l=>'<small>'+esc(l.name)+' · Quedan '+product(l.id).stock+' uds.</small>').join('')}`:''}${!s.cancelled&&!s.sample?btn('refund:'+id,'Anular esta venta','','ghost bad'):''}${btn('close','Listo','ok','primary block')}`)
 }
 function guide(){
- modal('Pruebe el mostrador',`<h3>Buscar un filtro</h3><p>Use la parte OF-315, la referencia W 712/52 o el código original 90915-YZZD2. Los tres llevan al mismo filtro de ejemplo.</p>${btn('try:1','Buscar el filtro','find','soft')}<h3>Vender una caja</h3><p>En LU-501, toque «Caja cerrada». La demo usa cajas de 12 envases de 1 L y de 4 envases de 4 L como ejemplo. Puede ajustar el contenido en Inventario → Editar.</p>${btn('try:2','Probar con LU-501','box','soft')}<p>Los códigos, precios y cantidades son ilustrativos. Sus ventas de prueba se guardan en este navegador.</p>${btn('reset','Restaurar datos de ejemplo','','ghost bad')}`)
+ modal('Pruebe el mostrador',`<h3>Buscar un filtro</h3><p>Use la parte OF-315, la referencia W 712/52 o el código original 90915-YZZD2. Los tres llevan al mismo filtro de ejemplo.</p>${btn('try:1','Buscar el filtro','find','soft')}<h3>Vender una caja</h3><p>En LU-501, toque «Caja cerrada». Cada caja de 1 L trae 6 envases. Una caja de 4 L trae 3 envases. También puede buscar 6x1 o 3x4. Puede ajustar el contenido en Inventario → Editar.</p>${btn('try:2','Probar con LU-501','box','soft')}<p>Los códigos, precios y cantidades son ilustrativos. Sus ventas de prueba se guardan en este navegador.</p>${btn('reset','Restaurar datos de ejemplo','','ghost bad')}`)
 }
 function resetDemo(){
  modal('¿Restaurar la demo?','<p>Se borrarán los cambios y ventas de prueba de este navegador para recuperar los ejemplos iniciales.</p>','Restaurar datos',()=>{localStorage.removeItem(key);lines=[];db=seed();dlg.close();go(0);notify('Datos de ejemplo restaurados')})
