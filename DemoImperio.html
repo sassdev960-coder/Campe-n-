@@ -142,6 +142,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 .tag-green{background:var(--green-50);color:var(--green)}
 .tag-amber{background:var(--amber-50);color:var(--amber)}
 .tag-gold{background:var(--gold-50);color:var(--gold-ink)}
+.tag-red{background:var(--red-50);color:var(--red)}
 .status{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 7px;font-size:9.5px;font-weight:800;letter-spacing:.03em;white-space:nowrap;line-height:1.2}
 .status i{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
 .status.open{background:var(--amber-50);color:var(--amber)}
@@ -624,6 +625,41 @@ input[type=date]{color-scheme:light}
 .day-table tfoot th{font-family:var(--display);font-size:16px;letter-spacing:.03em;color:var(--ink);text-transform:none}
 .day-table tfoot td{font-size:12px}
 
+/* ------------------------ recogidas y pendientes (mensual) ---------------- */
+.pickup-card{padding:18px 21px 16px;margin-bottom:16px;min-width:0}
+.pickup-head-tag{font-size:9.5px;padding:4px 9px}
+.pickup-alert{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:13px;border:1px solid transparent}
+.pickup-alert .ico{width:17px;height:17px;flex:none;margin-top:1px}
+.pickup-alert b{font-weight:700}
+.pickup-alert span{color:inherit;opacity:.9}
+.pickup-alert.is-pending{background:var(--red-50);border-color:rgba(179,38,30,.2);color:#7C1D17}
+.pickup-alert.is-pending b{color:var(--red)}
+.pickup-alert.is-done{background:var(--green-50);border-color:rgba(11,122,91,.2);color:#0A5E46}
+.pickup-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.pickup-box{background:var(--paper-2);border:1px solid rgba(16,32,58,.07);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pickup-box small{font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pickup-box b{font-family:var(--display);font-size:25px;font-weight:700;line-height:1.05;color:var(--ink);white-space:nowrap}
+.pickup-box b.bad{color:var(--red)}
+.pickup-box b.good{color:var(--green)}
+.pickup-box span{font-size:10px;color:var(--muted);line-height:1.35}
+.pickup-table{width:100%;min-width:840px;border-collapse:collapse;font-size:11.5px}
+.pickup-table th{padding:7px 9px;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid rgba(16,32,58,.14);white-space:nowrap}
+.pickup-table td{padding:9px;border-bottom:1px solid rgba(16,32,58,.06);vertical-align:middle;white-space:nowrap}
+.pickup-table td b{font-weight:700}
+.pickup-table td small{display:block;font-size:8.5px;font-weight:500;color:var(--muted);margin-top:1px}
+.pickup-table .r{text-align:right}
+.pickup-table tbody tr:hover{background:#FBFAF6}
+.pickup-table tr.is-pending td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.pickup-table tbody .tag{font-size:8.5px;padding:2px 6px}
+.pickup-table tbody .tag .ico{width:10px;height:10px}
+.pickup-table tfoot th,.pickup-table tfoot td{padding-top:10px;border-top:2px solid var(--ink);border-bottom:0;background:var(--paper-2);font-weight:700}
+.pickup-table tfoot th{font-family:var(--display);font-size:16px;letter-spacing:.03em;color:var(--ink);text-transform:none}
+.pickup-table tfoot td{font-size:12px}
+.pickup-table tfoot .tag{font-size:8.5px;padding:2px 6px}
+.pickup-table tfoot .tag .ico{width:10px;height:10px}
+.pickup-go{min-height:30px;padding:4px 9px;font-size:11px;white-space:nowrap}
+.pickup-go .ico{width:13px;height:13px}
+
 /* --------------------------------- diálogos ------------------------------- */
 dialog.modal{border:0;padding:0;width:min(680px,94vw);max-height:92vh;overflow:auto;border-radius:22px;background:#fff;color:var(--ink);box-shadow:var(--shadow-lg);overscroll-behavior:contain}
 dialog.modal::backdrop{background:rgba(5,15,30,.62);backdrop-filter:blur(4px)}
@@ -739,7 +775,9 @@ dialog.modal-help{width:min(690px,95vw)}
   .month-hero{padding:20px 20px 16px;border-radius:20px}
   .mh-stats{gap:22px}
   .mh-primary b{font-size:clamp(46px,10vw,62px)}
-  .chart-card,.rank-card,.exp-card,.day-card{padding:16px 15px 14px}
+  .chart-card,.rank-card,.exp-card,.day-card,.pickup-card{padding:16px 15px 14px}
+  .pickup-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pickup-head-tag{white-space:normal}
   .list-head .hint{display:none}
 }
 @media (max-width:760px){
@@ -808,6 +846,8 @@ dialog.modal-help{width:min(690px,95vw)}
   .mh-stats{width:100%;justify-content:space-between;gap:14px}
   .mh-stats b{font-size:29px}
   .mh-foot{font-size:9.5px}
+  .pickup-box b{font-size:22px}
+  .pickup-alert{font-size:11.5px;padding:10px 11px}
   .chart-bars{height:150px}
   .chart-col{min-width:38px}
   .bar{width:12px}
@@ -1701,6 +1741,10 @@ const DESTINOS = {
   CRT: 'Carmen Rivero Tórrez',
   SJ: 'San José',
   PS: 'Puerto Suárez',
+  CBBA: 'Cochabamba',
+  YC: 'Yacuses',
+  LIM: 'LIMONSITO',
+  AG: 'Aguas Calientes',
 };
 const RUTA_DESTINOS = {
   c1: ['QJ', 'QJ', 'QJ', 'RB'],
@@ -2097,10 +2141,12 @@ function liquidacionDe(gs, gastos = []) {
   const entregadasGs = gs.filter((g) => g.entregada === true);
   const entregadas = entregadasGs.length;
   const porRecoger = gs.length - entregadas;
+  const entregadasPD = entregadasGs.filter((g) => g.pago === 'destino').length;
+  const pdPendientes = guiasPD.length - entregadasPD;
   const pdCobrado = round2(entregadasGs.filter((g) => g.pago === 'destino').reduce((s, g) => s + g.total, 0));
   const pdPorCobrar = round2(pd - pdCobrado);
   const cobradoTotal = round2(cobradoOficina + pdCobrado);
-  return { gs, guiasPD, fletes, fondo, base, pd, neto, gastosViaje, aEntregar, cobradoOficina, bultos, count: gs.length, entregadasGs, entregadas, porRecoger, pdCobrado, pdPorCobrar, cobradoTotal };
+  return { gs, guiasPD, fletes, fondo, base, pd, neto, gastosViaje, aEntregar, cobradoOficina, bultos, count: gs.length, entregadasGs, entregadas, porRecoger, entregadasPD, pdPendientes, pdCobrado, pdPorCobrar, cobradoTotal };
 }
 function calcManifiesto(m) {
   const gs = guiasDeManifiesto(m);
@@ -2144,12 +2190,26 @@ function calcMes(mes) {
       aEntregar: sc((c) => c.aEntregar), gastosViaje: sc((c) => c.gastosViaje),
     };
   }).sort((a, b) => b.fletes - a.fletes || a.camion.id.localeCompare(b.camion.id));
+  // Recogidas y pendientes: solo manifiestos reales (el caso validado no se entrega).
+  const calsR = cals.filter((x) => !x.m.ejemplo);
+  const sumR = (fn) => round2(calsR.reduce((s, x) => s + fn(x.c), 0));
   return {
     mes, cals, exp, dias, porCamion,
     manifiestos: cals.length, guias: cals.reduce((s, x) => s + x.c.count, 0),
     fletes: sumC((c) => c.fletes), ingreso, pd: sumC((c) => c.pd), aEntregar: sumC((c) => c.aEntregar),
     gastosViaje: sumC((c) => c.gastosViaje), gastosOp, disponible: round2(ingreso - gastosOp),
     diasConDatos: dias.length,
+    guiasRecogibles: calsR.reduce((s, x) => s + x.c.count, 0),
+    entregadas: calsR.reduce((s, x) => s + x.c.entregadas, 0),
+    porRecoger: calsR.reduce((s, x) => s + x.c.porRecoger, 0),
+    guiasPD: calsR.reduce((s, x) => s + x.c.guiasPD.length, 0),
+    pdRecogible: sumR((c) => c.pd),
+    pdCobrado: sumR((c) => c.pdCobrado),
+    pdPorCobrar: sumR((c) => c.pdPorCobrar),
+    pdRecogidas: calsR.reduce((s, x) => s + x.c.entregadasPD, 0),
+    pdPendientes: calsR.reduce((s, x) => s + x.c.pdPendientes, 0),
+    manifiestosPendientes: calsR.filter((x) => x.c.porRecoger > 0).length,
+    manifiestosCompletos: calsR.filter((x) => x.c.count > 0 && x.c.porRecoger === 0).length,
   };
 }
 function mesesDisponibles() {
@@ -2486,10 +2546,13 @@ function manifestRowHTML(m) {
   const c = calcManifiesto(m);
   const cam = camionById(m.camionId);
   const estado = m.liquidado ? '<span class="status ok"><i></i>Liquidado</span>' : '<span class="status open"><i></i>Por liquidar</span>';
+  const recogida = m.ejemplo || !c.count ? '' : (c.porRecoger > 0
+    ? `<span class="tag tag-red" title="Aún faltan recoger encomiendas de este manifiesto">${ico('alert-triangle')} ${c.porRecoger} por recoger</span>`
+    : `<span class="tag tag-green">${ico('check')} Recogidas</span>`);
   return `<a class="man-row" href="#/manifiesto/${m.id}">
     <div class="mr-folio"><small>Manifiesto</small><b>${folioManifiesto(m.numero)}</b></div>
     <div class="mr-main">
-      <div class="mr-top"><b>${esc(cam.nombre)}</b><span class="mr-chofer">${esc(cam.chofer)} · ${esc(cam.ruta)}</span>${estado}</div>
+      <div class="mr-top"><b>${esc(cam.nombre)}</b><span class="mr-chofer">${esc(cam.chofer)} · ${esc(cam.ruta)}</span>${estado}${recogida}</div>
       <div class="mr-sub">${esc(etiquetaFechaCompleta(m.fecha))} · ${c.count} guía${c.count === 1 ? '' : 's'} · ${fmtNum(c.bultos)} bulto${c.bultos === 1 ? '' : 's'} · ${c.entregadas} de ${c.count} recogida${c.count === 1 ? '' : 's'}</div>
     </div>
     <div class="mr-stats">
@@ -3403,6 +3466,59 @@ function viewMensual() {
   const footTxt = m.ingreso > 0
     ? `${pct} % del ingreso de la oficina se destinó a gastos operativos.`
     : (m.gastosOp > 0 ? 'Este mes no hay ingreso de oficina para cubrir los gastos.' : 'Aún no hay movimiento en este mes.');
+  const calsRecogida = m.cals.filter((x) => !x.m.ejemplo).sort((a, b) => (a.m.fecha === b.m.fecha ? b.m.numero - a.m.numero : (a.m.fecha < b.m.fecha ? 1 : -1)));
+  const pickupRows = calsRecogida.map(({ m: man, c }) => {
+    const cam = camionById(man.camionId);
+    const pend = c.porRecoger > 0;
+    return `<tr class="pickup-row ${pend ? 'is-pending' : 'is-complete'}" data-man="${esc(man.id)}">
+      <td><b>${folioManifiesto(man.numero)}</b><small>${esc(fmtDiaCorto(man.fecha))}</small></td>
+      <td><b>${esc(cam.nombre)}</b><small>${esc(cam.chofer)}</small></td>
+      <td class="r"><b>${c.count}</b><small>${fmtNum(c.bultos)} bulto${c.bultos === 1 ? '' : 's'}</small></td>
+      <td class="r"><b>${c.entregadas} de ${c.count}</b><small>${c.entregadasPD} PD pagada${c.entregadasPD === 1 ? '' : 's'}</small></td>
+      <td class="r">${pend
+        ? `<span class="tag tag-red">${ico('alert-triangle')} ${c.porRecoger} por recoger</span><small>${c.pdPendientes} PD por pagar · ${bs(c.pdPorCobrar)}</small>`
+        : `<span class="tag tag-green">${ico('check')} Al día</span><small>0 PD por pagar</small>`}</td>
+      <td class="r"><b>${bs(c.pdCobrado)}</b><small>Saldo ${bs(c.pdPorCobrar)}</small></td>
+      <td class="r"><a class="btn btn-soft btn-sm pickup-go" href="#/llegada/${esc(man.id)}">${pend ? 'Entregar' : 'Ver'} ${ico('arrow-right')}</a></td>
+    </tr>`;
+  }).join('');
+  const pickupCard = `<section class="card pickup-card view-anim" aria-label="Recogidas y pendientes por manifiesto">
+    <div class="sec-head">
+      <div><h2>Recogidas y pendientes por manifiesto</h2><p>Cuántas encomiendas ya se recogieron o pagaron y cuántas faltan por recoger en ${esc(mesLabel(mes))}.</p></div>
+      ${m.manifiestosPendientes > 0
+        ? `<span class="tag tag-red pickup-head-tag">${ico('alert-triangle')} ${m.manifiestosPendientes} manifiesto${m.manifiestosPendientes === 1 ? '' : 's'} con pendientes</span>`
+        : (m.guiasRecogibles > 0 ? `<span class="tag tag-green pickup-head-tag">${ico('check')} Todo recogido</span>` : '')}
+    </div>
+    ${m.guiasRecogibles ? `
+    <div class="pickup-alert ${m.porRecoger > 0 ? 'is-pending' : 'is-done'}">
+      ${ico(m.porRecoger > 0 ? 'alert-triangle' : 'check-check')}
+      <div>${m.porRecoger > 0
+        ? `<b>Faltan recoger ${m.porRecoger} encomienda${m.porRecoger === 1 ? '' : 's'}</b> en ${m.manifiestosPendientes} manifiesto${m.manifiestosPendientes === 1 ? '' : 's'}${m.pdPendientes ? `, de las cuales ${m.pdPendientes} son con pago en destino por cobrar (${bs(m.pdPorCobrar)})` : ''}. <span>Ya se recogieron ${m.entregadas} de ${m.guiasRecogibles}${m.pdRecogidas ? ` (${m.pdRecogidas} PD pagada${m.pdRecogidas === 1 ? '' : 's'})` : ''}.</span>`
+        : `<b>Todo recogido en el mes.</b> <span>Se recogieron ${m.entregadas} de ${m.guiasRecogibles} encomiendas${m.pdRecogidas ? `, con ${m.pdRecogidas} pago${m.pdRecogidas === 1 ? '' : 's'} en destino cobrado${m.pdRecogidas === 1 ? '' : 's'}` : ''}.</span>`}</div>
+    </div>
+    <div class="pickup-summary">
+      <div class="pickup-box"><small>Encomiendas</small><b>${fmtNum(m.guiasRecogibles)}</b><span>En manifiestos reales del mes</span></div>
+      <div class="pickup-box"><small>Recogidas / pagadas</small><b class="good">${fmtNum(m.entregadas)}</b><span>${m.pdRecogidas} PD pagada${m.pdRecogidas === 1 ? '' : 's'} · ${m.entregadas - m.pdRecogidas} de oficina</span></div>
+      <div class="pickup-box"><small>Faltan por recoger</small><b class="${m.porRecoger > 0 ? 'bad' : 'good'}">${fmtNum(m.porRecoger)}</b><span>${m.pdPendientes} PD por pagar · ${bs(m.pdPorCobrar)}</span></div>
+      <div class="pickup-box"><small>Cobrado en destino (PD)</small><b>${bs(m.pdCobrado)}</b><span>De ${bs(m.pdRecogible)} en pagos en destino</span></div>
+    </div>
+    <p class="table-hint">${ico('arrow-right')} Desliza la tabla para ver todos los manifiestos</p>
+    <div class="table-wrap"><table class="pickup-table">
+      <thead><tr><th>Manifiesto</th><th>Camión</th><th class="r">Guías</th><th class="r">Recogidas / pagadas</th><th class="r">Por recoger</th><th class="r">PD cobrado / saldo</th><th></th></tr></thead>
+      <tbody>${pickupRows}</tbody>
+      <tfoot><tr>
+        <th>Total del mes</th>
+        <td>${m.manifiestosPendientes ? `${m.manifiestosPendientes} con pendientes` : 'Sin pendientes'}</td>
+        <td class="r">${fmtNum(m.guiasRecogibles)}</td>
+        <td class="r">${fmtNum(m.entregadas)} de ${fmtNum(m.guiasRecogibles)}</td>
+        <td class="r">${m.porRecoger > 0 ? `<span class="tag tag-red">${ico('alert-triangle')} ${m.porRecoger} por recoger</span>` : '<span class="tag tag-green">Al día</span>'}</td>
+        <td class="r">${fmtNum(m.pdCobrado)}</td>
+        <td></td>
+      </tr></tfoot>
+    </table></div>
+    <p class="card-note">${ico('info')} “Recogidas / pagadas” cuenta las encomiendas ya entregadas al destinatario; las PD quedan pagadas al recogerlas. Toca “Entregar” o “Ver” para abrir la entrega en destino del manifiesto.</p>`
+      : emptyState('package', 'Sin encomiendas para recoger este mes', 'Cuando haya manifiestos con guías en este mes verás aquí cuántas faltan por recoger y cuántas ya se pagaron.')}
+  </section>`;
   return `${pageHead('Cierre mensual', 'Resumen del mes',
     'El 20 % de cada manifiesto se suma al ingreso de la oficina. Aquí ves qué entra, qué gastas y qué camión rinde más.',
     `<label class="month-pick">${ico('calendar-days')}<span class="sr-only">Mes</span><select id="mesSelect" aria-label="Mes">${options}</select></label><button class="btn btn-primary" type="button" data-action="add-expense">${ico('plus')} Registrar gasto</button>`)}
@@ -3418,6 +3534,8 @@ function viewMensual() {
     <div class="mh-meter"><span style="width:${pct}%"></span></div>
     <div class="mh-foot"><span>${footTxt}</span><span>${m.diasConDatos} día${m.diasConDatos === 1 ? '' : 's'} con movimiento</span></div>
   </section>
+
+  ${pickupCard}
 
   <section class="card chart-card view-anim">
     <div class="sec-head"><div><h2>Ingreso de oficina vs. gastos</h2><p>Día por día de ${esc(mesLabel(mes))}</p></div><div class="legend"><span><i class="dot-in"></i> 20 % oficina</span><span><i class="dot-out"></i> Gastos operativos</span></div></div>
@@ -3638,14 +3756,14 @@ function openHelpDialog() {
     <div class="modal-body help-body">
       <ol class="help-steps">
         <li><b>Mira el día.</b><span>En Inicio ves el cuadre de hoy, los 5 camiones, lo cobrado en oficina, las <b>guías recogidas en destino</b>, el <b>cobrado en destino</b> y el <b>saldo por recoger (PD)</b>. Las guías que aún no tienen camión aparecen como <b>pendientes de despacho</b>.</span></li>
-        <li><b>Registra una recepción.</b><span>Escribe un remitente y un consignatario. Agrega dos ítems: por ejemplo, 10 sacos c/ soda a Bs 30 y 2 sacos pipoca a Bs 20. El total se calcula solo con el precio unitario.</span></li>
+        <li><b>Registra una recepción.</b><span>Elige el destino (incluye Cochabamba, Yacuses, LIMONSITO y Aguas Calientes), escribe un remitente y un consignatario y agrega dos ítems: por ejemplo, 10 sacos c/ soda a Bs 30 y 2 sacos pipoca a Bs 20. El total se calcula solo con el precio unitario.</span></li>
         <li><b>Elige cómo paga.</b><span>“Pagado en oficina” o “Pago en destino (PD)”. La guía se genera al registrar y queda <b>pendiente</b>, esperando que la asignes a un camión.</span></li>
         <li><b>Arma el manifiesto.</b><span>Entra a <b>Despacho</b>. Ahí están las guías pendientes, incluso las que quedaron de días anteriores. Selecciona solo las que van en el primer camión, elige la unidad y genera su manifiesto. Las que no selecciones siguen pendientes para otro camión o para el día siguiente. Si un camión ya tiene manifiesto para esa fecha, las guías se suman a ese manifiesto.</span></li>
         <li><b>Suma o quita guías.</b><span>Mientras un manifiesto no esté liquidado puedes agregarle más guías pendientes o devolver una guía a pendientes. Si ya está liquidado, reábrelo primero. Una guía nunca puede estar en dos manifiestos.</span></li>
         <li><b>Revisa la liquidación.</b><span>Toca el camión en Inicio o entra por Manifiestos. Ahí está la liquidación paso a paso; agrega un gasto del viaje (por ejemplo, cargador) y mira cómo cambia el total a entregar.</span></li>
         <li><b>Registra las entregas en destino.</b><span>En el manifiesto toca <b>Entrega en destino</b> (o el camión en el panel “Recogidas y saldo por recoger”). Ahí se listan las guías con su estado. Al marcar una guía PD como <b>recogida y pagada</b>, su monto pasa a “Cobrado en destino” y deja de estar en el saldo por recoger. Las guías pagadas en oficina solo se marcan como recogidas. Puedes imprimir el <b>manifiesto de llegada</b> y el <b>comprobante de entrega</b>, y deshacer una recogida si fue un error.</span></li>
         <li><b>Comprueba el caso validado.</b><span>El manifiesto N.º 000216 es tu ejemplo del 28/11: 3.295 − 660 (20 %) − 2.540 (PD) − 70 (cargador) = <b>25</b>. Está bloqueado para que siempre cuadre.</span></li>
-        <li><b>Cierra el mes.</b><span>En Mensual, el ingreso de la oficina es la suma de los 20 % de los manifiestos del mes (según su fecha de despacho). Registra gastos operativos (sueldos, alquiler, etc.) y compara cuánto aportó cada camión.</span></li>
+        <li><b>Cierra el mes.</b><span>En Mensual, el ingreso de la oficina es la suma de los 20 % de los manifiestos del mes (según su fecha de despacho). Ahí mismo ves el resumen <b>Recogidas y pendientes por manifiesto</b>: cuántas encomiendas ya se recogieron o pagaron y cuántas faltan por recoger, con el saldo PD por cobrar. Registra gastos operativos (sueldos, alquiler, etc.) y compara cuánto aportó cada camión.</span></li>
       </ol>
       <div class="help-note">${ico('info')} <div>${REMOTE
         ? '<b>Modo conectado.</b> Lo que registres se guarda en Supabase y aparece al instante en la otra interfaz. Los datos de ejemplo se pueden quitar desde Administración → Camiones.'
