@@ -504,7 +504,7 @@ input[type=date]{color-scheme:light}
 .list-head{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:2px 4px 9px;font-size:11px;color:var(--muted)}
 .list-head > span:first-child{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .guide-list{overflow:hidden;background:#fff;border:1px solid rgba(16,32,58,.075);border-radius:var(--r);box-shadow:var(--shadow-sm)}
-.guide-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto 38px;gap:13px;align-items:center;padding:12px 15px;border-bottom:1px solid rgba(16,32,58,.07);transition:background .15s}
+.guide-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto auto;gap:13px;align-items:center;padding:12px 15px;border-bottom:1px solid rgba(16,32,58,.07);transition:background .15s}
 .guide-row:last-child{border-bottom:0}
 .guide-row:hover{background:#FBFAF6}
 .gr-folio{display:flex;flex-direction:column;gap:0;font-family:var(--display);font-size:19px;font-weight:700;color:var(--blue);letter-spacing:.035em;line-height:1.05}
@@ -872,7 +872,7 @@ dialog.modal-help{width:min(690px,95vw)}
   .stat-val.money{font-size:20px}
   .stat-label{font-size:8px}
   .bottomnav .nav-link{font-size:9px}
-  .guide-row{grid-template-columns:56px minmax(0,1fr) auto 30px;gap:7px;padding:10px 9px}
+  .guide-row{grid-template-columns:56px minmax(0,1fr) auto;gap:7px;padding:10px 9px}
   .gr-title .tag .ico{display:none}
   .gr-title .tag{font-size:7.5px}
 }
@@ -1272,10 +1272,58 @@ a.liq-entrega:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
   .guia-sheet.comprobante .stamp{top:62%;right:14px;font-size:18px}
   .llegada-sheet .ms-title{font-size:14px;max-width:160px}
 }
+.gr-actions{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.gr-deliver{min-height:32px;padding:4px 9px;font-size:11px;white-space:nowrap}
+.gr-deliver .ico{width:13px;height:13px}
+.tag-por{background:#FFF4DC;color:#8A5A00}
+.tag-lock{background:#ECEFF3;color:#526072}
+
+.entrega-search{margin-bottom:13px}
+.es-bar{display:flex;align-items:center;gap:8px}
+.es-input{flex:1;min-width:0;height:44px;background:#fff;border:1.5px solid rgba(31,79,209,.2);box-shadow:0 2px 8px rgba(16,32,58,.04)}
+.es-input input{height:40px;font-size:13.5px}
+.es-input:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,79,209,.14)}
+.esr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 4px 7px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.esr-head .hint{font-size:10.5px;font-weight:500;color:var(--muted)}
+.esr-list{display:flex;flex-direction:column;gap:8px}
+.esr-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 13px;background:#fff;border:1px solid rgba(16,32,58,.1);border-radius:14px;box-shadow:var(--shadow-sm)}
+.esr-row.is-entregada{background:linear-gradient(90deg,#F4FAF7,#fff 65%);border-color:rgba(11,122,91,.22)}
+.esr-row.is-locked{background:#F8F9FB}
+.esr-empty{display:flex;align-items:center;gap:9px;margin-top:9px;padding:11px 13px;background:#fff;border:1px dashed rgba(16,32,58,.18);border-radius:12px;font-size:12px;color:var(--muted)}
+.esr-empty .ico{width:17px;height:17px;flex:none;color:var(--muted)}
+.esr-more{margin:7px 4px 0;font-size:10.5px;color:var(--muted)}
+
+.cross-date-note{margin-bottom:10px}
+.cross-date-note.is-inline{margin-bottom:14px}
+.cd-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 12px;background:#F1F5FF;border:1px solid rgba(31,79,209,.18);border-radius:12px;font-size:12px;color:var(--navy-900)}
+.cd-bar .ico{width:16px;height:16px;flex:none;color:var(--blue)}
+.cd-bar span{flex:1;min-width:180px}
+.other-dates-list{margin-top:9px}
+.cross-date-more{margin:7px 4px 0;font-size:10.5px;color:var(--muted)}
+.llegada-searchbar{margin-bottom:10px}
+.llegada-other{margin-top:14px}
+.llegada-other .esr-list{margin-top:9px}
+
+@media (max-width:900px){
+  .esr-row{grid-template-columns:64px minmax(0,1fr) auto;row-gap:8px;padding:11px 12px}
+  .esr-row .ll-folio{grid-column:1;grid-row:1}
+  .esr-row .ll-main{grid-column:2;grid-row:1}
+  .esr-row .ll-right{grid-column:3;grid-row:1}
+  .esr-row .ll-actions{grid-column:2 / -1;grid-row:2;justify-content:flex-start}
+}
+@media (max-width:760px){
+  .guide-row{grid-template-columns:62px minmax(0,1fr) auto}
+  .gr-actions{grid-column:1 / -1;justify-content:flex-end;padding-top:4px;border-top:1px dashed rgba(16,32,58,.08)}
+  .gr-deliver{flex:1 1 auto;justify-content:center}
+  .es-bar{flex-wrap:wrap}
+  .esr-row .ll-actions .btn{flex:1 1 auto}
+}
 @media (max-width:560px){
   .llegada-row{grid-template-columns:54px minmax(0,1fr) auto}
   .ll-actions{grid-column:1 / -1}
   .ms-entrega-resumen{grid-template-columns:1fr 1fr}
+  .esr-row{grid-template-columns:54px minmax(0,1fr) auto}
+  .esr-row .ll-actions{grid-column:1 / -1}
 }
 @media print{
   body.printing #dlg,body.printing #confirmDlg,body.printing #toast,body.printing .skip-link{display:none!important}
@@ -2004,11 +2052,17 @@ async function rpcRemote(name, args = {}) {
 
 const ui = {
   guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos',
-  manifRango: 'hoy', manifCamion: 'todos', mes: todayISO().slice(0, 7),
+  manifQ: '', manifRango: 'hoy', manifCamion: 'todos', mes: todayISO().slice(0, 7),
+  entregaQ: '', llegadaQ: '',
   despFecha: todayISO(), despCamion: '', despSel: [], despResultado: null,
 };
 function resetUi() {
-  Object.assign(ui, { guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos', manifRango: 'hoy', manifCamion: 'todos', mes: todayISO().slice(0, 7), despFecha: todayISO(), despCamion: '', despSel: [], despResultado: null });
+  Object.assign(ui, {
+    guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos',
+    manifQ: '', manifRango: 'hoy', manifCamion: 'todos', mes: todayISO().slice(0, 7),
+    entregaQ: '', llegadaQ: '',
+    despFecha: todayISO(), despCamion: '', despSel: [], despResultado: null,
+  });
 }
 
 function camionById(id) { return state.camiones.find((c) => c.id === id) || { id: '', nombre: 'Sin camión', chofer: '', placa: '', ruta: '' }; }
@@ -2422,15 +2476,21 @@ function truckCard(cam, man) {
 }
 function guideRowHTML(g) {
   const pend = esPendiente(g);
+  const ent = g.entregada === true;
+  const esPD = g.pago === 'destino';
   const cam = camionById(g.camionId);
+  const canDeliver = !pend && !ent && !g.ejemplo && !!g.manifiestoId;
   return `<div class="guide-row">
     <div class="gr-folio"><small>N.º</small>${folioGuia(g.numero)}</div>
     <div class="gr-main">
-      <div class="gr-title"><b>${esc(g.consignatario.nombre)}</b>${tagPago(g.pago)}${pend ? '<span class="tag tag-pend">Pendiente de despacho</span>' : (g.entregada ? `<span class="tag tag-ent">${g.pago === 'destino' ? 'Recogida y pagada' : 'Recogida'}</span>` : '')}</div>
-      <div class="gr-sub">${esc(etiquetaFecha(g.fecha))} · ${esc(g.destino)} · ${esc(contenidoResumen(g))}</div>
+      <div class="gr-title"><b>${esc(g.consignatario.nombre)}</b>${tagPago(g.pago)}${pend ? '<span class="tag tag-pend">Pendiente de despacho</span>' : (ent ? `<span class="tag tag-ent">${esPD ? 'Recogida y pagada' : 'Recogida'}</span>` : (g.ejemplo ? '<span class="tag tag-lock">Ejemplo</span>' : ''))}</div>
+      <div class="gr-sub">${esc(etiquetaFecha(g.fecha))}${diffDays(g.fecha, todayISO()) > 1 ? ` (${esc(fmtDiaMes(g.fecha))})` : ''} · ${esc(g.destino)} · ${esc(contenidoResumen(g))}</div>
     </div>
     <div class="gr-right"><b>${bs(g.total)}</b><small>${pend ? 'Sin camión asignado' : esc(cam.nombre)}</small></div>
-    <button class="icon-btn gr-eye" type="button" data-action="open-guia" data-id="${g.id}" aria-label="Ver guía ${folioGuia(g.numero)}" title="Ver guía">${ico('eye')}</button>
+    <div class="gr-actions">
+      ${canDeliver ? `<button class="btn btn-primary btn-sm gr-deliver" type="button" data-action="entregar-guia" data-id="${esc(g.id)}" data-man="${esc(g.manifiestoId)}" title="${esPD ? `Recoger y pagar ${bs(g.total)}` : 'Marcar recogida'}">${ico('check')} <span>${esPD ? 'Cobrar' : 'Entregar'}</span></button>` : ''}
+      <button class="icon-btn gr-eye" type="button" data-action="open-guia" data-id="${g.id}" aria-label="Ver guía ${folioGuia(g.numero)}" title="Ver guía">${ico('eye')}</button>
+    </div>
   </div>`;
 }
 function manifestRowHTML(m) {
@@ -2504,8 +2564,141 @@ function pendingBanner() {
     <span class="pb-cta">${ico('route')} Armar manifiesto ${ico('arrow-right')}</span>
   </a>`;
 }
+function normGuiaQuery(raw) {
+  const s = String(raw || '').trim().toLowerCase()
+    .replace(/^(gu[ií]a|n\.?\s*[º°o]\.?|#)\s*/i, '')
+    .trim();
+  const digits = s.replace(/\D/g, '');
+  const isNum = /^\d+$/.test(s);
+  const numVal = isNum ? parseInt(digits, 10) : NaN;
+  return { raw: String(raw || '').trim(), q: s, digits, isNum, numVal };
+}
+function guiaMatchScore(g, parsed) {
+  const { q, digits, isNum, numVal } = parsed;
+  if (!q) return -1;
+  const folio = folioGuia(g.numero);
+  const numStr = String(g.numero);
+  if (isNum) {
+    if (g.numero === numVal) return 0;
+    if (folio.startsWith(digits) || numStr.startsWith(digits)) return 1;
+    if (folio.includes(digits) || numStr.includes(digits)) return 2;
+  }
+  const man = manifiestoById(g.manifiestoId);
+  const cam = camionById(g.camionId);
+  const hay = [
+    numStr, folio, String(g.numero % 1000),
+    g.consignatario && g.consignatario.nombre,
+    g.remitente && g.remitente.nombre,
+    g.destino, DESTINOS[g.destino] || '',
+    cam.nombre, cam.chofer,
+    man ? `${man.numero} ${folioManifiesto(man.numero)}` : '',
+    contenidoResumen(g), String(g.total),
+    esPendiente(g) ? 'pendiente de despacho sin camión asignado' : '',
+    g.entregada ? 'recogida entregada pagada' : 'por recoger',
+  ].join(' ').toLowerCase();
+  if (hay.includes(q)) return 3;
+  if (digits.length >= 2 && (folio.includes(digits) || numStr.includes(digits))) return 2;
+  return -1;
+}
+function buscarGuiasGlobal(raw, opts = {}) {
+  const parsed = normGuiaQuery(raw);
+  if (!parsed.q) return { parsed, matches: [] };
+  const excludeManId = opts.excludeManId || null;
+  const list = [];
+  for (const g of state.guias) {
+    if (excludeManId && g.manifiestoId === excludeManId) continue;
+    const score = guiaMatchScore(g, parsed);
+    if (score >= 0) list.push({ g, score });
+  }
+  list.sort((a, b) => {
+    if (a.score !== b.score) return a.score - b.score;
+    const prio = (g) => (g.ejemplo ? 3 : (!g.manifiestoId ? 1 : (g.entregada ? 2 : 0)));
+    const pa = prio(a.g), pb = prio(b.g);
+    if (pa !== pb) return pa - pb;
+    if (a.g.fecha !== b.g.fecha) return a.g.fecha < b.g.fecha ? 1 : -1;
+    return b.g.numero - a.g.numero;
+  });
+  return { parsed, matches: list.map((x) => x.g) };
+}
+function fechaGuiaConDetalle(iso) {
+  const d = diffDays(iso, todayISO());
+  if (d === 0) return 'Hoy';
+  if (d === 1) return 'Ayer';
+  if (d > 1) return `${fmtDiaMes(iso)} (hace ${d} días)`;
+  return fmtDiaMes(iso);
+}
+function entregaSearchRowHTML(g, opts = {}) {
+  const pend = esPendiente(g);
+  const ent = g.entregada === true;
+  const esPD = g.pago === 'destino';
+  const m = g.manifiestoId ? manifiestoById(g.manifiestoId) : null;
+  const cam = camionById(g.camionId);
+  const ejemplo = !!g.ejemplo || (m && !!m.ejemplo);
+  const showManLink = !!m && !ejemplo && opts.currentManId !== m.id;
+  const estadoTag = ejemplo
+    ? '<span class="tag tag-lock">Caso validado</span>'
+    : (pend
+        ? '<span class="tag tag-pend">Pendiente de despacho</span>'
+        : (ent ? `<span class="tag tag-ent">${ico('check')} ${esPD ? 'Recogida y pagada' : 'Recogida'}</span>` : '<span class="tag tag-por">Por recoger</span>'));
+  const whereTxt = m ? `Manifiesto ${folioManifiesto(m.numero)} · ${esc(cam.nombre)}` : (pend ? 'Sin camión asignado' : esc(cam.nombre));
+  const actions = ejemplo
+    ? `<button type="button" class="btn btn-soft btn-sm" data-action="open-guia" data-id="${esc(g.id)}">${ico('eye')} Ver guía</button>`
+    : (pend
+        ? `<button type="button" class="btn btn-soft btn-sm" data-action="go-despacho" data-guia="${esc(g.id)}" data-fecha="${g.fecha > todayISO() ? esc(g.fecha) : esc(todayISO())}">${ico('route')} Asignar</button>
+           <button type="button" class="icon-btn" data-action="open-guia" data-id="${esc(g.id)}" aria-label="Ver guía ${folioGuia(g.numero)}" title="Ver guía">${ico('eye')}</button>`
+        : (ent
+            ? `<button type="button" class="btn btn-soft btn-sm" data-action="print-comprobante" data-id="${esc(g.id)}">${ico('printer')} Comprobante</button>
+               ${showManLink ? `<a class="btn btn-ghost btn-sm" href="#/llegada/${esc(m.id)}">Ver manifiesto</a>` : ''}
+               <button type="button" class="icon-btn" data-action="open-guia" data-id="${esc(g.id)}" aria-label="Ver guía ${folioGuia(g.numero)}" title="Ver guía">${ico('eye')}</button>`
+            : `<button type="button" class="btn btn-primary btn-sm" data-action="entregar-guia" data-id="${esc(g.id)}" data-man="${esc(m ? m.id : '')}">${ico('check')} ${esPD ? `Recoger y pagar ${bs(g.total)}` : 'Marcar recogida'}</button>
+               ${showManLink ? `<a class="btn btn-ghost btn-sm" href="#/llegada/${esc(m.id)}" title="Abrir entrega del manifiesto ${folioManifiesto(m.numero)}">Manifiesto</a>` : ''}
+               <button type="button" class="icon-btn" data-action="open-guia" data-id="${esc(g.id)}" aria-label="Ver guía ${folioGuia(g.numero)}" title="Ver guía">${ico('eye')}</button>`));
+  return `<div class="esr-row${ent ? ' is-entregada' : ''}${ejemplo ? ' is-locked' : ''}" data-guia="${esc(g.id)}">
+    <div class="ll-folio"><small>N.º</small>${folioGuia(g.numero)}</div>
+    <div class="ll-main">
+      <div class="ll-title"><b>${esc(g.consignatario.nombre)}</b>${tagPago(g.pago)}${estadoTag}</div>
+      <div class="ll-sub">${esc(fechaGuiaConDetalle(g.fecha))} · ${whereTxt} · ${esc(g.destino)} · ${esc(contenidoResumen(g))}</div>
+      ${ent ? `<div class="ll-rec">${ico('check-check')} Recibió <b>${esc(g.recibidoPor || g.consignatario.nombre)}</b> · ${esc(fmtFechaHora(g.entregadoEn))}</div>` : ''}
+      ${ejemplo ? '<div class="ll-rec pending">Ejemplo bloqueado: no admite entrega.</div>' : ''}
+    </div>
+    <div class="ll-right"><b>${bs(g.total)}</b><small>${esPD ? 'PD' : 'Oficina'}</small></div>
+    <div class="ll-actions">${actions}</div>
+  </div>`;
+}
+function entregaResultsHTML() {
+  const { parsed, matches } = buscarGuiasGlobal(ui.entregaQ);
+  if (!parsed.q) return '';
+  if (!matches.length) {
+    return `<div class="esr-empty">${ico('search')}<span>No encontramos ninguna guía con <b>“${esc(parsed.raw)}”</b> en ninguna fecha. Verifica el número o intenta con el nombre.</span></div>`;
+  }
+  const shown = matches.slice(0, 8);
+  const extra = matches.length - shown.length;
+  return `<div class="esr-head"><span>${matches.length === 1 ? '1 guía encontrada' : `${matches.length} guías encontradas`} en todas las fechas</span><span class="hint">Puedes registrar la entrega directo desde aquí.</span></div>
+    <div class="esr-list">${shown.map((g) => entregaSearchRowHTML(g)).join('')}</div>
+    ${extra > 0 ? `<div class="esr-more">Mostrando las ${shown.length} más relevantes. Escribe más dígitos o el nombre exacto para afinar la búsqueda.</div>` : ''}`;
+}
+function refreshEntregaResults() {
+  const box = $('#entregaResults');
+  if (box) box.innerHTML = entregaResultsHTML();
+  const clearBtn = $('#entregaClear');
+  if (clearBtn) clearBtn.hidden = !ui.entregaQ.trim();
+}
+function entregaSearchBoxHTML() {
+  const hasQ = !!ui.entregaQ.trim();
+  return `<div class="entrega-search" role="search" aria-label="Buscar guía para entregar">
+    <div class="es-bar">
+      <label class="search es-input">
+        <span class="sr-only">Buscar número de guía para entregar</span>
+        ${ico('search')}
+        <input id="entregaQ" type="search" value="${esc(ui.entregaQ)}" placeholder="Buscar # de guía o nombre para entregar (de cualquier fecha)…" autocomplete="off" inputmode="search">
+      </label>
+      <button type="button" class="btn btn-ghost btn-sm" id="entregaClear" data-action="clear-entrega-q"${hasQ ? '' : ' hidden'}>Limpiar</button>
+    </div>
+    <div id="entregaResults">${entregaResultsHTML()}</div>
+  </div>`;
+}
 function cobranzaPanel(dia) {
-  if (!dia.manifiestos.length) return '';
+  const hasMans = dia.manifiestos.length > 0;
   const pct = dia.guias ? Math.round((dia.entregadas / dia.guias) * 100) : 0;
   const rows = dia.manifiestos.map(({ m, c }) => {
     const cam = camionById(m.camionId);
@@ -2519,10 +2712,11 @@ function cobranzaPanel(dia) {
   }).join('');
   return `<section class="cobranza-panel card view-anim" aria-label="Recogidas y cobranza en destino">
     <div class="cp-head">
-      <div><span class="eyebrow">Cobranza en destino</span><h2>Recogidas y saldo por recoger</h2><p>Avance de los manifiestos de hoy${REMOTE ? ' · se actualiza en tiempo real' : ''}.</p></div>
-      <span class="cp-pill">${ico('hand-coins')} ${dia.entregadas} de ${dia.guias} recogidas</span>
+      <div><span class="eyebrow">Cobranza en destino</span><h2>Recogidas y saldo por recoger</h2><p>${hasMans ? `Busca cualquier # de guía de cualquier fecha o elige un camión de hoy${REMOTE ? ' · se actualiza en tiempo real' : ''}.` : 'Busca cualquier # de guía de cualquier fecha para registrar su entrega.'}</p></div>
+      ${hasMans ? `<span class="cp-pill">${ico('hand-coins')} ${dia.entregadas} de ${dia.guias} recogidas</span>` : ''}
     </div>
-    <div class="cp-summary">
+    ${entregaSearchBoxHTML()}
+    ${hasMans ? `<div class="cp-summary">
       <div class="cp-progress-wrap">
         <div class="cp-big"><b>${dia.entregadas}</b><span>de ${dia.guias} guías recogidas</span></div>
         <div class="cp-bar big"><i style="width:${pct}%"></i></div>
@@ -2536,7 +2730,7 @@ function cobranzaPanel(dia) {
       </div>
     </div>
     <div class="cp-trucks">${rows}</div>
-    <p class="cp-note">${ico('info')} Toca un camión para registrar sus entregas. Las guías PD recogidas pasan a “pagadas”; las pendientes forman el saldo por recoger. Esto no modifica la liquidación ni el 20 % de la oficina.</p>
+    <p class="cp-note">${ico('info')} Toca un camión para registrar sus entregas. Las guías PD recogidas pasan a “pagadas”; las pendientes forman el saldo por recoger. Esto no modifica la liquidación ni el 20 % de la oficina.</p>` : ''}
   </section>`;
 }
 function viewInicio() {
@@ -2812,38 +3006,67 @@ function viewDespacho() {
   </form>`;
 }
 
-function guiasFiltradas() {
+function guiasFiltradas(opts = {}) {
   const t = todayISO();
-  const q = ui.guiasQ.trim().toLowerCase();
+  const ignoreRango = !!opts.ignoreRango;
+  const parsed = normGuiaQuery(ui.guiasQ);
   let list = state.guias.filter((g) => {
-    if (ui.guiasRango === 'hoy' && g.fecha !== t) return false;
-    if (ui.guiasRango === '7d' && (g.fecha < addDays(t, -6) || g.fecha > t)) return false;
+    if (!ignoreRango) {
+      if (ui.guiasRango === 'hoy' && g.fecha !== t) return false;
+      if (ui.guiasRango === '7d' && (g.fecha < addDays(t, -6) || g.fecha > t)) return false;
+    }
     if (ui.guiasPago !== 'todos' && g.pago !== ui.guiasPago) return false;
     if (ui.guiasCamion !== 'todos' && g.camionId !== ui.guiasCamion) return false;
-    if (q) {
-      const cam = camionById(g.camionId);
-      const hay = [
-        String(g.numero), folioGuia(g.numero), String(g.numero % 1000),
-        g.consignatario.nombre, g.remitente.nombre, g.destino, DESTINOS[g.destino] || '',
-        cam.nombre, cam.chofer, contenidoResumen(g), String(g.total),
-        esPendiente(g) ? 'pendiente de despacho sin camión asignado' : '',
-        g.entregada ? 'recogida entregada pagada' : '',
-      ].join(' ').toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
+    if (parsed.q && guiaMatchScore(g, parsed) < 0) return false;
     return true;
   });
-  list.sort((a, b) => (a.fecha === b.fecha ? b.numero - a.numero : (a.fecha < b.fecha ? 1 : -1)));
+  if (parsed.isNum) {
+    list.sort((a, b) => {
+      const sa = guiaMatchScore(a, parsed), sb = guiaMatchScore(b, parsed);
+      if (sa !== sb) return sa - sb;
+      return a.fecha === b.fecha ? b.numero - a.numero : (a.fecha < b.fecha ? 1 : -1);
+    });
+  } else {
+    list.sort((a, b) => (a.fecha === b.fecha ? b.numero - a.numero : (a.fecha < b.fecha ? 1 : -1)));
+  }
   return list;
+}
+function guiasOtrasFechas() {
+  if (!ui.guiasQ.trim() || ui.guiasRango === 'todas') return [];
+  const inRangeIds = new Set(guiasFiltradas().map((g) => g.id));
+  return guiasFiltradas({ ignoreRango: true }).filter((g) => !inRangeIds.has(g.id));
+}
+function guiasCrossDateHTML() {
+  const others = guiasOtrasFechas();
+  if (!others.length) return '';
+  const currentCount = guiasFiltradas().length;
+  const rangoLabel = ui.guiasRango === 'hoy' ? 'hoy' : 'los últimos 7 días';
+  const showInline = currentCount === 0;
+  const preview = showInline ? `<div class="guide-list other-dates-list">${others.slice(0, 12).map(guideRowHTML).join('')}</div>${others.length > 12 ? `<p class="cross-date-more">Mostrando 12 de ${others.length} coincidencias en otras fechas.</p>` : ''}` : '';
+  return `<div class="cross-date-note${showInline ? ' is-inline' : ''}">
+    <div class="cd-bar">
+      ${ico('history')}
+      <span>${showInline
+        ? `No hay coincidencias en <b>${rangoLabel}</b>, pero encontramos <b>${others.length} guía${others.length === 1 ? '' : 's'}</b> en otras fechas.`
+        : `También hay <b>${others.length} guía${others.length === 1 ? '' : 's'}</b> con esta búsqueda en otras fechas.`}</span>
+      <button type="button" class="btn btn-soft btn-sm" data-action="set-guias-rango" data-value="todas">Ver todas las fechas</button>
+    </div>
+    ${preview}
+  </div>`;
 }
 function guiasListHTML() {
   const list = guiasFiltradas();
-  if (!list.length) return emptyState('search', 'No hay guías con esos filtros', 'Prueba con otro rango de fechas o limpia la búsqueda.', '<button class="btn btn-soft btn-sm" type="button" data-action="clear-guias">Limpiar filtros</button>');
+  if (!list.length) {
+    if (guiasOtrasFechas().length > 0) return '';
+    return emptyState('search', 'No hay guías con esos filtros', 'Prueba con otro rango de fechas o limpia la búsqueda.', '<button class="btn btn-soft btn-sm" type="button" data-action="clear-guias">Limpiar filtros</button>');
+  }
   return `<div class="guide-list">${list.map(guideRowHTML).join('')}</div>`;
 }
 function refreshGuiasList() {
   const el = $('#guiasList');
   if (el) el.innerHTML = guiasListHTML();
+  const cd = $('#guiasCrossDate');
+  if (cd) cd.innerHTML = guiasCrossDateHTML();
   const count = guiasFiltradas().length;
   const cEl = $('#guiasCount');
   if (cEl) cEl.textContent = `${count} guía${count === 1 ? '' : 's'}`;
@@ -2859,11 +3082,11 @@ function viewGuias() {
   const filtrosActivos = ui.guiasQ.trim() !== '' || ui.guiasRango !== 'hoy' || ui.guiasPago !== 'todos' || ui.guiasCamion !== 'todos';
   const pend = calcPendientes();
   return `${pageHead('Guías de encomienda', 'Todas las guías',
-    'Cada recepción con su pago en oficina o en destino. Toca el ojo para ver o imprimir la guía; las pendientes esperan asignación a un manifiesto.',
+    'Cada recepción con su pago en oficina o en destino. Busca por # de guía de cualquier fecha para verla, imprimirla o entregarla.',
     `<a class="btn btn-primary" href="#/recepcion">${ico('plus')} Nueva recepción</a>`)}
   ${pendingBanner()}
   <div class="toolbar card view-anim">
-    <label class="search"><span class="sr-only">Buscar guías</span>${ico('search')}<input id="guiasQ" type="search" value="${esc(ui.guiasQ)}" placeholder="Buscar por N.º, nombre, destino o contenido…" autocomplete="off"></label>
+    <label class="search"><span class="sr-only">Buscar guías</span>${ico('search')}<input id="guiasQ" type="search" value="${esc(ui.guiasQ)}" placeholder="Buscar por # de guía, nombre, destino o contenido…" autocomplete="off"></label>
     <div class="seg" role="group" aria-label="Rango de fechas">
       ${[['hoy', 'Hoy'], ['7d', '7 días'], ['todas', 'Todas']].map(([v, l]) => `<button type="button" class="${ui.guiasRango === v ? 'on' : ''}" data-action="set-guias-rango" data-value="${v}" aria-pressed="${ui.guiasRango === v}">${l}</button>`).join('')}
     </div>
@@ -2872,37 +3095,95 @@ function viewGuias() {
     <button type="button" class="btn btn-ghost btn-sm toolbar-clear" id="guiasClear" data-action="clear-guias"${filtrosActivos ? '' : ' hidden'}>Limpiar</button>
   </div>
   <div class="list-head"><span id="guiasCount">${guiasFiltradas().length} guía${guiasFiltradas().length === 1 ? '' : 's'}</span><span class="hint">${ico('info')} ${pend.count ? `${pend.count} guía${pend.count === 1 ? '' : 's'} pendiente${pend.count === 1 ? '' : 's'} de despacho · <a href="#/despacho" data-action="go-despacho">Armar manifiesto</a>` : 'Las guías con PD se cobran al recoger la encomienda en destino.'}</span></div>
+  <div id="guiasCrossDate" class="view-anim">${guiasCrossDateHTML()}</div>
   <div id="guiasList" class="view-anim">${guiasListHTML()}</div>`;
 }
 
-function manifiestosFiltrados() {
+function manifiestoMatchesQuery(m, parsed) {
+  if (!parsed.q) return true;
+  const cam = camionById(m.camionId);
+  const manHay = [String(m.numero), folioManifiesto(m.numero), cam.nombre, cam.chofer, cam.placa, cam.ruta].join(' ').toLowerCase();
+  if (parsed.isNum && (m.numero === parsed.numVal || folioManifiesto(m.numero).includes(parsed.digits))) return true;
+  if (manHay.includes(parsed.q)) return true;
+  return guiasDeManifiesto(m).some((g) => guiaMatchScore(g, parsed) >= 0);
+}
+function manifiestosFiltrados(opts = {}) {
   const t = todayISO();
+  const ignoreRango = !!opts.ignoreRango;
+  const parsed = normGuiaQuery(ui.manifQ);
   let list = state.manifiestos.filter((m) => !m.ejemplo).filter((m) => {
-    if (ui.manifRango === 'hoy' && m.fecha !== t) return false;
-    if (ui.manifRango === '7d' && (m.fecha < addDays(t, -6) || m.fecha > t)) return false;
+    if (!ignoreRango) {
+      if (ui.manifRango === 'hoy' && m.fecha !== t) return false;
+      if (ui.manifRango === '7d' && (m.fecha < addDays(t, -6) || m.fecha > t)) return false;
+    }
     if (ui.manifCamion !== 'todos' && m.camionId !== ui.manifCamion) return false;
+    if (!manifiestoMatchesQuery(m, parsed)) return false;
     return true;
   });
   list.sort((a, b) => (a.fecha === b.fecha ? a.numero - b.numero : (a.fecha < b.fecha ? 1 : -1)));
   return list;
 }
+function manifCrossDateHTML() {
+  if (!ui.manifQ.trim() || ui.manifRango === 'todos') return '';
+  const inRangeIds = new Set(manifiestosFiltrados().map((m) => m.id));
+  const others = manifiestosFiltrados({ ignoreRango: true }).filter((m) => !inRangeIds.has(m.id));
+  if (!others.length) return '';
+  const currentCount = manifiestosFiltrados().length;
+  const rangoLabel = ui.manifRango === 'hoy' ? 'hoy' : 'los últimos 7 días';
+  const showInline = currentCount === 0;
+  return `<div class="cross-date-note${showInline ? ' is-inline' : ''}">
+    <div class="cd-bar">
+      ${ico('history')}
+      <span>${showInline
+        ? `No hay manifiestos con esa búsqueda en <b>${rangoLabel}</b>, pero encontramos <b>${others.length}</b> en otras fechas.`
+        : `También hay <b>${others.length} manifiesto${others.length === 1 ? '' : 's'}</b> con esta búsqueda en otras fechas.`}</span>
+      <button type="button" class="btn btn-soft btn-sm" data-action="set-manif-rango" data-value="todos">Ver todos</button>
+    </div>
+    ${showInline ? `<div class="man-list other-dates-list">${others.slice(0, 8).map(manifestRowHTML).join('')}</div>` : ''}
+  </div>`;
+}
+function manifListHTML() {
+  const list = manifiestosFiltrados();
+  if (!list.length) {
+    if (ui.manifQ.trim() && ui.manifRango !== 'todos') {
+      const others = manifiestosFiltrados({ ignoreRango: true });
+      if (others.length) return '';
+    }
+    return emptyState('clipboard-list', 'No hay manifiestos con esos filtros', 'Cambia el rango de fechas, el camión o limpia la búsqueda.', '<button class="btn btn-soft btn-sm" type="button" data-action="clear-manif">Limpiar filtros</button>');
+  }
+  return list.map(manifestRowHTML).join('');
+}
+function refreshManifList() {
+  const list = manifiestosFiltrados();
+  const el = $('#manifList');
+  if (el) el.innerHTML = manifListHTML();
+  const cd = $('#manifCrossDate');
+  if (cd) cd.innerHTML = manifCrossDateHTML();
+  const cnt = $('#manifCount');
+  if (cnt) cnt.textContent = `${list.length} manifiesto${list.length === 1 ? '' : 's'}`;
+  const clr = $('#manifClear');
+  if (clr) clr.hidden = !(ui.manifQ.trim() !== '' || ui.manifRango !== 'hoy' || ui.manifCamion !== 'todos');
+}
 function viewManifiestos() {
   const selCam = state.camiones.map((c) => `<option value="${c.id}"${ui.manifCamion === c.id ? ' selected' : ''}>${esc(c.nombre)}</option>`).join('');
   const list = manifiestosFiltrados();
+  const filtrosActivos = ui.manifQ.trim() !== '' || ui.manifRango !== 'hoy' || ui.manifCamion !== 'todos';
   return `${pageHead('Manifiestos de carga', 'Lo que sale en cada camión',
     'Cada manifiesto va asignado a una unidad. Ármalos con las guías pendientes y revisa la liquidación paso a paso, igual que en tu manifiesto en papel.',
     `<a class="btn btn-primary" href="#/despacho" data-action="go-despacho">${ico('route')} Armar manifiesto</a>
      <button class="btn btn-soft" type="button" data-action="help">${ico('circle-help')} Cómo leer la liquidación</button>`)}
   ${validadoRow()}
   <div class="toolbar card view-anim">
+    <label class="search"><span class="sr-only">Buscar manifiesto o número de guía</span>${ico('search')}<input id="manifQ" type="search" value="${esc(ui.manifQ)}" placeholder="Buscar por # de guía, manifiesto o consignatario…" autocomplete="off"></label>
     <div class="seg" role="group" aria-label="Rango de fechas">
       ${[['hoy', 'Hoy'], ['7d', '7 días'], ['todos', 'Todos']].map(([v, l]) => `<button type="button" class="${ui.manifRango === v ? 'on' : ''}" data-action="set-manif-rango" data-value="${v}" aria-pressed="${ui.manifRango === v}">${l}</button>`).join('')}
     </div>
     <label class="select-compact"><span class="sr-only">Filtrar por camión</span><select id="manifCamion"><option value="todos">Todos los camiones</option>${selCam}</select></label>
-    ${(ui.manifRango !== 'hoy' || ui.manifCamion !== 'todos') ? `<button type="button" class="btn btn-ghost btn-sm" data-action="clear-manif">Limpiar</button>` : ''}
-    <span class="toolbar-count">${list.length} manifiesto${list.length === 1 ? '' : 's'}</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="manifClear" data-action="clear-manif"${filtrosActivos ? '' : ' hidden'}>Limpiar</button>
+    <span class="toolbar-count" id="manifCount">${list.length} manifiesto${list.length === 1 ? '' : 's'}</span>
   </div>
-  <div class="man-list view-anim">${list.length ? list.map(manifestRowHTML).join('') : emptyState('clipboard-list', 'No hay manifiestos con esos filtros', 'Cambia el rango de fechas o el camión.', '<button class="btn btn-soft btn-sm" type="button" data-action="clear-manif">Limpiar filtros</button>')}</div>`;
+  <div id="manifCrossDate" class="view-anim">${manifCrossDateHTML()}</div>
+  <div id="manifList" class="man-list view-anim">${manifListHTML()}</div>`;
 }
 
 function viewManifiesto(id) {
@@ -2971,18 +3252,10 @@ function viewManifiesto(id) {
   </div>`;
 }
 
-function viewLlegada(id) {
-  const m = manifiestoById(id);
-  if (!m) return `<div class="view-anim"><a class="back-link" href="#/manifiestos">${ico('arrow-left')} Manifiestos</a>${pageHead('Entrega en destino', 'No encontramos ese manifiesto', 'Puede que el enlace esté incompleto o que el manifiesto ya no exista.', '<a class="btn btn-soft" href="#/manifiestos">Volver a manifiestos</a>')}</div>`;
-  if (m.ejemplo) return `<div class="view-anim"><a class="back-link" href="#/manifiestos">${ico('arrow-left')} Manifiestos</a>${pageHead('Entrega en destino', 'Caso validado bloqueado', 'El manifiesto N.º 000216 se conserva como ejemplo y no admite entregas.', '<a class="btn btn-soft" href="#/manifiesto/M-216">Ver manifiesto</a>')}</div>`;
-  const c = calcManifiesto(m);
-  const cam = camionById(m.camionId);
-  const pct = c.count ? Math.round((c.entregadas / c.count) * 100) : 0;
-  const pdPend = c.guiasPD.filter((g) => !g.entregada).length;
-  const rows = c.gs.map((g) => {
-    const esPD = g.pago === 'destino';
-    const ent = g.entregada === true;
-    return `<div class="llegada-row${ent ? ' is-entregada' : ''}" data-guia="${esc(g.id)}">
+function llegadaRowHTML(g, m) {
+  const esPD = g.pago === 'destino';
+  const ent = g.entregada === true;
+  return `<div class="llegada-row${ent ? ' is-entregada' : ''}" data-guia="${esc(g.id)}">
       <div class="ll-folio"><small>N.º</small>${folioGuia(g.numero)}</div>
       <div class="ll-main">
         <div class="ll-title"><b>${esc(g.consignatario.nombre)}</b>${tagPago(g.pago)}${ent ? `<span class="tag tag-ent">${ico('check')} ${esPD ? 'Recogida y pagada' : 'Recogida'}</span>` : '<span class="tag tag-pend">Por recoger</span>'}</div>
@@ -2999,7 +3272,63 @@ function viewLlegada(id) {
           : `<button type="button" class="btn btn-primary btn-sm" data-action="entregar-guia" data-id="${esc(g.id)}" data-man="${esc(m.id)}">${ico('check')} ${esPD ? `Recoger y pagar ${bs(g.total)}` : 'Marcar recogida'}</button>`}
       </div>
     </div>`;
-  }).join('');
+}
+function llegadaContentHTML(m) {
+  const c = calcManifiesto(m);
+  const parsed = normGuiaQuery(ui.llegadaQ);
+  const inMan = parsed.q ? c.gs.filter((g) => guiaMatchScore(g, parsed) >= 0) : c.gs;
+  const rows = inMan.map((g) => llegadaRowHTML(g, m)).join('');
+  let otherBlock = '';
+  if (parsed.q) {
+    const others = buscarGuiasGlobal(ui.llegadaQ, { excludeManId: m.id }).matches;
+    if (others.length) {
+      const shown = others.slice(0, 6);
+      otherBlock = `<div class="cross-date-note is-inline llegada-other">
+        <div class="cd-bar">
+          ${ico('history')}
+          <span>Encontramos <b>${others.length} guía${others.length === 1 ? '' : 's'}</b> con “${esc(parsed.raw)}” en <b>otro manifiesto o fecha</b>. Puedes entregarla directo aquí:</span>
+        </div>
+        <div class="esr-list">${shown.map((g) => entregaSearchRowHTML(g, { currentManId: m.id })).join('')}</div>
+        ${others.length > shown.length ? `<div class="esr-more">Mostrando ${shown.length} de ${others.length} coincidencias. Escribe más dígitos para afinar.</div>` : ''}
+      </div>`;
+    }
+  }
+  const emptyMan = c.count === 0
+    ? emptyState('package', 'Este manifiesto no tiene guías', 'Agrega guías desde el manifiesto para poder registrar entregas.')
+    : (otherBlock ? '' : emptyState('search', 'No está en este manifiesto', `Ninguna guía de este manifiesto coincide con “${esc(parsed.raw)}”.`, '<button class="btn btn-soft btn-sm" type="button" data-action="clear-llegada-q">Limpiar búsqueda</button>'));
+  const toolbarCount = parsed.q
+    ? `<b>${inMan.length}</b> de ${c.count} encomienda${c.count === 1 ? '' : 's'} en este manifiesto`
+    : `<b>${c.count} encomienda${c.count === 1 ? '' : 's'}</b> en este manifiesto`;
+  return {
+    toolbarCount,
+    listHTML: rows || emptyMan,
+    otherHTML: otherBlock,
+  };
+}
+function refreshLlegadaList() {
+  const r = parseRoute();
+  if (r.view !== 'llegada') return;
+  const m = manifiestoById(r.id);
+  if (!m || m.ejemplo) return;
+  const { toolbarCount, listHTML, otherHTML } = llegadaContentHTML(m);
+  const cnt = $('#llegadaCount');
+  if (cnt) cnt.innerHTML = toolbarCount;
+  const list = $('#llegadaList');
+  if (list) list.innerHTML = listHTML;
+  const other = $('#llegadaOther');
+  if (other) other.innerHTML = otherHTML;
+  const clr = $('#llegadaClear');
+  if (clr) clr.hidden = !ui.llegadaQ.trim();
+}
+function viewLlegada(id) {
+  const m = manifiestoById(id);
+  if (!m) return `<div class="view-anim"><a class="back-link" href="#/manifiestos">${ico('arrow-left')} Manifiestos</a>${pageHead('Entrega en destino', 'No encontramos ese manifiesto', 'Puede que el enlace esté incompleto o que el manifiesto ya no exista.', '<a class="btn btn-soft" href="#/manifiestos">Volver a manifiestos</a>')}</div>`;
+  if (m.ejemplo) return `<div class="view-anim"><a class="back-link" href="#/manifiestos">${ico('arrow-left')} Manifiestos</a>${pageHead('Entrega en destino', 'Caso validado bloqueado', 'El manifiesto N.º 000216 se conserva como ejemplo y no admite entregas.', '<a class="btn btn-soft" href="#/manifiesto/M-216">Ver manifiesto</a>')}</div>`;
+  const c = calcManifiesto(m);
+  const cam = camionById(m.camionId);
+  const pct = c.count ? Math.round((c.entregadas / c.count) * 100) : 0;
+  const pdPend = c.guiasPD.filter((g) => !g.entregada).length;
+  const { toolbarCount, listHTML, otherHTML } = llegadaContentHTML(m);
   return `<div class="view-anim">
     <a class="back-link" href="#/manifiesto/${m.id}">${ico('arrow-left')} Manifiesto N.º ${folioManifiesto(m.numero)}</a>
     ${pageHead(`Entrega en destino · ${esc(etiquetaFechaCompleta(m.fecha))}`,
@@ -3020,8 +3349,13 @@ function viewLlegada(id) {
         <div><small>Total PD del manifiesto</small><b>${bs(c.pd)}</b><span>Por cobrar al entregar</span></div>
       </div>
     </section>
-    <div class="llegada-toolbar view-anim"><span><b>${c.count} encomienda${c.count === 1 ? '' : 's'}</b> en este manifiesto</span><span class="hint">${ico('info')} Al marcar una guía PD como recogida queda pagada y su monto pasa a “Cobrado en destino”.</span></div>
-    <div class="llegada-list view-anim">${rows || emptyState('package', 'Este manifiesto no tiene guías', 'Agrega guías desde el manifiesto para poder registrar entregas.')}</div>
+    <div class="toolbar card view-anim llegada-searchbar">
+      <label class="search"><span class="sr-only">Buscar número de guía</span>${ico('search')}<input id="llegadaQ" type="search" value="${esc(ui.llegadaQ)}" placeholder="Buscar # de guía o nombre (también busca en otras fechas)…" autocomplete="off" inputmode="search"></label>
+      <button type="button" class="btn btn-ghost btn-sm" id="llegadaClear" data-action="clear-llegada-q"${ui.llegadaQ.trim() ? '' : ' hidden'}>Limpiar</button>
+    </div>
+    <div class="llegada-toolbar view-anim"><span id="llegadaCount">${toolbarCount}</span><span class="hint">${ico('info')} Al marcar una guía PD como recogida queda pagada y su monto pasa a “Cobrado en destino”.</span></div>
+    <div id="llegadaList" class="llegada-list view-anim">${listHTML}</div>
+    <div id="llegadaOther" class="view-anim">${otherHTML}</div>
     <p class="llegada-note">${ico('info')} Se puede deshacer una recogida con confirmación. Esto no modifica la liquidación ni el 20 % de la oficina: solo registra la entrega y el cobro en destino.</p>
   </div>`;
 }
@@ -3262,7 +3596,8 @@ function openGuiaDialog(g, opts = {}) {
     <div class="modal-body"><div class="sheet-scroll">${guiaSheetHTML(g)}</div></div>
     <div class="modal-foot">
       ${pend ? `<button type="button" class="btn btn-primary" data-action="go-despacho" data-guia="${esc(g.id)}" data-fecha="${g.fecha > todayISO() ? esc(g.fecha) : esc(todayISO())}">${ico('route')} Asignar a un manifiesto</button>` : ''}
-      <button type="button" class="btn ${pend ? 'btn-soft' : 'btn-primary'}" data-action="print-guia" data-id="${esc(g.id)}">${ico('printer')} Imprimir / PDF</button>
+      ${!pend && !ent && !g.ejemplo && man ? `<button type="button" class="btn btn-primary" data-action="entregar-guia" data-id="${esc(g.id)}" data-man="${esc(man.id)}">${ico('check')} ${g.pago === 'destino' ? `Recoger y pagar ${bs(g.total)}` : 'Marcar recogida'}</button>` : ''}
+      <button type="button" class="btn ${pend || (!ent && !g.ejemplo && man) ? 'btn-soft' : 'btn-primary'}" data-action="print-guia" data-id="${esc(g.id)}">${ico('printer')} Imprimir / PDF</button>
       ${!pend && ent ? `<button type="button" class="btn btn-soft" data-action="print-comprobante" data-id="${esc(g.id)}">${ico('printer')} Comprobante de entrega</button>` : ''}
       ${man ? `<a class="btn btn-soft" href="#/manifiesto/${man.id}">Ver manifiesto ${ico('arrow-right')}</a>` : ''}
       ${created ? `<button type="button" class="btn btn-ghost" data-action="new-guia">Registrar otra</button>` : `<button type="button" class="btn btn-ghost" data-action="close-dlg">Cerrar</button>`}
@@ -3783,6 +4118,7 @@ function render(opts = {}) {
   const changed = key !== currentRoute;
   currentRoute = key;
   if (r.view === 'despacho' && changed) ui.despResultado = null;
+  if (r.view === 'llegada' && changed) ui.llegadaQ = '';
   let content, title = 'Demo';
   if (r.view === 'inicio') { content = viewInicio(); title = 'Inicio'; }
   else if (r.view === 'recepcion') { content = viewRecepcion(); title = 'Recepción'; }
@@ -4072,8 +4408,24 @@ async function onClick(e) {
   }
   if (action === 'clear-manif') {
     e.preventDefault();
-    Object.assign(ui, { manifRango: 'hoy', manifCamion: 'todos' });
+    Object.assign(ui, { manifQ: '', manifRango: 'hoy', manifCamion: 'todos' });
     render({ preserveScroll: true });
+    return;
+  }
+  if (action === 'clear-entrega-q') {
+    e.preventDefault();
+    ui.entregaQ = '';
+    const inp = $('#entregaQ');
+    if (inp) { inp.value = ''; inp.focus(); }
+    refreshEntregaResults();
+    return;
+  }
+  if (action === 'clear-llegada-q') {
+    e.preventDefault();
+    ui.llegadaQ = '';
+    const inp = $('#llegadaQ');
+    if (inp) { inp.value = ''; inp.focus(); }
+    refreshLlegadaList();
     return;
   }
   if (action === 'add-expense') { e.preventDefault(); openExpenseDialog(); return; }
@@ -4137,6 +4489,24 @@ async function onClick(e) {
 function onInput(e) {
   if (e.target.closest('#form-guia')) { updatePreview(); return; }
   if (e.target.id === 'guiasQ') { ui.guiasQ = e.target.value; refreshGuiasList(); updateGuiasClear(); return; }
+  if (e.target.id === 'entregaQ') { ui.entregaQ = e.target.value; refreshEntregaResults(); return; }
+  if (e.target.id === 'llegadaQ') { ui.llegadaQ = e.target.value; refreshLlegadaList(); return; }
+  if (e.target.id === 'manifQ') { ui.manifQ = e.target.value; refreshManifList(); return; }
+}
+function onKeydown(e) {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'entregaQ' || e.target.id === 'llegadaQ') {
+    const raw = e.target.value;
+    const { parsed, matches } = buscarGuiasGlobal(raw);
+    if (!parsed.q || !matches.length) return;
+    const exact = parsed.isNum ? matches.find((g) => g.numero === parsed.numVal) : null;
+    const pick = exact || (matches.length === 1 ? matches[0] : null);
+    if (!pick) return;
+    e.preventDefault();
+    const m = pick.manifiestoId ? manifiestoById(pick.manifiestoId) : null;
+    if (m && !m.ejemplo && !pick.ejemplo && !pick.entregada) openEntregaDialog(pick, m);
+    else openGuiaDialog(pick);
+  }
 }
 function onChange(e) {
   if (e.target.closest('#form-guia')) { updatePreview(); return; }
@@ -4243,7 +4613,7 @@ function scheduleRemoteReload() {
 async function reloadFromRemote(force = false) {
   if (!REMOTE || !remoteReady || remoteReloading || !sb) return;
   const ae = document.activeElement;
-  const editing = !!(ae && ae.closest && (ae.closest('#form-guia') || ae.closest('#form-gasto-viaje') || ae.closest('#form-gasto') || ae.closest('#form-camion') || ae.closest('#dlg') || ae.closest('#confirmDlg')));
+  const editing = !!(ae && ae.closest && (ae.closest('#form-guia') || ae.closest('#form-gasto-viaje') || ae.closest('#form-gasto') || ae.closest('#form-camion') || ae.closest('#dlg') || ae.closest('#confirmDlg') || ae.id === 'entregaQ' || ae.id === 'llegadaQ' || ae.id === 'guiasQ' || ae.id === 'manifQ'));
   if (editing && !force) { remoteReloadPending = true; return; }
   remoteReloading = true;
   try {
@@ -4329,6 +4699,7 @@ function bindBaseEvents() {
   eventsBound = true;
   document.addEventListener('click', onClick);
   document.addEventListener('input', onInput);
+  document.addEventListener('keydown', onKeydown);
   document.addEventListener('change', onChange);
   document.addEventListener('submit', onSubmit);
   window.addEventListener('hashchange', () => {
