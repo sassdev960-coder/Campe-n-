@@ -1387,6 +1387,69 @@ a.liq-entrega:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
   .print-doc .ent-tag,.print-doc .pend-tag{font-size:6.5px;padding:0 4px}
   .print-doc .manifiesto-sheet.llegada-sheet .ledger-row.is-entregada{background:transparent}
 }
+
+/* ----------------------- dos oficinas (Santa Cruz / Quijarro) ------------- */
+.office-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:7px 0 5px;padding:3px;border-radius:10px;background:rgba(4,14,28,.45);border:1px solid rgba(255,255,255,.1)}
+.office-switch button{padding:5px 6px;border-radius:7px;font-size:11px;font-weight:700;color:#B7C6DA;text-align:center;line-height:1.2;transition:background .15s,color .15s}
+.office-switch button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.office-switch button.on{background:linear-gradient(155deg,#F7D684,#E1A93B);color:#081D36;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+
+.office-pill-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:rgba(8,29,54,.08);border:1px solid rgba(8,29,54,.12)}
+.office-pill-switch button{padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--ink-2);line-height:1.1;transition:background .15s,color .15s}
+.office-pill-switch button.on{background:var(--navy-900);color:#F7D684}
+
+.tag-ofi,.tag-ruta{font-weight:800;letter-spacing:.02em}
+.tag-ofi-sc{background:#E8F0FF;color:#1842A8;border:1px solid rgba(31,79,209,.18)}
+.tag-ofi-qj{background:#E6F6F0;color:#0A6A4E;border:1px solid rgba(11,122,91,.2)}
+.tag-paso{background:#FBF3DE;color:#8A5D10;border:1px solid rgba(234,181,76,.45)}
+
+.ofi-peer-bar,.desp-peer-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:13px;background:#F4F7FC;border:1px solid rgba(31,79,209,.16);font-size:12.5px;color:var(--ink-2);margin-bottom:14px}
+.ofi-peer-bar .ico,.desp-peer-note .ico{width:17px;height:17px;color:var(--blue);flex:none}
+.ofi-peer-bar span,.desp-peer-note span{flex:1;min-width:190px}
+.desp-peer-note{margin:10px 0 12px;padding:9px 12px;font-size:12px}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.desp-controls.desp-controls-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.desp-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.desp-filter-bar .seg{flex-wrap:wrap}
+.desp-filter-bar .hint{font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.desp-filter-bar .hint .ico{width:14px;height:14px}
+
+.ms-meta.ms-meta-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px}
+
+.mes-office-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mes-office-bar .hint{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.mes-office-bar .hint .ico{width:15px;height:15px;color:var(--blue)}
+
+.ofi-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.ofi-compare-card{padding:18px 20px;border-top:4px solid var(--blue)}
+.ofi-compare-card.ofi-qj{border-top-color:var(--green)}
+.occ-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.occ-head h3{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.05;margin-top:3px;color:var(--ink)}
+.occ-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.occ-grid > div{padding:10px 11px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line)}
+.occ-grid small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.occ-grid b{display:block;font-size:16px;font-weight:800;margin-top:2px;color:var(--ink)}
+.occ-grid b.good{color:var(--green)}
+.occ-grid b.bad{color:var(--red)}
+.occ-grid span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+
+@media (max-width:900px){
+  .ofi-compare{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ms-meta.ms-meta-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .grid-3{grid-template-columns:1fr}
+  .desp-controls.desp-controls-4{grid-template-columns:1fr}
+  .occ-grid{grid-template-columns:1fr}
+  .office-pill-switch button{padding:4px 7px;font-size:10px}
+  .desp-filter-bar .seg{width:100%}
+  .desp-filter-bar .seg button{flex:1 1 auto;font-size:11.5px;padding:7px 8px}
+}
+@media print{
+  .print-doc .ms-meta.ms-meta-4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
 </style>
 </head>
 <body>
@@ -1746,6 +1809,26 @@ const DESTINOS = {
   LIM: 'LIMONSITO',
   AG: 'Aguas Calientes',
 };
+const OFICINAS = {
+  SC: { code: 'SC', nombre: 'Santa Cruz', corto: 'Santa Cruz', num: 1, opp: 'QJ' },
+  QJ: { code: 'QJ', nombre: 'Puerto Quijarro', corto: 'Quijarro', num: 2, opp: 'SC' },
+};
+const OFICINA_KEYS = ['SC', 'QJ'];
+const OFICINA_KEY = 'imperio-oficina-activa';
+function normOficina(code) { return String(code || '').toUpperCase() === 'QJ' ? 'QJ' : 'SC'; }
+function oficinaInfo(code) { return OFICINAS[normOficina(code)]; }
+function oficinaLabel(code) { const o = oficinaInfo(code); return `${o.code} · ${o.nombre}`; }
+function oficinaOpp(code) { return oficinaInfo(code).opp; }
+function loadActiveOficina() {
+  try {
+    const v = localStorage.getItem(OFICINA_KEY);
+    if (v === 'SC' || v === 'QJ') return v;
+  } catch (e) { /* noop */ }
+  return 'SC';
+}
+function saveActiveOficina(code) {
+  try { localStorage.setItem(OFICINA_KEY, normOficina(code)); } catch (e) { /* noop */ }
+}
 const RUTA_DESTINOS = {
   c1: ['QJ', 'QJ', 'QJ', 'RB'],
   c2: ['QJ', 'QJ', 'QJ'],
@@ -1968,12 +2051,18 @@ function newSeed() {
     });
   });
   s.guias.forEach((g) => {
+    g.oficinaOrigen = normOficina(g.oficinaOrigen);
     g.entregada = g.entregada === true;
     g.entregadoEn = g.entregadoEn || null;
     g.recibidoPor = g.recibidoPor || '';
     g.recibidoCi = g.recibidoCi || '';
     g.notasEntrega = g.notasEntrega || '';
   });
+  s.manifiestos.forEach((m) => {
+    m.oficinaOrigen = normOficina(m.oficinaOrigen);
+    m.destino = m.destino === 'SC' || m.destino === 'QJ' ? m.destino : oficinaOpp(m.oficinaOrigen);
+  });
+  s.gastos.forEach((x) => { x.oficina = normOficina(x.oficina); });
 
   return s;
 }
@@ -2000,11 +2089,19 @@ function loadState() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) { /* sin persistencia */ }
   }
   for (const g of saved.guias) {
+    g.oficinaOrigen = normOficina(g.oficinaOrigen);
     g.entregada = g.entregada === true;
     g.entregadoEn = g.entregadoEn || null;
     g.recibidoPor = g.recibidoPor || '';
     g.recibidoCi = g.recibidoCi || '';
     g.notasEntrega = g.notasEntrega || '';
+  }
+  for (const m of saved.manifiestos) {
+    m.oficinaOrigen = normOficina(m.oficinaOrigen);
+    m.destino = m.destino === 'SC' || m.destino === 'QJ' ? m.destino : oficinaOpp(m.oficinaOrigen);
+  }
+  if (Array.isArray(saved.gastos)) {
+    for (const x of saved.gastos) x.oficina = normOficina(x.oficina);
   }
   return saved;
 }
@@ -2033,9 +2130,12 @@ async function loadRemote() {
   const camByDb = new Map(camiones.map((c) => [c.dbId, c.id]));
   const manByDb = new Map();
   const manifiestos = mans.data.map((m) => {
+    const origen = normOficina(m.oficina_origen);
+    const dest = m.destino === 'SC' || m.destino === 'QJ' ? m.destino : oficinaOpp(origen);
     const obj = {
       id: 'M-' + m.numero, dbId: m.id, numero: m.numero, fecha: m.fecha,
       camionId: camByDb.get(m.camion_id) || ('c' + m.camion_id),
+      oficinaOrigen: origen, destino: dest,
       gastos: [], liquidado: !!m.liquidado, ejemplo: !!m.ejemplo, demo: !!m.demo,
     };
     manByDb.set(m.id, obj);
@@ -2059,6 +2159,7 @@ async function loadRemote() {
       id: 'G-' + g.numero, dbId: g.id, numero: g.numero, fecha: g.fecha,
       manifiestoId: man ? man.id : '',
       camionId: g.camion_id == null ? '' : (camByDb.get(g.camion_id) || ('c' + g.camion_id)),
+      oficinaOrigen: normOficina(g.oficina_origen),
       destino: g.destino,
       remitente: { nombre: g.remitente_nombre || '', ci: g.remitente_ci || '', telefono: g.remitente_telefono || '' },
       consignatario: { nombre: g.consignatario_nombre || '', ci: g.consignatario_ci || '', telefono: g.consignatario_telefono || '' },
@@ -2071,7 +2172,8 @@ async function loadRemote() {
   });
   const gastosRows = go.data.map((x) => ({
     id: 'go-' + x.id, dbId: x.id, fecha: x.fecha, categoria: x.categoria,
-    descripcion: x.descripcion, monto: Number(x.monto) || 0, demo: !!x.demo,
+    descripcion: x.descripcion, monto: Number(x.monto) || 0,
+    oficina: normOficina(x.oficina), demo: !!x.demo,
   }));
   state = { version: DEMO_VERSION, seedDate: todayISO(), camiones, guias: guiaRows, manifiestos, gastos: gastosRows, remote: true };
 }
@@ -2083,18 +2185,24 @@ async function rpcRemote(name, args = {}) {
   return data;
 }
 
+const initialOficina = loadActiveOficina();
 const ui = {
-  guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos',
-  manifQ: '', manifRango: 'hoy', manifCamion: 'todos', mes: todayISO().slice(0, 7),
+  oficina: initialOficina,
+  guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos', guiasOficina: 'todas',
+  manifQ: '', manifRango: 'hoy', manifCamion: 'todos', manifOficina: 'todas',
+  mes: todayISO().slice(0, 7), mesOficina: IS_ADMIN ? 'todas' : initialOficina,
   entregaQ: '', llegadaQ: '',
-  despFecha: todayISO(), despCamion: '', despSel: [], despResultado: null,
+  despFecha: todayISO(), despCamion: '', despDestino: '', despGuiaFiltro: 'todas', despSel: [], despResultado: null,
 };
 function resetUi() {
+  const ofi = loadActiveOficina();
   Object.assign(ui, {
-    guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos',
-    manifQ: '', manifRango: 'hoy', manifCamion: 'todos', mes: todayISO().slice(0, 7),
+    oficina: ofi,
+    guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos', guiasOficina: 'todas',
+    manifQ: '', manifRango: 'hoy', manifCamion: 'todos', manifOficina: 'todas',
+    mes: todayISO().slice(0, 7), mesOficina: IS_ADMIN ? 'todas' : ofi,
     entregaQ: '', llegadaQ: '',
-    despFecha: todayISO(), despCamion: '', despSel: [], despResultado: null,
+    despFecha: todayISO(), despCamion: '', despDestino: '', despGuiaFiltro: 'todas', despSel: [], despResultado: null,
   });
 }
 
@@ -2106,16 +2214,31 @@ function guiasDeManifiesto(m) {
     .sort((a, b) => ((a.orden ?? a.numero) - (b.orden ?? b.numero)));
 }
 function esPendiente(g) { return !g.manifiestoId; }
-function guiasPendientes() {
-  return state.guias.filter((g) => !g.manifiestoId && !g.ejemplo)
+function guiasPendientes(oficina = null) {
+  const ofi = oficina === 'SC' || oficina === 'QJ' ? oficina : null;
+  return state.guias.filter((g) => !g.manifiestoId && !g.ejemplo && (!ofi || normOficina(g.oficinaOrigen) === ofi))
     .sort((a, b) => (a.fecha === b.fecha ? a.numero - b.numero : (a.fecha < b.fecha ? -1 : 1)));
 }
-function calcPendientes() {
-  const gs = guiasPendientes();
+function calcPendientes(oficina = null) {
+  const gs = guiasPendientes(oficina);
   const fletes = round2(gs.reduce((s, g) => s + (Number(g.total) || 0), 0));
   const pd = round2(gs.filter((g) => g.pago === 'destino').reduce((s, g) => s + (Number(g.total) || 0), 0));
   const bultos = gs.reduce((s, g) => s + (g.items || []).reduce((a, i) => a + (Number(i.cantidad) || 0), 0), 0);
   return { gs, count: gs.length, fletes, pd, bultos, arrastre: gs.filter((g) => g.fecha < todayISO()).length };
+}
+function rutaManifiesto(m) {
+  const orig = normOficina(m && m.oficinaOrigen);
+  const dest = m && (m.destino === 'SC' || m.destino === 'QJ') ? m.destino : oficinaOpp(orig);
+  return `${orig} → ${dest}`;
+}
+function rutaManifiestoLarga(m) {
+  const orig = normOficina(m && m.oficinaOrigen);
+  const dest = m && (m.destino === 'SC' || m.destino === 'QJ') ? m.destino : oficinaOpp(orig);
+  return `${oficinaInfo(orig).nombre} → ${oficinaInfo(dest).nombre}`;
+}
+function tagOficina(code, cls = '') {
+  const o = oficinaInfo(code);
+  return `<span class="tag tag-ofi tag-ofi-${o.code.toLowerCase()}${cls ? ' ' + cls : ''}" title="Oficina ${o.num} · ${esc(o.nombre)}">${esc(o.code)} · ${esc(o.corto)}</span>`;
 }
 function nextFolio() { return Math.max(1277, ...state.guias.map((g) => Number(g.numero) || 0)) + 1; }
 function contenidoResumen(g) {
@@ -2152,12 +2275,13 @@ function calcManifiesto(m) {
   const gs = guiasDeManifiesto(m);
   return { gs, ...liquidacionDe(gs, m.gastos || []) };
 }
-function calcDia(fecha) {
-  const mans = state.manifiestos.filter((m) => m.fecha === fecha);
+function calcDia(fecha, oficina = null) {
+  const ofi = oficina === 'SC' || oficina === 'QJ' ? oficina : null;
+  const mans = state.manifiestos.filter((m) => m.fecha === fecha && (!ofi || normOficina(m.oficinaOrigen) === ofi));
   const cals = mans.map((m) => ({ m, c: calcManifiesto(m) }));
   const sum = (fn) => round2(cals.reduce((s, x) => s + (resumenNum(x, fn)), 0));
   const r = {
-    fecha, manifiestos: cals, count: cals.length,
+    fecha, oficina: ofi, manifiestos: cals, count: cals.length,
     fletes: sum((x) => x.c.fletes), fondo: sum((x) => x.c.fondo), base: sum((x) => x.c.base),
     pd: sum((x) => x.c.pd), neto: sum((x) => x.c.neto), gastosViaje: sum((x) => x.c.gastosViaje),
     aEntregar: sum((x) => x.c.aEntregar), cobradoOficina: sum((x) => x.c.cobradoOficina),
@@ -2168,16 +2292,19 @@ function calcDia(fecha) {
   return r;
 }
 function resumenNum(x, fn) { return fn(x); }
-function calcMes(mes) {
-  const mans = state.manifiestos.filter((m) => m.fecha.slice(0, 7) === mes);
+function calcMes(mes, oficina = null) {
+  const ofi = oficina === 'SC' || oficina === 'QJ' ? oficina : null;
+  const mans = state.manifiestos.filter((m) => m.fecha.slice(0, 7) === mes && (!ofi || normOficina(m.oficinaOrigen) === ofi));
   const cals = mans.map((m) => ({ m, c: calcManifiesto(m) }));
-  const exp = state.gastos.filter((g) => g.fecha.slice(0, 7) === mes).sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
+  const exp = state.gastos
+    .filter((g) => g.fecha.slice(0, 7) === mes && (!ofi || normOficina(g.oficina) === ofi))
+    .sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
   const sumC = (fn) => round2(cals.reduce((s, x) => s + fn(x.c), 0));
   const ingreso = sumC((c) => c.fondo);
   const gastosOp = round2(exp.reduce((s, x) => s + (Number(x.monto) || 0), 0));
   const fechas = new Set([...mans.map((m) => m.fecha), ...exp.map((e) => e.fecha)]);
   const dias = [...fechas].sort().map((fecha) => {
-    const d = calcDia(fecha);
+    const d = calcDia(fecha, ofi);
     const go = round2(exp.filter((e) => e.fecha === fecha).reduce((s, x) => s + (Number(x.monto) || 0), 0));
     return { fecha, ...d, gastosOp: go, disponible: round2(d.fondo - go) };
   });
@@ -2255,15 +2382,23 @@ function shell(view, content) {
     : `<button class="side-btn" type="button" data-action="help">${ico('circle-help')} Cómo probar la demo</button>
        <button class="side-btn" type="button" data-action="reset-demo">${ico('rotate-ccw')} Reiniciar datos</button>
        <div class="side-demo"><span class="pulse"></span> Demo interactiva · datos de ejemplo</div>`;
+  const activeOfi = oficinaInfo(ui.oficina);
+  const officeSwitch = `<div class="office-switch" role="group" aria-label="Oficina activa">
+    ${OFICINA_KEYS.map((k) => `<button type="button" class="${activeOfi.code === k ? 'on' : ''}" data-action="set-oficina" data-value="${k}" aria-pressed="${activeOfi.code === k}">${k === 'SC' ? 'Santa Cruz' : 'Quijarro'}</button>`).join('')}
+  </div>`;
+  const mobileOfiSwitch = `<div class="office-pill-switch" role="group" aria-label="Oficina activa">
+    ${OFICINA_KEYS.map((k) => `<button type="button" class="${activeOfi.code === k ? 'on' : ''}" data-action="set-oficina" data-value="${k}" aria-pressed="${activeOfi.code === k}" title="Oficina ${OFICINAS[k].num} · ${OFICINAS[k].nombre}">${k}</button>`).join('')}
+  </div>`;
   return `<div class="shell">
     <aside class="side">
       ${marca()}
       <div class="side-kicker">${IS_ADMIN ? 'Panel administrador' : 'Sistema de operaciones'}</div>
       <nav class="side-nav" aria-label="Navegación principal">${navItems(active)}</nav>
       <div class="side-office">
-        <span class="so-eyebrow">${IS_ADMIN ? 'Administrador' : 'Oficina'}</span>
-        <b>Santa Cruz</b>
-        <small>${camCount} camiones · encomiendas</small>
+        <span class="so-eyebrow">${IS_ADMIN ? 'Administrador · Oficina' : `Oficina ${activeOfi.num} activa`}</span>
+        <b>${esc(activeOfi.nombre)}</b>
+        ${officeSwitch}
+        <small>${camCount} camiones · SC ↔ QJ en vivo</small>
       </div>
       <div class="side-foot">${sideFoot}</div>
     </aside>
@@ -2271,6 +2406,7 @@ function shell(view, content) {
       <header class="topbar">
         ${marca()}
         <div class="topbar-right">
+          ${mobileOfiSwitch}
           ${REMOTE ? `<span class="live-pill" data-live data-estado="${live.estado}"><i></i><span data-live-text="short">${esc(liveLabel('short'))}</span></span>` : '<span class="demo-pill">Demo</span>'}
           ${REMOTE && IS_ADMIN ? `<button class="icon-btn light" type="button" data-action="logout" aria-label="Cerrar sesión">${ico('log-out')}</button>` : ''}
           <button class="icon-btn light" type="button" data-action="help" aria-label="Cómo usar la demo">${ico('circle-help')}</button>
@@ -2323,12 +2459,13 @@ function guiaSheetHTML(g, opts = {}) {
   const dest = g.destino ? destinoLabel(g.destino) : '—';
   const rem = g.remitente || { nombre: '', ci: '', telefono: '' };
   const cons = g.consignatario || { nombre: '', ci: '', telefono: '' };
+  const orig = oficinaInfo(g.oficinaOrigen || ui.oficina);
   return `<article class="guia-sheet${opts.print ? ' print' : ''}${opts.preview ? ' preview' : ''}">
     <header class="gs-head">
       <div class="gs-brand">
         <span class="gs-crown">${ico('crown')}</span>
         <div class="gs-brandtext"><div class="gs-logo">IMPERIO</div><div class="gs-logo-sub">TRANSPORTADORA</div></div>
-        <div class="gs-address">Av. 3 Pasos al frente # 3225<br>entre 3er y 4to anillo · Santa Cruz, Bolivia</div>
+        <div class="gs-address">${orig.code === 'QJ' ? 'Oficina Puerto Quijarro<br>Frontera · Santa Cruz, Bolivia' : 'Av. 3 Pasos al frente # 3225<br>entre 3er y 4to anillo · Santa Cruz, Bolivia'}</div>
       </div>
       <div class="gs-right">
         <div class="gs-num">N.º <b>${folioGuia(g.numero || nextFolio())}</b></div>
@@ -2336,12 +2473,12 @@ function guiaSheetHTML(g, opts = {}) {
       </div>
     </header>
     <div class="gs-datebar">
-      <span><small>LUGAR</small><b>SC</b></span>
+      <span><small>LUGAR</small><b>${esc(orig.code)}</b></span>
       <span><small>DÍA</small><b>${String(d.getDate()).padStart(2, '0')}</b></span>
       <span><small>MES</small><b>${String(d.getMonth() + 1).padStart(2, '0')}</b></span>
       <span><small>AÑO</small><b>${d.getFullYear()}</b></span>
     </div>
-    <div class="gs-field full"><small>Destino</small><b>${esc(dest)}</b></div>
+    <div class="gs-field full"><small>Ruta</small><b>${esc(orig.nombre)} → ${esc(dest)}</b></div>
     <div class="gs-people">
       <div class="gs-field"><small>Remitente</small><b>${esc(rem.nombre || '—')}</b><i>${rem.ci ? 'CI ' + esc(rem.ci) : 'CI —'}${rem.telefono ? ' · Tel. ' + esc(fmtTel(rem.telefono)) : ''}</i></div>
       <div class="gs-field"><small>Consignatario</small><b>${esc(cons.nombre || '—')}</b><i>${cons.ci ? 'CI ' + esc(cons.ci) : 'CI —'}${cons.telefono ? ' · Tel. ' + esc(fmtTel(cons.telefono)) : ''}</i></div>
@@ -2396,7 +2533,7 @@ function comprobanteEntregaHTML(g, opts = {}) {
       <span><small>MANIFIESTO</small><b>${man ? 'N.º ' + folioManifiesto(man.numero) : '—'}</b></span>
       <span><small>CAMIÓN · PLACA</small><b>${esc(cam.nombre)}${cam.placa ? ' · ' + esc(cam.placa) : ''}</b></span>
     </div>
-    <div class="gs-field full"><small>Destino</small><b>${esc(destinoLabel(g.destino))}</b></div>
+    <div class="gs-field full"><small>Origen → Destino</small><b>${esc(oficinaInfo(g.oficinaOrigen).nombre)} → ${esc(destinoLabel(g.destino))}</b></div>
     <div class="gs-people">
       <div class="gs-field"><small>Remitente</small><b>${esc(rem.nombre || '—')}</b><i>${rem.ci ? 'CI ' + esc(rem.ci) : 'CI —'}${rem.telefono ? ' · Tel. ' + esc(fmtTel(rem.telefono)) : ''}</i></div>
       <div class="gs-field"><small>Consignatario</small><b>${esc(cons.nombre || '—')}</b><i>${cons.ci ? 'CI ' + esc(cons.ci) : 'CI —'}${cons.telefono ? ' · Tel. ' + esc(fmtTel(cons.telefono)) : ''}</i></div>
@@ -2449,20 +2586,23 @@ function manifiestoSheetHTML(m, c, opts = {}) {
       <span><small>PD COBRADO</small><b>${bs(c.pdCobrado)}</b></span>
       <span><small>SALDO POR RECOGER</small><b>${bs(c.pdPorCobrar)}</b></span>
     </div>` : '';
+  const orig = oficinaInfo(m.oficinaOrigen);
+  const dest = oficinaInfo(m.destino === 'SC' || m.destino === 'QJ' ? m.destino : oficinaOpp(m.oficinaOrigen));
   return `<article class="manifiesto-sheet${opts.print ? ' print' : ''}${llegada ? ' llegada-sheet' : ''}">
     <header class="ms-head">
       <div class="ms-brand">
         <span class="ms-crown">${ico('crown')}</span>
         <div><div class="ms-logo">IMPERIO</div><div class="ms-logo-sub">TRANSPORTADORA</div></div>
-        <div class="ms-address">Av. 3 Pasos al frente # 3225<br>entre 3er y 4to anillo · Santa Cruz — Bolivia</div>
+        <div class="ms-address">${orig.code === 'QJ' ? 'Oficina Puerto Quijarro<br>Santa Cruz — Bolivia' : 'Av. 3 Pasos al frente # 3225<br>entre 3er y 4to anillo · Santa Cruz — Bolivia'}</div>
       </div>
       <div class="ms-right">
         <div class="ms-num">N.º <b>${folioManifiesto(m.numero)}</b></div>
         <div class="ms-title">${llegada ? 'Manifiesto de Llegada y Entrega' : 'Manifiesto de Encomienda y Carga'}</div>
       </div>
     </header>
-    <div class="ms-meta">
+    <div class="ms-meta ms-meta-4">
       <span><small>FECHA</small><b>${fmtDiaMes(m.fecha)}</b></span>
+      <span><small>ORIGEN → DESTINO</small><b>${esc(orig.code)} → ${esc(dest.code)} (${esc(dest.corto)})</b></span>
       <span><small>CAMIÓN · PLACA</small><b>${esc(cam.nombre)} · ${esc(cam.placa)}</b></span>
       <span><small>CONDUCTOR</small><b>${esc(cam.chofer)}</b></span>
     </div>
@@ -2483,9 +2623,10 @@ function manifiestoSheetHTML(m, c, opts = {}) {
 
 /* ------------------------------- tarjetas y filas ------------------------- */
 function ticketHoy(d) {
+  const ofiTxt = d.oficina ? ` · ${oficinaInfo(d.oficina).nombre}` : '';
   const stamp = d.guias === 0 ? '<span class="stamp stamp-muted">Sin guías</span>' : d.aEntregar < 0 ? '<span class="stamp stamp-amber">Revisar</span>' : '<span class="stamp stamp-green">Cuadra</span>';
   return `<div class="ticket">
-    <div class="ticket-head"><span class="t-eyebrow">Liquidación de hoy</span>${stamp}</div>
+    <div class="ticket-head"><span class="t-eyebrow">Liquidación de hoy${esc(ofiTxt)}</span>${stamp}</div>
     <div class="t-sub">${esc(cap(fmtLarga(todayISO())))} · ${d.count} camión${d.count === 1 ? '' : 'es'}</div>
     <div class="t-rows">
       <div class="t-row"><span>Fletes del día</span><b>${bs(d.fletes)}</b></div>
@@ -2528,12 +2669,13 @@ function guideRowHTML(g) {
   const ent = g.entregada === true;
   const esPD = g.pago === 'destino';
   const cam = camionById(g.camionId);
+  const orig = normOficina(g.oficinaOrigen);
   const canDeliver = !pend && !ent && !g.ejemplo && !!g.manifiestoId;
   return `<div class="guide-row">
     <div class="gr-folio"><small>N.º</small>${folioGuia(g.numero)}</div>
     <div class="gr-main">
-      <div class="gr-title"><b>${esc(g.consignatario.nombre)}</b>${tagPago(g.pago)}${pend ? '<span class="tag tag-pend">Pendiente de despacho</span>' : (ent ? `<span class="tag tag-ent">${esPD ? 'Recogida y pagada' : 'Recogida'}</span>` : (g.ejemplo ? '<span class="tag tag-lock">Ejemplo</span>' : ''))}</div>
-      <div class="gr-sub">${esc(etiquetaFecha(g.fecha))}${diffDays(g.fecha, todayISO()) > 1 ? ` (${esc(fmtDiaMes(g.fecha))})` : ''} · ${esc(g.destino)} · ${esc(contenidoResumen(g))}</div>
+      <div class="gr-title"><b>${esc(g.consignatario.nombre)}</b>${tagOficina(orig)}${tagPago(g.pago)}${pend ? '<span class="tag tag-pend">Pendiente de despacho</span>' : (ent ? `<span class="tag tag-ent">${esPD ? 'Recogida y pagada' : 'Recogida'}</span>` : (g.ejemplo ? '<span class="tag tag-lock">Ejemplo</span>' : ''))}</div>
+      <div class="gr-sub">${esc(etiquetaFecha(g.fecha))}${diffDays(g.fecha, todayISO()) > 1 ? ` (${esc(fmtDiaMes(g.fecha))})` : ''} · ${esc(orig)} → ${esc(g.destino)} · ${esc(contenidoResumen(g))}</div>
     </div>
     <div class="gr-right"><b>${bs(g.total)}</b><small>${pend ? 'Sin camión asignado' : esc(cam.nombre)}</small></div>
     <div class="gr-actions">
@@ -2549,11 +2691,13 @@ function manifestRowHTML(m) {
   const recogida = m.ejemplo || !c.count ? '' : (c.porRecoger > 0
     ? `<span class="tag tag-red" title="Aún faltan recoger encomiendas de este manifiesto">${ico('alert-triangle')} ${c.porRecoger} por recoger</span>`
     : `<span class="tag tag-green">${ico('check')} Recogidas</span>`);
+  const orig = normOficina(m.oficinaOrigen);
+  const dest = m.destino === 'SC' || m.destino === 'QJ' ? m.destino : oficinaOpp(orig);
   return `<a class="man-row" href="#/manifiesto/${m.id}">
     <div class="mr-folio"><small>Manifiesto</small><b>${folioManifiesto(m.numero)}</b></div>
     <div class="mr-main">
-      <div class="mr-top"><b>${esc(cam.nombre)}</b><span class="mr-chofer">${esc(cam.chofer)} · ${esc(cam.ruta)}</span>${estado}${recogida}</div>
-      <div class="mr-sub">${esc(etiquetaFechaCompleta(m.fecha))} · ${c.count} guía${c.count === 1 ? '' : 's'} · ${fmtNum(c.bultos)} bulto${c.bultos === 1 ? '' : 's'} · ${c.entregadas} de ${c.count} recogida${c.count === 1 ? '' : 's'}</div>
+      <div class="mr-top"><b>${esc(cam.nombre)}</b><span class="tag tag-ruta tag-ofi-${orig.toLowerCase()}" title="${esc(rutaManifiestoLarga(m))}">${esc(orig)} → ${esc(dest)}</span><span class="mr-chofer">${esc(cam.chofer)}</span>${estado}${recogida}</div>
+      <div class="mr-sub">${esc(etiquetaFechaCompleta(m.fecha))} · ${esc(oficinaInfo(orig).nombre)} → ${esc(oficinaInfo(dest).nombre)} · ${c.count} guía${c.count === 1 ? '' : 's'} · ${fmtNum(c.bultos)} bulto${c.bultos === 1 ? '' : 's'} · ${c.entregadas} de ${c.count} recogida${c.count === 1 ? '' : 's'}</div>
     </div>
     <div class="mr-stats">
       <div><small>Fletes</small><b>${bs(c.fletes)}</b></div>
@@ -2604,13 +2748,15 @@ function checkCuadre(c) {
 }
 
 /* ------------------------------- vistas ----------------------------------- */
-function pendingBanner() {
-  const p = calcPendientes();
+function pendingBanner(oficina = null) {
+  const ofi = oficina === 'SC' || oficina === 'QJ' ? oficina : null;
+  const p = calcPendientes(ofi);
   if (!p.count) return '';
-  return `<a class="pending-banner view-anim" href="#/despacho" data-action="go-despacho" aria-label="Armar manifiesto con ${p.count} guías pendientes">
+  const deTxt = ofi ? ` en ${esc(oficinaInfo(ofi).nombre)}` : '';
+  return `<a class="pending-banner view-anim" href="#/despacho" data-action="go-despacho"${ofi ? ` data-oficina="${ofi}"` : ''} aria-label="Armar manifiesto con ${p.count} guías pendientes${deTxt}">
     <span class="pb-ico">${ico('package')}</span>
     <span class="pb-copy">
-      <b>${p.count} guía${p.count === 1 ? '' : 's'} pendiente${p.count === 1 ? '' : 's'} de despacho</b>
+      <b>${p.count} guía${p.count === 1 ? '' : 's'} pendiente${p.count === 1 ? '' : 's'} de despacho${deTxt}</b>
       <small>${fmtNum(p.bultos)} bultos · ${bs(p.fletes)} en fletes${p.arrastre ? ` · ${p.arrastre} de días anteriores` : ''} · esperando camión</small>
     </span>
     <span class="pb-cta">${ico('route')} Armar manifiesto ${ico('arrow-right')}</span>
@@ -2641,6 +2787,7 @@ function guiaMatchScore(g, parsed) {
     numStr, folio, String(g.numero % 1000),
     g.consignatario && g.consignatario.nombre,
     g.remitente && g.remitente.nombre,
+    g.oficinaOrigen, oficinaInfo(g.oficinaOrigen).nombre,
     g.destino, DESTINOS[g.destino] || '',
     cam.nombre, cam.chofer,
     man ? `${man.numero} ${folioManifiesto(man.numero)}` : '',
@@ -2696,7 +2843,7 @@ function entregaSearchRowHTML(g, opts = {}) {
   const actions = ejemplo
     ? `<button type="button" class="btn btn-soft btn-sm" data-action="open-guia" data-id="${esc(g.id)}">${ico('eye')} Ver guía</button>`
     : (pend
-        ? `<button type="button" class="btn btn-soft btn-sm" data-action="go-despacho" data-guia="${esc(g.id)}" data-fecha="${g.fecha > todayISO() ? esc(g.fecha) : esc(todayISO())}">${ico('route')} Asignar</button>
+        ? `<button type="button" class="btn btn-soft btn-sm" data-action="go-despacho" data-guia="${esc(g.id)}" data-oficina="${esc(normOficina(g.oficinaOrigen))}" data-fecha="${g.fecha > todayISO() ? esc(g.fecha) : esc(todayISO())}">${ico('route')} Asignar</button>
            <button type="button" class="icon-btn" data-action="open-guia" data-id="${esc(g.id)}" aria-label="Ver guía ${folioGuia(g.numero)}" title="Ver guía">${ico('eye')}</button>`
         : (ent
             ? `<button type="button" class="btn btn-soft btn-sm" data-action="print-comprobante" data-id="${esc(g.id)}">${ico('printer')} Comprobante</button>
@@ -2708,8 +2855,8 @@ function entregaSearchRowHTML(g, opts = {}) {
   return `<div class="esr-row${ent ? ' is-entregada' : ''}${ejemplo ? ' is-locked' : ''}" data-guia="${esc(g.id)}">
     <div class="ll-folio"><small>N.º</small>${folioGuia(g.numero)}</div>
     <div class="ll-main">
-      <div class="ll-title"><b>${esc(g.consignatario.nombre)}</b>${tagPago(g.pago)}${estadoTag}</div>
-      <div class="ll-sub">${esc(fechaGuiaConDetalle(g.fecha))} · ${whereTxt} · ${esc(g.destino)} · ${esc(contenidoResumen(g))}</div>
+      <div class="ll-title"><b>${esc(g.consignatario.nombre)}</b>${tagOficina(g.oficinaOrigen)}${tagPago(g.pago)}${estadoTag}</div>
+      <div class="ll-sub">${esc(fechaGuiaConDetalle(g.fecha))} · ${whereTxt} · ${esc(normOficina(g.oficinaOrigen))} → ${esc(g.destino)} · ${esc(contenidoResumen(g))}</div>
       ${ent ? `<div class="ll-rec">${ico('check-check')} Recibió <b>${esc(g.recibidoPor || g.consignatario.nombre)}</b> · ${esc(fmtFechaHora(g.entregadoEn))}</div>` : ''}
       ${ejemplo ? '<div class="ll-rec pending">Ejemplo bloqueado: no admite entrega.</div>' : ''}
     </div>
@@ -2787,42 +2934,52 @@ function cobranzaPanel(dia) {
 }
 function viewInicio() {
   const t = todayISO();
-  const dia = calcDia(t);
-  const pend = calcPendientes();
-  const guiasHoy = state.guias.filter((g) => g.fecha === t && !g.ejemplo);
-  const manHoy = state.manifiestos.filter((m) => m.fecha === t);
+  const ofi = normOficina(ui.oficina);
+  const ofiInfo = oficinaInfo(ofi);
+  const otraCode = oficinaOpp(ofi);
+  const otraInfo = oficinaInfo(otraCode);
+  const dia = calcDia(t, ofi);
+  const pend = calcPendientes(ofi);
+  const pendOtra = calcPendientes(otraCode);
+  const manOtraHoy = state.manifiestos.filter((m) => m.fecha === t && normOficina(m.oficinaOrigen) === otraCode).length;
+  const guiasHoy = state.guias.filter((g) => g.fecha === t && !g.ejemplo && normOficina(g.oficinaOrigen) === ofi);
+  const manHoy = state.manifiestos.filter((m) => m.fecha === t && normOficina(m.oficinaOrigen) === ofi);
   const camsHoy = state.camiones.filter((c) => c.activo !== false);
   const trucks = camsHoy.map((cam) => truckCard(cam, manHoy.find((m) => m.camionId === cam.id))).join('');
-  const ultimas = state.guias.filter((g) => g.fecha === t).sort((a, b) => b.numero - a.numero).slice(0, 5);
+  const ultimas = state.guias.filter((g) => g.fecha === t && normOficina(g.oficinaOrigen) === ofi).sort((a, b) => b.numero - a.numero).slice(0, 5);
   const recientes = ultimas.length
     ? ultimas.map((g) => `<button class="recent-row" type="button" data-action="open-guia" data-id="${g.id}">
         <span class="rr-folio">${folioGuia(g.numero)}</span>
-        <span class="rr-main"><b>${esc(g.consignatario.nombre)}</b><small>${esc(g.destino)} · ${esc(contenidoResumen(g))}</small></span>
+        <span class="rr-main"><b>${esc(g.consignatario.nombre)}</b><small>${esc(ofi)} → ${esc(g.destino)} · ${esc(contenidoResumen(g))}</small></span>
         <span class="rr-right"><b>${bs(g.total)}</b>${tagPago(g.pago)}${esPendiente(g) ? '<span class="tag tag-pend">Pendiente</span>' : ''}</span>
       </button>`).join('')
-    : emptyState('ticket', 'Aún no hay guías hoy', 'Registra la primera recepción; quedará pendiente hasta que la asignes a un camión.', '<a class="btn btn-primary btn-sm" href="#/recepcion">Registrar recepción</a>');
+    : emptyState('ticket', `Aún no hay guías hoy en ${ofiInfo.nombre}`, 'Registra la primera recepción; quedará pendiente hasta que la asignes a un camión.', '<a class="btn btn-primary btn-sm" href="#/recepcion">Registrar recepción</a>');
+  const otraNota = (manOtraHoy || pendOtra.count)
+    ? `<div class="ofi-peer-bar view-anim">${ico('building-2')}<span><b>${esc(otraInfo.nombre)}</b>: ${manOtraHoy} manifiesto${manOtraHoy === 1 ? '' : 's'} hoy${pendOtra.count ? ` · ${pendOtra.count} guía${pendOtra.count === 1 ? '' : 's'} pendiente${pendOtra.count === 1 ? '' : 's'}` : ''}. Se ven en vivo sin mezclarse con ${esc(ofiInfo.nombre)}.</span><button type="button" class="btn btn-soft btn-sm" data-action="set-oficina" data-value="${otraCode}">Cambiar a ${esc(otraInfo.corto)}</button></div>`
+    : '';
   return `<section class="hero view-anim">
     <svg class="hero-route" viewBox="0 0 640 330" aria-hidden="true"><path d="M-20 300 C 120 300 150 190 280 190 S 400 250 480 170 S 560 70 690 90" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="280" cy="190" r="5"/><circle cx="480" cy="170" r="5"/><circle cx="600" cy="106" r="5"/></svg>
     <svg class="hero-truck" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"></use></svg>
     <div class="hero-copy">
-      <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Cierre del día · ${esc(fmtLarga(t))}</div>
+      <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Oficina ${ofiInfo.num} · ${esc(ofiInfo.nombre)} · ${esc(fmtLarga(t))}</div>
       <h1>Todo <em>cuadra.</em></h1>
-      <p>Recepción, manifiesto, entrega y liquidación del día. El 20 % de la oficina y los pagos en destino, claros desde la primera guía.</p>
+      <p>Recepción, manifiesto, entrega y liquidación de <b>${esc(ofiInfo.nombre)}</b> en tiempo real. Santa Cruz y Puerto Quijarro conectadas sin mezclar guías ni cuentas.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="#/recepcion">${ico('plus')} Registrar recepción</a>
-        ${pend.count ? `<a class="btn btn-ghostlight" href="#/despacho" data-action="go-despacho">${ico('route')} Armar manifiesto</a>` : ''}
+        ${pend.count ? `<a class="btn btn-ghostlight" href="#/despacho" data-action="go-despacho" data-oficina="${ofi}">${ico('route')} Armar manifiesto</a>` : ''}
         <a class="btn btn-ghostlight" href="#/manifiestos">Ver manifiestos ${ico('arrow-right')}</a>
       </div>
-      <div class="hero-note">${ico('truck')} ${camsHoy.length} camiones · ${guiasHoy.length} guías recibidas hoy${pend.count ? ` · ${pend.count} pendiente${pend.count === 1 ? '' : 's'}` : ''}</div>
+      <div class="hero-note">${ico('truck')} ${camsHoy.length} camiones · ${guiasHoy.length} guías hoy en ${esc(ofiInfo.corto)}${pend.count ? ` · ${pend.count} pendiente${pend.count === 1 ? '' : 's'}` : ''}</div>
     </div>
     <div class="hero-side">${ticketHoy(dia)}</div>
   </section>
 
-  ${pendingBanner()}
+  ${otraNota}
+  ${pendingBanner(ofi)}
 
   <section class="stats view-anim">
-    ${statCard('receipt-text', 'Guías recibidas hoy', fmtNum(guiasHoy.length), `${pend.count ? `${pend.count} pendiente${pend.count === 1 ? '' : 's'} · ` : ''}${dia.count} manifiesto${dia.count === 1 ? '' : 's'} de hoy`)}
-    ${statCard('package', 'Bultos en ruta', fmtNum(dia.bultos), 'En los manifiestos de hoy')}
+    ${statCard('receipt-text', `Guías hoy (${ofiInfo.code})`, fmtNum(guiasHoy.length), `${pend.count ? `${pend.count} pendiente${pend.count === 1 ? '' : 's'} · ` : ''}${dia.count} manifiesto${dia.count === 1 ? '' : 's'} de hoy`)}
+    ${statCard('package', 'Bultos en ruta', fmtNum(dia.bultos), `Manifiestos de ${esc(ofiInfo.corto)}`)}
     ${statCard('banknote', 'Cobrado en oficina', bs(dia.cobradoOficina), 'Guías pagadas al recibir', true)}
     ${statCard('hand-coins', 'Saldo por recoger (PD)', bs(dia.pdPorCobrar), 'Guías PD pendientes de recoger', true)}
   </section>
@@ -2830,13 +2987,13 @@ function viewInicio() {
   ${cobranzaPanel(dia)}
 
   <section class="block view-anim">
-    <div class="sec-head"><div><h2>Los ${camsHoy.length === 5 ? '5' : camsHoy.length} camiones de hoy</h2><p>Cada camión con su manifiesto y su líquido. Si aún no tiene manifiesto, tócalo para armarlo con las guías pendientes.</p></div><a class="link-more" href="#/manifiestos">Ver todos ${ico('arrow-right')}</a></div>
+    <div class="sec-head"><div><h2>Los ${camsHoy.length === 5 ? '5' : camsHoy.length} camiones de hoy · ${esc(ofiInfo.nombre)}</h2><p>Cada camión con su manifiesto de ${esc(ofiInfo.corto)}. Si aún no tiene manifiesto hoy en esta oficina, tócalo para armarlo.</p></div><a class="link-more" href="#/manifiestos">Ver todos ${ico('arrow-right')}</a></div>
     <div class="trucks">${trucks}</div>
   </section>
 
   <div class="home-grid view-anim">
     <section class="panel recent-panel">
-      <div class="sec-head"><div><h2>Últimas guías</h2><p>Lo que acaba de entrar a la oficina.</p></div><a class="link-more" href="#/guias">Ver guías ${ico('arrow-right')}</a></div>
+      <div class="sec-head"><div><h2>Últimas guías · ${esc(ofiInfo.corto)}</h2><p>Lo que acaba de entrar en esta oficina.</p></div><a class="link-more" href="#/guias">Ver guías ${ico('arrow-right')}</a></div>
       <div class="recent-list">${recientes}</div>
     </section>
     ${validadoCard()}
@@ -2859,9 +3016,12 @@ function itemRowHTML(item = {}) {
 function viewRecepcion() {
   const t = todayISO();
   const next = nextFolio();
-  const destOpts = Object.entries(DESTINOS).map(([k, v]) => `<option value="${k}"${k === 'QJ' ? ' selected' : ''}>${k} · ${esc(v)}</option>`).join('');
-  return `${pageHead('Recepción de encomiendas', 'Nueva guía de encomienda',
-    'Cada ítem con su precio unitario. La guía queda pendiente de despacho hasta que la asignes a un camión.',
+  const ofi = normOficina(ui.oficina);
+  const defDest = oficinaOpp(ofi);
+  const origOpts = OFICINA_KEYS.map((k) => `<option value="${k}"${k === ofi ? ' selected' : ''}>${esc(oficinaLabel(k))}</option>`).join('');
+  const destOpts = Object.entries(DESTINOS).map(([k, v]) => `<option value="${k}"${k === defDest ? ' selected' : ''}>${k} · ${esc(v)}</option>`).join('');
+  return `${pageHead(`Recepción · ${esc(oficinaInfo(ofi).nombre)}`, 'Nueva guía de encomienda',
+    'Cada ítem con su precio unitario. La guía queda pendiente de despacho en la oficina seleccionada hasta que la asignes a un camión.',
     `<button class="btn btn-soft" type="button" data-action="fill-ejemplo">${ico('notebook-pen')} Usar ejemplo de la guía 001277</button>`)}
   <div class="recepcion-grid view-anim">
     <form id="form-guia" class="card form-card" novalidate autocomplete="off">
@@ -2871,11 +3031,12 @@ function viewRecepcion() {
       </div>
       <fieldset class="form-sec">
         <legend>${ico('truck')} Datos de la guía</legend>
-        <div class="grid-2">
+        <div class="grid-3">
+          <label class="field"><span>Oficina de origen <i>*</i></span><select name="oficinaOrigen" required>${origOpts}</select></label>
           <label class="field"><span>Fecha de recepción <i>*</i></span><input type="date" name="fecha" value="${t}" required></label>
-          <label class="field"><span>Destino <i>*</i></span><select name="destino" required>${destOpts}</select></label>
+          <label class="field"><span>Destino de la guía <i>*</i></span><select name="destino" required>${destOpts}</select></label>
         </div>
-        <p class="field-hint">${ico('info')} No elijas camión aquí: la guía queda pendiente y luego la seleccionas en <b>Despacho</b> para armar su manifiesto.</p>
+        <p class="field-hint">${ico('info')} La guía queda pendiente en <b>${esc(oficinaInfo(ofi).nombre)}</b>. Luego la seleccionas en <b>Despacho</b> (incluye encomiendas de paso en ruta).</p>
       </fieldset>
       <fieldset class="form-sec">
         <legend>${ico('user-round')} Remitente y consignatario</legend>
@@ -2937,22 +3098,37 @@ function viewRecepcion() {
 
 /* ------------------------------- despacho --------------------------------- */
 function despachoContext() {
+  const oficinaOrigen = normOficina(ui.oficina);
+  const destino = (ui.despDestino === 'SC' || ui.despDestino === 'QJ') ? ui.despDestino : oficinaOpp(oficinaOrigen);
   const fecha = /^\d{4}-\d{2}-\d{2}$/.test(ui.despFecha || '') ? ui.despFecha : todayISO();
   const activos = state.camiones.filter((c) => c.activo !== false);
-  const manDe = (cam) => state.manifiestos.find((m) => m.fecha === fecha && m.camionId === cam.id && !m.ejemplo) || null;
+  const manDe = (cam) => state.manifiestos.find((m) => m.fecha === fecha && m.camionId === cam.id && normOficina(m.oficinaOrigen) === oficinaOrigen && !m.ejemplo) || null;
   let cam = activos.find((c) => c.id === ui.despCamion) || null;
   if (!cam) cam = activos.find((c) => { const m = manDe(c); return !m || !m.liquidado; }) || activos[0] || null;
   const camionId = cam ? cam.id : '';
   const existente = cam ? manDe(cam) : null;
-  const pendientes = guiasPendientes().filter((g) => g.fecha <= fecha);
-  const ids = new Set(pendientes.map((g) => g.id));
-  const sel = ui.despSel.filter((id) => ids.has(id));
+  const todasPendOfi = guiasPendientes(oficinaOrigen).filter((g) => g.fecha <= fecha);
+  const filtro = ['todas', 'principal', 'paso'].includes(ui.despGuiaFiltro) ? ui.despGuiaFiltro : 'todas';
+  const pendientes = todasPendOfi.filter((g) => {
+    if (filtro === 'principal') return g.destino === destino;
+    if (filtro === 'paso') return g.destino !== destino;
+    return true;
+  });
+  const countPrincipal = todasPendOfi.filter((g) => g.destino === destino).length;
+  const countPaso = todasPendOfi.filter((g) => g.destino !== destino).length;
+  const idsVisibles = new Set(todasPendOfi.map((g) => g.id));
+  const sel = ui.despSel.filter((id) => idsVisibles.has(id));
   const selSet = new Set(sel);
-  const seleccionadas = pendientes.filter((g) => selSet.has(g.id));
+  const seleccionadas = todasPendOfi.filter((g) => selSet.has(g.id));
   const actuales = existente ? guiasDeManifiesto(existente) : [];
   const liq = liquidacionDe([...actuales, ...seleccionadas], existente ? (existente.gastos || []) : []);
   const bloqueado = !!(existente && existente.liquidado);
-  return { fecha, cam, camionId, existente, pendientes, sel, seleccionadas, actuales, liq, bloqueado, puede: !!cam && seleccionadas.length > 0 && !bloqueado };
+  return {
+    oficinaOrigen, destino, fecha, cam, camionId, existente,
+    todasPendOfi, pendientes, filtro, countPrincipal, countPaso,
+    sel, seleccionadas, actuales, liq, bloqueado,
+    puede: !!cam && seleccionadas.length > 0 && !bloqueado,
+  };
 }
 function despachoResultadoHTML() {
   const r = ui.despResultado;
@@ -2963,7 +3139,7 @@ function despachoResultadoHTML() {
   return `<div class="desp-resultado view-anim" role="status">
     <span class="dr-ico">${ico('check-check')}</span>
     <div class="dr-copy">
-      <b>Manifiesto N.º ${folioManifiesto(m.numero)} ${r.creado ? 'generado' : 'actualizado'}</b>
+      <b>Manifiesto N.º ${folioManifiesto(m.numero)} ${r.creado ? 'generado' : 'actualizado'} · ${esc(rutaManifiestoLarga(m))}</b>
       <span>${r.agregadas} guía${r.agregadas === 1 ? '' : 's'} asignada${r.agregadas === 1 ? '' : 's'} a ${esc(cam.nombre)}.${r.creado ? '' : ' Se sumó al manifiesto que ya existía.'} Puedes armar el siguiente con las guías que quedan.</span>
     </div>
     <a class="btn btn-soft btn-sm" href="#/manifiesto/${m.id}">Ver manifiesto ${ico('arrow-right')}</a>
@@ -2972,73 +3148,100 @@ function despachoResultadoHTML() {
 }
 function viewDespacho() {
   const ctx = despachoContext();
+  const origInfo = oficinaInfo(ctx.oficinaOrigen);
+  const destInfo = oficinaInfo(ctx.destino);
+  const otraCode = oficinaOpp(ctx.oficinaOrigen);
+  const otraInfo = oficinaInfo(otraCode);
+  const otraPendCount = guiasPendientes(otraCode).length;
   const cams = state.camiones.filter((c) => c.activo !== false);
-  const manDe = (cam) => state.manifiestos.find((m) => m.fecha === ctx.fecha && m.camionId === cam.id && !m.ejemplo) || null;
+  const manDe = (cam) => state.manifiestos.find((m) => m.fecha === ctx.fecha && m.camionId === cam.id && normOficina(m.oficinaOrigen) === ctx.oficinaOrigen && !m.ejemplo) || null;
   const camOpts = cams.map((c) => {
     const m = manDe(c);
-    const suf = m ? (m.liquidado ? ' · liquidado' : ' · manifiesto ' + folioManifiesto(m.numero)) : ' · sin manifiesto';
+    const suf = m ? (m.liquidado ? ` · liq. ${folioManifiesto(m.numero)}` : ` · man. ${folioManifiesto(m.numero)}`) : ' · libre';
     return `<option value="${esc(c.id)}"${ctx.cam && ctx.cam.id === c.id ? ' selected' : ''}>${esc(c.nombre)} · ${esc(c.chofer)}${suf}</option>`;
   }).join('') || '<option value="">Sin camiones activos</option>';
-  const totalPend = guiasPendientes().length;
+  const origOpts = OFICINA_KEYS.map((k) => `<option value="${k}"${ctx.oficinaOrigen === k ? ' selected' : ''}>${esc(oficinaLabel(k))}</option>`).join('');
+  const destOpts = OFICINA_KEYS.map((k) => `<option value="${k}"${ctx.destino === k ? ' selected' : ''}>${esc(oficinaLabel(k))}</option>`).join('');
+  const totalPendOfi = guiasPendientes(ctx.oficinaOrigen).length;
   const arrastre = ctx.pendientes.filter((g) => g.fecha < ctx.fecha).length;
   const yaSeleccionadas = ctx.seleccionadas.length;
+  const selPaso = ctx.seleccionadas.filter((g) => g.destino !== ctx.destino).length;
   const totalSel = round2(ctx.seleccionadas.reduce((s, g) => s + g.total, 0));
   let nota = '';
   if (!ctx.cam) {
     nota = `<p class="desp-nota warn">${ico('alert-triangle')} <span>No hay camiones activos. Activa una unidad desde Administración → Camiones.</span></p>`;
   } else if (ctx.existente && ctx.existente.liquidado) {
-    nota = `<p class="desp-nota warn">${ico('alert-triangle')} <span>El manifiesto <b>N.º ${folioManifiesto(ctx.existente.numero)}</b> de ${esc(ctx.cam.nombre)} ya está liquidado. <a href="#/manifiesto/${ctx.existente.id}">Ábrelo y reabre la liquidación</a> para agregar guías, o elige otra unidad.</span></p>`;
+    nota = `<p class="desp-nota warn">${ico('alert-triangle')} <span>El manifiesto <b>N.º ${folioManifiesto(ctx.existente.numero)}</b> de ${esc(ctx.cam.nombre)} en <b>${esc(origInfo.nombre)}</b> ya está liquidado. <a href="#/manifiesto/${ctx.existente.id}">Ábrelo y reabre la liquidación</a> para agregar guías, o elige otra unidad.</span></p>`;
   } else if (ctx.existente) {
-    nota = `<p class="desp-nota">${ico('info')} <span>${esc(ctx.cam.nombre)} ya tiene el manifiesto <b>N.º ${folioManifiesto(ctx.existente.numero)}</b> para el ${fmtDiaMes(ctx.fecha)}. Las guías que selecciones se sumarán a ese manifiesto. <a href="#/manifiesto/${ctx.existente.id}">Verlo</a></span></p>`;
+    nota = `<p class="desp-nota">${ico('info')} <span>${esc(ctx.cam.nombre)} ya tiene el manifiesto <b>N.º ${folioManifiesto(ctx.existente.numero)}</b> en <b>${esc(origInfo.nombre)}</b> (${fmtDiaMes(ctx.fecha)}). Las guías seleccionadas se sumarán a ese manifiesto rumbo a <b>${esc(destInfo.nombre)}</b>. <a href="#/manifiesto/${ctx.existente.id}">Verlo</a></span></p>`;
   } else {
-    nota = `<p class="desp-nota">${ico('info')} <span>Se creará un <b>manifiesto nuevo</b> para ${esc(ctx.cam ? ctx.cam.nombre : 'la unidad')} con fecha ${fmtDiaMes(ctx.fecha)}. Después puedes armar otro con las guías restantes para una unidad diferente.</span></p>`;
+    nota = `<p class="desp-nota">${ico('info')} <span>Se creará un <b>manifiesto nuevo</b> <b>${esc(origInfo.nombre)} → ${esc(destInfo.nombre)}</b> para ${esc(ctx.cam ? ctx.cam.nombre : 'la unidad')} (${fmtDiaMes(ctx.fecha)}). Incluye guías de paso que van en la misma ruta.</span></p>`;
   }
+  const otraBanner = otraPendCount
+    ? `<div class="desp-peer-note">${ico('building-2')} <span><b>${esc(otraInfo.nombre)}</b> tiene ${otraPendCount} guía${otraPendCount === 1 ? '' : 's'} pendiente${otraPendCount === 1 ? '' : 's'} en su propia oficina (no se mezclan aquí).</span><button type="button" class="btn btn-ghost btn-sm" data-action="set-oficina" data-value="${otraCode}">Ir a ${esc(otraInfo.corto)}</button></div>`
+    : '';
   const lista = ctx.pendientes.length
     ? ctx.pendientes.map((g) => {
         const checked = ctx.sel.includes(g.id);
         const arr = g.fecha < ctx.fecha;
+        const esPaso = g.destino !== ctx.destino;
         return `<label class="desp-guia${checked ? ' is-sel' : ''}">
           <input type="checkbox" data-desp-guia value="${esc(g.id)}"${checked ? ' checked' : ''} aria-label="Seleccionar guía ${folioGuia(g.numero)} de ${esc(g.consignatario.nombre)}">
           <span class="dg-folio"><small>N.º</small>${folioGuia(g.numero)}</span>
           <span class="dg-main">
-            <span class="dg-title"><b>${esc(g.consignatario.nombre)}</b>${tagPago(g.pago)}${arr ? '<span class="tag tag-pend">Arrastre</span>' : ''}</span>
-            <span class="dg-sub">${esc(g.destino)} · ${esc(contenidoResumen(g))}</span>
+            <span class="dg-title"><b>${esc(g.consignatario.nombre)}</b>${tagPago(g.pago)}${esPaso ? `<span class="tag tag-paso" title="Encomienda de paso hacia ${esc(DESTINOS[g.destino] || g.destino)}">De paso · ${esc(g.destino)}</span>` : ''}${arr ? '<span class="tag tag-pend">Arrastre</span>' : ''}</span>
+            <span class="dg-sub">${esc(ctx.oficinaOrigen)} → ${esc(g.destino)} (${esc(DESTINOS[g.destino] || g.destino)}) · ${esc(contenidoResumen(g))}</span>
             <span class="dg-fecha">Recibida ${esc(etiquetaFecha(g.fecha))} · ${esc(fmtDiaCorto(g.fecha))}</span>
           </span>
           <span class="dg-right"><small>Fletes</small><b>${bs(g.total)}</b></span>
         </label>`;
       }).join('')
-    : emptyState('package', totalPend ? 'No hay guías pendientes hasta esa fecha' : 'No hay guías pendientes de despacho',
-        totalPend ? 'Las guías pendientes tienen una fecha de recepción posterior. Cambia la fecha de despacho o registra una nueva recepción.' : 'Cuando registres una recepción, la guía queda aquí esperando su camión. Las que no salgan hoy se conservan para el día siguiente.',
-        '<a class="btn btn-primary btn-sm" href="#/recepcion">Registrar recepción</a>');
+    : emptyState('package',
+        ctx.todasPendOfi.length ? 'No hay guías con ese filtro' : (totalPendOfi ? 'No hay guías pendientes hasta esa fecha' : `No hay guías pendientes en ${origInfo.nombre}`),
+        ctx.todasPendOfi.length ? 'Cambia el filtro a “Todas” para ver las guías de destino principal y de paso.' : (totalPendOfi ? 'Las guías pendientes tienen una fecha de recepción posterior. Cambia la fecha de despacho o registra una nueva recepción.' : 'Cuando registres una recepción en esta oficina, quedará aquí lista para armar su manifiesto.'),
+        ctx.todasPendOfi.length ? '<button type="button" class="btn btn-soft btn-sm" data-action="set-desp-filtro" data-value="todas">Ver todas</button>' : '<a class="btn btn-primary btn-sm" href="#/recepcion">Registrar recepción</a>');
   const ctaLabel = !ctx.cam ? 'Elige una unidad' : ctx.bloqueado ? 'Manifiesto liquidado' : !yaSeleccionadas ? 'Selecciona guías' : ctx.existente ? `Agregar al manifiesto ${folioManifiesto(ctx.existente.numero)}` : 'Generar manifiesto';
-  return `${pageHead('Despacho de carga', 'Arma los manifiestos del día',
-    'Las guías recibidas quedan pendientes hasta que las asignas a un camión. Selecciona las que van en cada unidad; las demás siguen pendientes para otro camión o para el día siguiente.',
+  return `${pageHead(`Despacho · ${esc(origInfo.nombre)}`, 'Arma los manifiestos del día',
+    `Solo ves las guías pendientes de ${esc(origInfo.nombre)}. Elige el destino del manifiesto y suma también las guías de paso que vayan en la ruta.`,
     `<a class="btn btn-soft" href="#/recepcion">${ico('plus')} Nueva recepción</a>`)}
   ${despachoResultadoHTML()}
   <form id="form-despacho" class="despacho-grid view-anim" novalidate>
     <div class="card desp-main">
-      <div class="desp-controls">
+      <div class="desp-controls desp-controls-4">
+        <label class="field"><span>Oficina (origen) <i>*</i></span><select id="despOrigen" name="despOrigen" required>${origOpts}</select></label>
+        <label class="field"><span>Destino del manifiesto <i>*</i></span><select id="despDestino" name="despDestino" required>${destOpts}</select></label>
         <label class="field"><span>Fecha de despacho <i>*</i></span><input type="date" id="despFecha" name="despFecha" value="${ctx.fecha}" required></label>
         <label class="field"><span>Camión / unidad <i>*</i></span><select id="despCamion" name="despCamion" required>${camOpts}</select></label>
       </div>
       ${nota}
+      ${otraBanner}
       <div class="desp-list-head">
-        <div class="dlh-copy"><b>Guías pendientes</b><span>${ctx.pendientes.length} disponible${ctx.pendientes.length === 1 ? '' : 's'}${arrastre ? ` · ${arrastre} de arrastre` : ''}${yaSeleccionadas ? ` · ${yaSeleccionadas} seleccionada${yaSeleccionadas === 1 ? '' : 's'}` : ''}</span></div>
+        <div class="dlh-copy">
+          <b>Guías pendientes de ${esc(origInfo.corto)}</b>
+          <span>${ctx.pendientes.length} visible${ctx.pendientes.length === 1 ? '' : 's'}${arrastre ? ` · ${arrastre} de arrastre` : ''}${yaSeleccionadas ? ` · ${yaSeleccionadas} seleccionada${yaSeleccionadas === 1 ? '' : 's'}` : ''}</span>
+        </div>
         <div class="desp-bulk">
           <button type="button" class="btn btn-ghost btn-sm" data-action="desp-all"${ctx.pendientes.length ? '' : ' disabled'}>Seleccionar todas</button>
           <button type="button" class="btn btn-ghost btn-sm" data-action="desp-none"${yaSeleccionadas ? '' : ' disabled'}>Quitar selección</button>
         </div>
       </div>
+      ${ctx.todasPendOfi.length ? `<div class="desp-filter-bar">
+        <div class="seg" role="group" aria-label="Filtrar guías pendientes por destino">
+          <button type="button" class="${ctx.filtro === 'todas' ? 'on' : ''}" data-action="set-desp-filtro" data-value="todas" aria-pressed="${ctx.filtro === 'todas'}">Todas (${ctx.todasPendOfi.length})</button>
+          <button type="button" class="${ctx.filtro === 'principal' ? 'on' : ''}" data-action="set-desp-filtro" data-value="principal" aria-pressed="${ctx.filtro === 'principal'}">Solo ${esc(ctx.destino)} (${ctx.countPrincipal})</button>
+          <button type="button" class="${ctx.filtro === 'paso' ? 'on' : ''}" data-action="set-desp-filtro" data-value="paso" aria-pressed="${ctx.filtro === 'paso'}">De paso (${ctx.countPaso})</button>
+        </div>
+        <span class="hint">${ico('info')} Se permiten guías de paso dentro del manifiesto.</span>
+      </div>` : ''}
       <div class="desp-list">${lista}</div>
     </div>
     <aside class="desp-side">
       <section class="card desp-resumen">
-        <span class="eyebrow">${ctx.existente ? 'Manifiesto existente' : 'Manifiesto nuevo'}</span>
+        <span class="eyebrow">${ctx.existente ? 'Manifiesto existente' : 'Manifiesto nuevo'} · ${esc(origInfo.code)} → ${esc(destInfo.code)}</span>
         <h2>${ctx.existente ? `N.º ${folioManifiesto(ctx.existente.numero)}` : 'Manifiesto de carga'}</h2>
-        <p class="desp-resumen-sub">${ctx.cam ? `${esc(ctx.cam.nombre)} · ${esc(ctx.cam.placa)} · ${esc(fmtDiaMes(ctx.fecha))}` : 'Elige una unidad'}</p>
+        <p class="desp-resumen-sub"><b>${esc(origInfo.nombre)} → ${esc(destInfo.nombre)}</b><br>${ctx.cam ? `${esc(ctx.cam.nombre)} · ${esc(ctx.cam.placa)} · ${esc(fmtDiaMes(ctx.fecha))}` : 'Elige una unidad'}</p>
         <div class="desp-sel">
-          <div><small>Seleccionadas ahora</small><b>${yaSeleccionadas} guía${yaSeleccionadas === 1 ? '' : 's'}</b></div>
+          <div><small>Seleccionadas ahora</small><b>${yaSeleccionadas} guía${yaSeleccionadas === 1 ? '' : 's'}${selPaso ? ` (${selPaso} paso)` : ''}</b></div>
           <div><small>Total seleccionado</small><b>${bs(totalSel)}</b></div>
         </div>
         <dl class="liq-rows desp-rows">
@@ -3052,7 +3255,7 @@ function viewDespacho() {
           <div class="liq-total desp-total"><dt>Total a entregar</dt><dd>${bs(ctx.liq.aEntregar)}</dd></div>
         </dl>
         <button type="submit" id="despSubmit" class="btn btn-primary btn-lg desp-cta"${ctx.puede ? '' : ' disabled'}>${ico(ctx.existente ? 'check' : 'truck')} ${ctaLabel}</button>
-        <p class="desp-hint">${ico('info')} <span>Si no seleccionas una guía, sigue pendiente para otro camión o para el día siguiente. Una guía no puede estar en dos manifiestos.</span></p>
+        <p class="desp-hint">${ico('info')} <span>Si no seleccionas una guía, sigue pendiente en <b>${esc(origInfo.nombre)}</b>. Cada oficina arma su propio manifiesto sin mezclar con la otra.</span></p>
       </section>
     </aside>
   </form>`;
@@ -3069,6 +3272,7 @@ function guiasFiltradas(opts = {}) {
     }
     if (ui.guiasPago !== 'todos' && g.pago !== ui.guiasPago) return false;
     if (ui.guiasCamion !== 'todos' && g.camionId !== ui.guiasCamion) return false;
+    if (ui.guiasOficina !== 'todas' && normOficina(g.oficinaOrigen) !== ui.guiasOficina) return false;
     if (parsed.q && guiaMatchScore(g, parsed) < 0) return false;
     return true;
   });
@@ -3126,19 +3330,22 @@ function refreshGuiasList() {
 function updateGuiasClear() {
   const b = $('#guiasClear');
   if (!b) return;
-  b.hidden = !(ui.guiasQ.trim() !== '' || ui.guiasRango !== 'hoy' || ui.guiasPago !== 'todos' || ui.guiasCamion !== 'todos');
+  b.hidden = !(ui.guiasQ.trim() !== '' || ui.guiasRango !== 'hoy' || ui.guiasPago !== 'todos' || ui.guiasCamion !== 'todos' || ui.guiasOficina !== 'todas');
 }
 
 function viewGuias() {
   const selCam = state.camiones.map((c) => `<option value="${c.id}"${ui.guiasCamion === c.id ? ' selected' : ''}>${esc(c.nombre)}</option>`).join('');
-  const filtrosActivos = ui.guiasQ.trim() !== '' || ui.guiasRango !== 'hoy' || ui.guiasPago !== 'todos' || ui.guiasCamion !== 'todos';
-  const pend = calcPendientes();
+  const filtrosActivos = ui.guiasQ.trim() !== '' || ui.guiasRango !== 'hoy' || ui.guiasPago !== 'todos' || ui.guiasCamion !== 'todos' || ui.guiasOficina !== 'todas';
+  const pend = calcPendientes(ui.guiasOficina === 'todas' ? null : ui.guiasOficina);
   return `${pageHead('Guías de encomienda', 'Todas las guías',
-    'Cada recepción con su pago en oficina o en destino. Busca por # de guía de cualquier fecha para verla, imprimirla o entregarla.',
+    'Ambas oficinas ven las guías en vivo. Filtra por Santa Cruz o Puerto Quijarro, o busca por # de guía de cualquier fecha.',
     `<a class="btn btn-primary" href="#/recepcion">${ico('plus')} Nueva recepción</a>`)}
-  ${pendingBanner()}
+  ${pendingBanner(ui.guiasOficina === 'todas' ? null : ui.guiasOficina)}
   <div class="toolbar card view-anim">
-    <label class="search"><span class="sr-only">Buscar guías</span>${ico('search')}<input id="guiasQ" type="search" value="${esc(ui.guiasQ)}" placeholder="Buscar por # de guía, nombre, destino o contenido…" autocomplete="off"></label>
+    <label class="search"><span class="sr-only">Buscar guías</span>${ico('search')}<input id="guiasQ" type="search" value="${esc(ui.guiasQ)}" placeholder="Buscar por # de guía, nombre, oficina, destino o contenido…" autocomplete="off"></label>
+    <div class="seg" role="group" aria-label="Filtrar por oficina">
+      ${[['todas', 'Ambas'], ['SC', 'SC'], ['QJ', 'QJ']].map(([v, l]) => `<button type="button" class="${ui.guiasOficina === v ? 'on' : ''}" data-action="set-guias-oficina" data-value="${v}" aria-pressed="${ui.guiasOficina === v}" title="${v === 'todas' ? 'Todas las oficinas' : oficinaInfo(v).nombre}">${l}</button>`).join('')}
+    </div>
     <div class="seg" role="group" aria-label="Rango de fechas">
       ${[['hoy', 'Hoy'], ['7d', '7 días'], ['todas', 'Todas']].map(([v, l]) => `<button type="button" class="${ui.guiasRango === v ? 'on' : ''}" data-action="set-guias-rango" data-value="${v}" aria-pressed="${ui.guiasRango === v}">${l}</button>`).join('')}
     </div>
@@ -3154,7 +3361,7 @@ function viewGuias() {
 function manifiestoMatchesQuery(m, parsed) {
   if (!parsed.q) return true;
   const cam = camionById(m.camionId);
-  const manHay = [String(m.numero), folioManifiesto(m.numero), cam.nombre, cam.chofer, cam.placa, cam.ruta].join(' ').toLowerCase();
+  const manHay = [String(m.numero), folioManifiesto(m.numero), cam.nombre, cam.chofer, cam.placa, cam.ruta, m.oficinaOrigen, oficinaInfo(m.oficinaOrigen).nombre, m.destino, oficinaInfo(m.destino).nombre].join(' ').toLowerCase();
   if (parsed.isNum && (m.numero === parsed.numVal || folioManifiesto(m.numero).includes(parsed.digits))) return true;
   if (manHay.includes(parsed.q)) return true;
   return guiasDeManifiesto(m).some((g) => guiaMatchScore(g, parsed) >= 0);
@@ -3169,6 +3376,7 @@ function manifiestosFiltrados(opts = {}) {
       if (ui.manifRango === '7d' && (m.fecha < addDays(t, -6) || m.fecha > t)) return false;
     }
     if (ui.manifCamion !== 'todos' && m.camionId !== ui.manifCamion) return false;
+    if (ui.manifOficina !== 'todas' && normOficina(m.oficinaOrigen) !== ui.manifOficina) return false;
     if (!manifiestoMatchesQuery(m, parsed)) return false;
     return true;
   });
@@ -3214,19 +3422,22 @@ function refreshManifList() {
   const cnt = $('#manifCount');
   if (cnt) cnt.textContent = `${list.length} manifiesto${list.length === 1 ? '' : 's'}`;
   const clr = $('#manifClear');
-  if (clr) clr.hidden = !(ui.manifQ.trim() !== '' || ui.manifRango !== 'hoy' || ui.manifCamion !== 'todos');
+  if (clr) clr.hidden = !(ui.manifQ.trim() !== '' || ui.manifRango !== 'hoy' || ui.manifCamion !== 'todos' || ui.manifOficina !== 'todas');
 }
 function viewManifiestos() {
   const selCam = state.camiones.map((c) => `<option value="${c.id}"${ui.manifCamion === c.id ? ' selected' : ''}>${esc(c.nombre)}</option>`).join('');
   const list = manifiestosFiltrados();
-  const filtrosActivos = ui.manifQ.trim() !== '' || ui.manifRango !== 'hoy' || ui.manifCamion !== 'todos';
+  const filtrosActivos = ui.manifQ.trim() !== '' || ui.manifRango !== 'hoy' || ui.manifCamion !== 'todos' || ui.manifOficina !== 'todas';
   return `${pageHead('Manifiestos de carga', 'Lo que sale en cada camión',
-    'Cada manifiesto va asignado a una unidad. Ármalos con las guías pendientes y revisa la liquidación paso a paso, igual que en tu manifiesto en papel.',
-    `<a class="btn btn-primary" href="#/despacho" data-action="go-despacho">${ico('route')} Armar manifiesto</a>
+    'Ambas oficinas ven todos los manifiestos en vivo. Cada filial (Santa Cruz y Puerto Quijarro) arma sus propios manifiestos sin mezclarse.',
+    `<a class="btn btn-primary" href="#/despacho" data-action="go-despacho" data-oficina="${esc(ui.oficina)}">${ico('route')} Armar manifiesto</a>
      <button class="btn btn-soft" type="button" data-action="help">${ico('circle-help')} Cómo leer la liquidación</button>`)}
   ${validadoRow()}
   <div class="toolbar card view-anim">
-    <label class="search"><span class="sr-only">Buscar manifiesto o número de guía</span>${ico('search')}<input id="manifQ" type="search" value="${esc(ui.manifQ)}" placeholder="Buscar por # de guía, manifiesto o consignatario…" autocomplete="off"></label>
+    <label class="search"><span class="sr-only">Buscar manifiesto o número de guía</span>${ico('search')}<input id="manifQ" type="search" value="${esc(ui.manifQ)}" placeholder="Buscar por # de guía, manifiesto, oficina o consignatario…" autocomplete="off"></label>
+    <div class="seg" role="group" aria-label="Filtrar por oficina de origen">
+      ${[['todas', 'Ambas'], ['SC', 'SC'], ['QJ', 'QJ']].map(([v, l]) => `<button type="button" class="${ui.manifOficina === v ? 'on' : ''}" data-action="set-manif-oficina" data-value="${v}" aria-pressed="${ui.manifOficina === v}" title="${v === 'todas' ? 'Ambas oficinas' : oficinaInfo(v).nombre}">${l}</button>`).join('')}
+    </div>
     <div class="seg" role="group" aria-label="Rango de fechas">
       ${[['hoy', 'Hoy'], ['7d', '7 días'], ['todos', 'Todos']].map(([v, l]) => `<button type="button" class="${ui.manifRango === v ? 'on' : ''}" data-action="set-manif-rango" data-value="${v}" aria-pressed="${ui.manifRango === v}">${l}</button>`).join('')}
     </div>
@@ -3245,7 +3456,8 @@ function viewManifiesto(id) {
   const cam = camionById(m.camionId);
   const ejemplo = !!m.ejemplo;
   const editable = !ejemplo;
-  const pendHasta = guiasPendientes().filter((g) => g.fecha <= m.fecha).length;
+  const orig = normOficina(m.oficinaOrigen);
+  const pendHasta = guiasPendientes(orig).filter((g) => g.fecha <= m.fecha).length;
   const gastosRows = (m.gastos || []).map((x) => `<li><span>${esc(x.concepto)}</span><b>${bs(x.monto)}</b>${editable ? `<button type="button" class="icon-btn tiny" data-action="del-gasto-viaje" data-id="${esc(x.id)}" data-man="${esc(m.id)}" aria-label="Quitar gasto ${esc(x.concepto)}" title="Quitar gasto">${ico('x')}</button>` : ''}</li>`).join('');
   const liq = `<aside class="liq-col">
     <section class="card liq-card">
@@ -3289,11 +3501,11 @@ function viewManifiesto(id) {
 
   return `<div class="view-anim">
     <a class="back-link" href="#/manifiestos">${ico('arrow-left')} Manifiestos</a>
-    ${pageHead(`${ejemplo ? 'Caso validado · ' : 'Manifiesto de carga · '}${esc(etiquetaFechaCompleta(m.fecha))}`,
+    ${pageHead(`${ejemplo ? 'Caso validado · ' : 'Manifiesto de carga · '}${esc(rutaManifiesto(m))} · ${esc(etiquetaFechaCompleta(m.fecha))}`,
       `Manifiesto <span class="num-inline">N.º ${folioManifiesto(m.numero)}</span>`,
-      `${esc(cam.nombre)} · ${esc(cam.chofer)} · ${esc(cam.placa)} — ${c.count} guía${c.count === 1 ? '' : 's'} y ${fmtNum(c.bultos)} bulto${c.bultos === 1 ? '' : 's'}.${editable ? ` ${c.entregadas} de ${c.count} recogidas.` : ''}`,
+      `${esc(rutaManifiestoLarga(m))} · ${esc(cam.nombre)} · ${esc(cam.chofer)} · ${esc(cam.placa)} — ${c.count} guía${c.count === 1 ? '' : 's'} y ${fmtNum(c.bultos)} bulto${c.bultos === 1 ? '' : 's'}.${editable ? ` ${c.entregadas} de ${c.count} recogidas.` : ''}`,
       `${editable ? `<a class="btn btn-soft" href="#/llegada/${m.id}">${ico('package')} Entrega en destino${c.entregadas ? ` (${c.entregadas}/${c.count})` : ''}</a>` : ''}
-       ${editable && !m.liquidado ? `<button class="btn btn-soft" type="button" data-action="go-despacho" data-camion="${esc(m.camionId)}" data-fecha="${esc(m.fecha)}">${ico('plus')} Agregar guías${pendHasta ? ` (${pendHasta})` : ''}</button>` : ''}
+       ${editable && !m.liquidado ? `<button class="btn btn-soft" type="button" data-action="go-despacho" data-oficina="${esc(orig)}" data-destino="${esc(m.destino || oficinaOpp(orig))}" data-camion="${esc(m.camionId)}" data-fecha="${esc(m.fecha)}">${ico('plus')} Agregar guías${pendHasta ? ` (${pendHasta})` : ''}</button>` : ''}
        <button class="btn btn-soft" type="button" data-action="print-manifiesto" data-id="${m.id}">${ico('printer')} Imprimir / PDF</button>
        ${editable ? `<button class="btn ${m.liquidado ? 'btn-ghost' : 'btn-primary'}" type="button" data-action="toggle-liquidado" data-id="${m.id}">${ico(m.liquidado ? 'rotate-ccw' : 'check')} ${m.liquidado ? 'Reabrir liquidación' : 'Registrar liquidación'}</button>` : ''}`)}
     ${ejemplo ? checkCuadre(c) : ''}
@@ -3383,9 +3595,9 @@ function viewLlegada(id) {
   const { toolbarCount, listHTML, otherHTML } = llegadaContentHTML(m);
   return `<div class="view-anim">
     <a class="back-link" href="#/manifiesto/${m.id}">${ico('arrow-left')} Manifiesto N.º ${folioManifiesto(m.numero)}</a>
-    ${pageHead(`Entrega en destino · ${esc(etiquetaFechaCompleta(m.fecha))}`,
+    ${pageHead(`Entrega en destino · ${esc(rutaManifiesto(m))} · ${esc(etiquetaFechaCompleta(m.fecha))}`,
       `Llegada del manifiesto <span class="num-inline">N.º ${folioManifiesto(m.numero)}</span>`,
-      `${esc(cam.nombre)} · ${esc(cam.chofer)} — ${c.count} guía${c.count === 1 ? '' : 's'} · ${c.entregadas} recogida${c.entregadas === 1 ? '' : 's'} · ${c.porRecoger} por recoger.`,
+      `${esc(rutaManifiestoLarga(m))} · ${esc(cam.nombre)} · ${esc(cam.chofer)} — ${c.count} guía${c.count === 1 ? '' : 's'} · ${c.entregadas} recogida${c.entregadas === 1 ? '' : 's'} · ${c.porRecoger} por recoger.`,
       `<button class="btn btn-soft" type="button" data-action="print-llegada" data-id="${m.id}">${ico('printer')} Imprimir manifiesto de llegada</button>
        <a class="btn btn-ghost" href="#/manifiesto/${m.id}">${ico('file-check')} Ver manifiesto</a>`)}
     <section class="llegada-hero card view-anim">
@@ -3435,16 +3647,36 @@ function viewMensual() {
   const meses = mesesDisponibles();
   if (!meses.includes(ui.mes)) ui.mes = meses[0];
   const mes = ui.mes;
-  const m = calcMes(mes);
+  const ofiSel = (ui.mesOficina === 'SC' || ui.mesOficina === 'QJ') ? ui.mesOficina : 'todas';
+  const ofiArg = ofiSel === 'todas' ? null : ofiSel;
+  const ofiTitle = ofiArg ? oficinaInfo(ofiArg).nombre : 'Ambas oficinas (consolidado)';
+  const m = calcMes(mes, ofiArg);
+  const mSC = calcMes(mes, 'SC');
+  const mQJ = calcMes(mes, 'QJ');
   const pct = m.ingreso > 0 ? Math.min(100, Math.round((m.gastosOp / m.ingreso) * 100)) : (m.gastosOp > 0 ? 100 : 0);
   const maxFletes = Math.max(1, ...m.porCamion.map((x) => x.fletes));
   const options = meses.map((k) => `<option value="${k}"${k === mes ? ' selected' : ''}>${esc(mesLabel(k))}</option>`).join('');
   const expRows = m.exp.map((x) => `<li class="exp-row">
       <span class="exp-date">${esc(fmtDiaCorto(x.fecha))}</span>
-      <span class="exp-main"><b>${esc(x.descripcion)}</b><small>${esc(x.categoria)}</small></span>
+      <span class="exp-main"><b>${esc(x.descripcion)}</b><small>${esc(x.categoria)} · ${esc(oficinaInfo(x.oficina).nombre)}</small></span>
       <b class="exp-amount">${bs(x.monto)}</b>
       <button type="button" class="icon-btn tiny" data-action="del-expense" data-id="${esc(x.id)}" aria-label="Quitar gasto ${esc(x.descripcion)}" title="Quitar gasto">${ico('x')}</button>
     </li>`).join('');
+  const comparativaHTML = ofiSel === 'todas'
+    ? `<section class="ofi-compare view-anim" aria-label="Comparativa por oficina">
+        ${[['SC', mSC], ['QJ', mQJ]].map(([k, x]) => {
+          const info = oficinaInfo(k);
+          return `<article class="card ofi-compare-card ofi-${k.toLowerCase()}">
+            <div class="occ-head"><div><span class="eyebrow">Oficina ${info.num} · ${esc(k)}</span><h3>${esc(info.nombre)}</h3></div><button type="button" class="btn btn-soft btn-sm" data-action="set-mes-oficina" data-value="${k}">Ver detalle</button></div>
+            <div class="occ-grid">
+              <div><small>Ingreso (20 %)</small><b>${bs(x.ingreso)}</b><span>${x.manifiestos} manif.</span></div>
+              <div><small>Gastos propios</small><b>${bs(x.gastosOp)}</b><span>${x.exp.length} gasto${x.exp.length === 1 ? '' : 's'}</span></div>
+              <div><small>${x.disponible >= 0 ? 'Disponible' : 'Falta cubrir'}</small><b class="${x.disponible >= 0 ? 'good' : 'bad'}">${bs(Math.abs(x.disponible))}</b><span>Neto ${esc(k)}</span></div>
+            </div>
+          </article>`;
+        }).join('')}
+      </section>`
+    : '';
   const dayRows = [...m.dias].reverse().map((d) => `<tr>
       <td><b>${esc(fmtDiaCorto(d.fecha))}</b><small>${d.manifiestos.length} manifiesto${d.manifiestos.length === 1 ? '' : 's'}</small></td>
       <td class="r">${fmtNum(d.fletes)}</td>
@@ -3471,7 +3703,7 @@ function viewMensual() {
     const cam = camionById(man.camionId);
     const pend = c.porRecoger > 0;
     return `<tr class="pickup-row ${pend ? 'is-pending' : 'is-complete'}" data-man="${esc(man.id)}">
-      <td><b>${folioManifiesto(man.numero)}</b><small>${esc(fmtDiaCorto(man.fecha))}</small></td>
+      <td><b>${folioManifiesto(man.numero)}</b><small>${esc(fmtDiaCorto(man.fecha))} · ${esc(rutaManifiesto(man))}</small></td>
       <td><b>${esc(cam.nombre)}</b><small>${esc(cam.chofer)}</small></td>
       <td class="r"><b>${c.count}</b><small>${fmtNum(c.bultos)} bulto${c.bultos === 1 ? '' : 's'}</small></td>
       <td class="r"><b>${c.entregadas} de ${c.count}</b><small>${c.entregadasPD} PD pagada${c.entregadasPD === 1 ? '' : 's'}</small></td>
@@ -3520,12 +3752,18 @@ function viewMensual() {
       : emptyState('package', 'Sin encomiendas para recoger este mes', 'Cuando haya manifiestos con guías en este mes verás aquí cuántas faltan por recoger y cuántas ya se pagaron.')}
   </section>`;
   return `${pageHead('Cierre mensual', 'Resumen del mes',
-    'El 20 % de cada manifiesto se suma al ingreso de la oficina. Aquí ves qué entra, qué gastas y qué camión rinde más.',
+    'Cada oficina (Santa Cruz y Puerto Quijarro) genera sus propios ingresos (20 %) y tiene sus propios gastos operativos. También puedes ver el consolidado.',
     `<label class="month-pick">${ico('calendar-days')}<span class="sr-only">Mes</span><select id="mesSelect" aria-label="Mes">${options}</select></label><button class="btn btn-primary" type="button" data-action="add-expense">${ico('plus')} Registrar gasto</button>`)}
+  <div class="mes-office-bar view-anim">
+    <div class="seg" role="group" aria-label="Filtrar resumen mensual por oficina">
+      ${[['SC', 'Santa Cruz'], ['QJ', 'Puerto Quijarro'], ['todas', 'Consolidado']].map(([v, l]) => `<button type="button" class="${ofiSel === v ? 'on' : ''}" data-action="set-mes-oficina" data-value="${v}" aria-pressed="${ofiSel === v}">${l}</button>`).join('')}
+    </div>
+    <span class="hint">${ico('info')} ${ofiArg ? `Viendo ingresos y gastos exclusivos de <b>${esc(oficinaInfo(ofiArg).nombre)}</b>.` : 'Suma de Santa Cruz y Puerto Quijarro.'}</span>
+  </div>
   <section class="month-hero view-anim">
-    <div class="mh-head"><span class="eyebrow light">Cierre de ${esc(mesLabel(mes))}</span><span class="mh-chip">Cuentas generales</span></div>
+    <div class="mh-head"><span class="eyebrow light">Cierre de ${esc(mesLabel(mes))}</span><span class="mh-chip">${esc(ofiTitle)}</span></div>
     <div class="mh-main">
-      <div class="mh-primary"><small>Ingreso de la oficina</small><b>${bs(m.ingreso)}</b><span>Suma del 20 % de ${m.manifiestos} manifiesto${m.manifiestos === 1 ? '' : 's'} · ${m.guias} guía${m.guias === 1 ? '' : 's'}</span></div>
+      <div class="mh-primary"><small>Ingreso ${ofiArg ? 'de ' + esc(oficinaInfo(ofiArg).corto) : 'total (20 %)'}</small><b>${bs(m.ingreso)}</b><span>Suma del 20 % de ${m.manifiestos} manifiesto${m.manifiestos === 1 ? '' : 's'} · ${m.guias} guía${m.guias === 1 ? '' : 's'}</span></div>
       <div class="mh-stats">
         <div><small>Gastos operativos</small><b>${bs(m.gastosOp)}</b></div>
         <div><small>${m.disponible >= 0 ? 'Disponible' : 'Falta cubrir'}</small><b class="${m.disponible >= 0 ? 'good' : 'bad'}">${bs(Math.abs(m.disponible))}</b></div>
@@ -3535,6 +3773,7 @@ function viewMensual() {
     <div class="mh-foot"><span>${footTxt}</span><span>${m.diasConDatos} día${m.diasConDatos === 1 ? '' : 's'} con movimiento</span></div>
   </section>
 
+  ${comparativaHTML}
   ${pickupCard}
 
   <section class="card chart-card view-anim">
@@ -3702,7 +3941,7 @@ function openGuiaDialog(g, opts = {}) {
     sub)}
     <div class="modal-body"><div class="sheet-scroll">${guiaSheetHTML(g)}</div></div>
     <div class="modal-foot">
-      ${pend ? `<button type="button" class="btn btn-primary" data-action="go-despacho" data-guia="${esc(g.id)}" data-fecha="${g.fecha > todayISO() ? esc(g.fecha) : esc(todayISO())}">${ico('route')} Asignar a un manifiesto</button>` : ''}
+      ${pend ? `<button type="button" class="btn btn-primary" data-action="go-despacho" data-guia="${esc(g.id)}" data-oficina="${esc(normOficina(g.oficinaOrigen))}" data-fecha="${g.fecha > todayISO() ? esc(g.fecha) : esc(todayISO())}">${ico('route')} Asignar a un manifiesto</button>` : ''}
       ${!pend && !ent && !g.ejemplo && man ? `<button type="button" class="btn btn-primary" data-action="entregar-guia" data-id="${esc(g.id)}" data-man="${esc(man.id)}">${ico('check')} ${g.pago === 'destino' ? `Recoger y pagar ${bs(g.total)}` : 'Marcar recogida'}</button>` : ''}
       <button type="button" class="btn ${pend || (!ent && !g.ejemplo && man) ? 'btn-soft' : 'btn-primary'}" data-action="print-guia" data-id="${esc(g.id)}">${ico('printer')} Imprimir / PDF</button>
       ${!pend && ent ? `<button type="button" class="btn btn-soft" data-action="print-comprobante" data-id="${esc(g.id)}">${ico('printer')} Comprobante de entrega</button>` : ''}
@@ -3755,15 +3994,13 @@ function openHelpDialog() {
   const html = `${modalHead('Guía rápida', 'Cómo probar la demo', 'Un recorrido de tres minutos por el proceso de Imperio Transportadora.')}
     <div class="modal-body help-body">
       <ol class="help-steps">
-        <li><b>Mira el día.</b><span>En Inicio ves el cuadre de hoy, los 5 camiones, lo cobrado en oficina, las <b>guías recogidas en destino</b>, el <b>cobrado en destino</b> y el <b>saldo por recoger (PD)</b>. Las guías que aún no tienen camión aparecen como <b>pendientes de despacho</b>.</span></li>
-        <li><b>Registra una recepción.</b><span>Elige el destino (incluye Cochabamba, Yacuses, LIMONSITO y Aguas Calientes), escribe un remitente y un consignatario y agrega dos ítems: por ejemplo, 10 sacos c/ soda a Bs 30 y 2 sacos pipoca a Bs 20. El total se calcula solo con el precio unitario.</span></li>
-        <li><b>Elige cómo paga.</b><span>“Pagado en oficina” o “Pago en destino (PD)”. La guía se genera al registrar y queda <b>pendiente</b>, esperando que la asignes a un camión.</span></li>
-        <li><b>Arma el manifiesto.</b><span>Entra a <b>Despacho</b>. Ahí están las guías pendientes, incluso las que quedaron de días anteriores. Selecciona solo las que van en el primer camión, elige la unidad y genera su manifiesto. Las que no selecciones siguen pendientes para otro camión o para el día siguiente. Si un camión ya tiene manifiesto para esa fecha, las guías se suman a ese manifiesto.</span></li>
-        <li><b>Suma o quita guías.</b><span>Mientras un manifiesto no esté liquidado puedes agregarle más guías pendientes o devolver una guía a pendientes. Si ya está liquidado, reábrelo primero. Una guía nunca puede estar en dos manifiestos.</span></li>
-        <li><b>Revisa la liquidación.</b><span>Toca el camión en Inicio o entra por Manifiestos. Ahí está la liquidación paso a paso; agrega un gasto del viaje (por ejemplo, cargador) y mira cómo cambia el total a entregar.</span></li>
-        <li><b>Registra las entregas en destino.</b><span>En el manifiesto toca <b>Entrega en destino</b> (o el camión en el panel “Recogidas y saldo por recoger”). Ahí se listan las guías con su estado. Al marcar una guía PD como <b>recogida y pagada</b>, su monto pasa a “Cobrado en destino” y deja de estar en el saldo por recoger. Las guías pagadas en oficina solo se marcan como recogidas. Puedes imprimir el <b>manifiesto de llegada</b> y el <b>comprobante de entrega</b>, y deshacer una recogida si fue un error.</span></li>
-        <li><b>Comprueba el caso validado.</b><span>El manifiesto N.º 000216 es tu ejemplo del 28/11: 3.295 − 660 (20 %) − 2.540 (PD) − 70 (cargador) = <b>25</b>. Está bloqueado para que siempre cuadre.</span></li>
-        <li><b>Cierra el mes.</b><span>En Mensual, el ingreso de la oficina es la suma de los 20 % de los manifiestos del mes (según su fecha de despacho). Ahí mismo ves el resumen <b>Recogidas y pendientes por manifiesto</b>: cuántas encomiendas ya se recogieron o pagaron y cuántas faltan por recoger, con el saldo PD por cobrar. Registra gastos operativos (sueldos, alquiler, etc.) y compara cuánto aportó cada camión.</span></li>
+        <li><b>Elige tu oficina.</b><span>En el menú lateral (o arriba en el celular) alternas entre <b>Oficina 1 · Santa Cruz (SC)</b> y <b>Oficina 2 · Puerto Quijarro (QJ)</b>. Cada dispositivo recuerda su oficina.</span></li>
+        <li><b>Registra una recepción.</b><span>Se guarda con la oficina de origen y queda pendiente solo en esa oficina. El destino puede ser cualquiera (incluidas paradas intermedias como Cochabamba, Yacuses, LIMONSITO y Aguas Calientes).</span></li>
+        <li><b>Arma el manifiesto en Despacho.</b><span>Ves únicamente las guías pendientes de tu oficina. Elige el <b>Destino del manifiesto</b> (Santa Cruz o Puerto Quijarro) y selecciona las guías, <b>incluidas las de paso</b> que el camión dejará en el camino.</span></li>
+        <li><b>Sin mezclas aunque coincida el camión.</b><span>Santa Cruz y Puerto Quijarro pueden armar un manifiesto el mismo día con el mismo camión sin mezclar guías ni pisar liquidaciones.</span></li>
+        <li><b>Ambas oficinas ven todo en vivo.</b><span>En Guías, Manifiestos y Entrega en destino puedes ver y filtrar por <b>SC</b>, <b>QJ</b> o <b>Ambas</b> para consultar lo que está en camino y marcar recogidas.</span></li>
+        <li><b>Ingresos y gastos por oficina.</b><span>En <b>Mensual</b> cada oficina tiene su propio 20 % y sus propios gastos operativos. También puedes tocar <b>Consolidado</b> para ver ambas juntas y compararlas.</span></li>
+        <li><b>Caso validado (000216).</b><span>3.295 − 660 (20 %) − 2.540 (PD) − 70 (cargador) = <b>25</b>. Está bloqueado para que siempre cuadre.</span></li>
       </ol>
       <div class="help-note">${ico('info')} <div>${REMOTE
         ? '<b>Modo conectado.</b> Lo que registres se guarda en Supabase y aparece al instante en la otra interfaz. Los datos de ejemplo se pueden quitar desde Administración → Camiones.'
@@ -3801,10 +4038,13 @@ function openExpenseDialog() {
   const t = todayISO();
   const mes = ui.mes;
   const fechaDef = t.slice(0, 7) === mes ? t : `${mes}-01`;
+  const ofiDef = (ui.mesOficina === 'SC' || ui.mesOficina === 'QJ') ? ui.mesOficina : normOficina(ui.oficina);
+  const ofiOpts = OFICINA_KEYS.map((k) => `<option value="${k}"${k === ofiDef ? ' selected' : ''}>${esc(oficinaLabel(k))}</option>`).join('');
   const cats = CATEGORIAS.map((c) => `<option value="${c}">${c}</option>`).join('');
-  const html = `${modalHead('Gastos operativos', 'Registrar gasto', 'Se descuenta del ingreso de la oficina en el mes de la fecha.')}
+  const html = `${modalHead('Gastos operativos', 'Registrar gasto', 'Se descuenta del ingreso de la oficina elegida en el mes de la fecha.')}
     <form id="form-gasto" class="modal-form" novalidate autocomplete="off">
-      <div class="grid-2">
+      <div class="grid-3">
+        <label class="field"><span>Oficina <i>*</i></span><select name="oficina" required>${ofiOpts}</select></label>
         <label class="field"><span>Fecha <i>*</i></span><input type="date" name="fecha" value="${fechaDef}" required></label>
         <label class="field"><span>Categoría <i>*</i></span><select name="categoria">${cats}</select></label>
       </div>
@@ -3839,7 +4079,7 @@ function printManifiesto(m) {
   const cam = camionById(m.camionId);
   const rows = (m.gastos || []).map((x) => `<tr><td>${esc(x.concepto)}</td><td class="r">− ${fmtNum(x.monto)}</td></tr>`).join('');
   const liq = `<div class="print-liq">
-    <div class="pl-head"><span class="pl-title">Liquidación · Manifiesto N.º ${folioManifiesto(m.numero)}</span><span>${esc(cam.nombre)} · ${esc(cam.chofer)} · ${esc(fmtDiaMes(m.fecha))}</span></div>
+    <div class="pl-head"><span class="pl-title">Liquidación · Manifiesto N.º ${folioManifiesto(m.numero)} (${esc(rutaManifiesto(m))})</span><span>${esc(cam.nombre)} · ${esc(cam.chofer)} · ${esc(fmtDiaMes(m.fecha))}</span></div>
     <table class="pl-table">
       <tbody>
         <tr><td>Total fletes</td><td class="r">${fmtNum(c.fletes)}</td></tr>
@@ -3899,6 +4139,7 @@ function readGuiaForm() {
   const pago = fd.get('pago') === 'destino' ? 'destino' : 'oficina';
   const items = rows.filter((r) => !r.blank);
   return {
+    oficinaOrigen: normOficina(fd.get('oficinaOrigen') || ui.oficina),
     fecha: String(fd.get('fecha') || ''),
     destino: String(fd.get('destino') || ''),
     remitente: { nombre: String(fd.get('remNombre') || '').trim(), ci: String(fd.get('remCi') || '').trim(), telefono: String(fd.get('remTel') || '').trim() },
@@ -3923,7 +4164,7 @@ function updatePreview() {
   if (sumEl) sumEl.textContent = `${d.items.length} ítem${d.items.length === 1 ? '' : 's'}`;
   const prevItems = d.items.length ? d.items.map((i) => ({ cantidad: Number.isFinite(i.cantidad) ? i.cantidad : 0, descripcion: i.descripcion, precioUnitario: Number.isFinite(i.precioUnitario) ? i.precioUnitario : 0 })) : [];
   const prev = {
-    numero: nextFolio(), fecha: d.fecha, destino: d.destino,
+    numero: nextFolio(), oficinaOrigen: d.oficinaOrigen, fecha: d.fecha, destino: d.destino,
     remitente: { nombre: d.remitente.nombre || '—', ci: d.remitente.ci, telefono: d.remitente.telefono },
     consignatario: { nombre: d.consignatario.nombre || '—', ci: d.consignatario.ci, telefono: d.consignatario.telefono },
     items: prevItems, pago: d.pago,
@@ -3994,6 +4235,7 @@ async function submitGuia() {
   const d = readGuiaForm();
   const errors = [];
   if (!d.fecha || !/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)) errors.push('Revisa la fecha.');
+  if (!d.oficinaOrigen || !OFICINAS[d.oficinaOrigen]) errors.push('Elige una oficina de origen.');
   if (!d.destino || !DESTINOS[d.destino]) errors.push('Elige un destino.');
   if (d.remitente.nombre.length < 2) errors.push('Escribe el nombre del remitente.');
   if (d.consignatario.nombre.length < 2) errors.push('Escribe el nombre del consignatario.');
@@ -4021,6 +4263,7 @@ async function submitGuia() {
         p_consignatario: { nombre: d.consignatario.nombre, ci: d.consignatario.ci, telefono: d.consignatario.telefono },
         p_items: d.items.map((it) => ({ cantidad: it.cantidad, descripcion: it.descripcion, precioUnitario: round2(it.precioUnitario) })),
         p_pago: d.pago, p_notas: d.notas,
+        p_oficina_origen: d.oficinaOrigen,
       });
       await loadRemote();
       render({ top: true });
@@ -4036,7 +4279,8 @@ async function submitGuia() {
   }
   const numero = nextFolio();
   const g = {
-    id: `G-${numero}`, numero, fecha: d.fecha, manifiestoId: null, camionId: null, destino: d.destino,
+    id: `G-${numero}`, numero, fecha: d.fecha, manifiestoId: null, camionId: null,
+    oficinaOrigen: d.oficinaOrigen, destino: d.destino,
     remitente: { ...d.remitente }, consignatario: { ...d.consignatario },
     items: d.items.map((it) => ({ cantidad: it.cantidad, descripcion: it.descripcion, precioUnitario: round2(it.precioUnitario) })),
     total: round2(d.total), pago: d.pago, notas: d.notas, ejemplo: false,
@@ -4062,6 +4306,8 @@ async function submitDespacho() {
         p_fecha: ctx.fecha,
         p_camion_id: ctx.cam.dbId,
         p_guia_ids: ctx.seleccionadas.map((g) => g.dbId),
+        p_oficina_origen: ctx.oficinaOrigen,
+        p_destino: ctx.destino,
       });
       await loadRemote();
       const m = state.manifiestos.find((x) => x.dbId === res.manifiesto_id) || state.manifiestos.find((x) => x.id === 'M-' + res.manifiesto_numero);
@@ -4069,7 +4315,7 @@ async function submitDespacho() {
       ui.despResultado = m ? { id: m.id, creado: !!res.creado, agregadas } : null;
       ui.despSel = [];
       render({ top: true });
-      if (m) toast(`Manifiesto N.º ${folioManifiesto(m.numero)} ${res.creado ? 'generado' : 'actualizado'} con ${agregadas} guía${agregadas === 1 ? '' : 's'}.`);
+      if (m) toast(`Manifiesto N.º ${folioManifiesto(m.numero)} (${rutaManifiesto(m)}) ${res.creado ? 'generado' : 'actualizado'} con ${agregadas} guía${agregadas === 1 ? '' : 's'}.`);
       else toast('Manifiesto actualizado.');
     } catch (err) {
       try { await loadRemote(); } catch (e) { /* sin conexión */ }
@@ -4078,17 +4324,23 @@ async function submitDespacho() {
     }
     return;
   }
-  let man = state.manifiestos.find((m) => m.fecha === ctx.fecha && m.camionId === ctx.camionId && !m.ejemplo);
+  let man = state.manifiestos.find((m) => m.fecha === ctx.fecha && m.camionId === ctx.camionId && normOficina(m.oficinaOrigen) === ctx.oficinaOrigen && !m.ejemplo);
   if (man && man.liquidado) {
     if (btn) { btn.disabled = false; btn.innerHTML = old; }
-    toast('El manifiesto de esa unidad ya está liquidado. Reábrelo antes de agregar guías.');
+    toast('El manifiesto de esa unidad ya está liquidado en esta oficina. Reábrelo antes de agregar guías.');
     return;
   }
   const creado = !man;
   if (!man) {
     const num = Math.max(216, ...state.manifiestos.map((m) => Number(m.numero) || 0)) + 1;
-    man = { id: `M-${num}`, numero: num, fecha: ctx.fecha, camionId: ctx.camionId, gastos: [], liquidado: false, ejemplo: false };
+    man = {
+      id: `M-${num}`, numero: num, fecha: ctx.fecha, camionId: ctx.camionId,
+      oficinaOrigen: ctx.oficinaOrigen, destino: ctx.destino,
+      gastos: [], liquidado: false, ejemplo: false,
+    };
     state.manifiestos.push(man);
+  } else {
+    man.destino = ctx.destino;
   }
   const ids = new Set(ctx.seleccionadas.map((g) => g.id));
   for (const g of state.guias) {
@@ -4099,7 +4351,7 @@ async function submitDespacho() {
   ui.despSel = [];
   save();
   render({ top: true });
-  toast(`Manifiesto N.º ${folioManifiesto(man.numero)} ${creado ? 'generado' : 'actualizado'} con ${agregadas} guía${agregadas === 1 ? '' : 's'}.`);
+  toast(`Manifiesto N.º ${folioManifiesto(man.numero)} (${rutaManifiesto(man)}) ${creado ? 'generado' : 'actualizado'} con ${agregadas} guía${agregadas === 1 ? '' : 's'}.`);
 }
 
 async function submitEntrega(form) {
@@ -4178,6 +4430,7 @@ async function submitGastoViaje(form) {
 
 async function submitGasto(form) {
   const fd = new FormData(form);
+  const oficina = normOficina(fd.get('oficina') || ui.oficina);
   const fecha = String(fd.get('fecha') || '');
   const categoria = String(fd.get('categoria') || 'Otros');
   const descripcion = String(fd.get('descripcion') || '').trim();
@@ -4193,23 +4446,26 @@ async function submitGasto(form) {
   }
   if (REMOTE) {
     try {
-      await rpcRemote('imperio_gasto_operativo_agregar', { p_fecha: fecha, p_categoria: categoria, p_descripcion: descripcion, p_monto: round2(monto) });
+      await rpcRemote('imperio_gasto_operativo_agregar', {
+        p_fecha: fecha, p_categoria: categoria, p_descripcion: descripcion,
+        p_monto: round2(monto), p_oficina: oficina,
+      });
       await loadRemote();
       ui.mes = fecha.slice(0, 7);
       closeDialog();
       render({ preserveScroll: true });
-      toast(`Gasto operativo registrado: ${bs(monto)}.`);
+      toast(`Gasto operativo registrado en ${oficinaInfo(oficina).nombre}: ${bs(monto)}.`);
     } catch (err) {
       if (box) { box.innerHTML = `<b>${ico('alert-triangle')} No se pudo guardar:</b><ul><li>${esc(err.message || 'Error de conexión.')}</li></ul>`; box.hidden = false; }
     }
     return;
   }
-  state.gastos.push({ id: `go-${Date.now().toString(36)}`, fecha, categoria, descripcion, monto: round2(monto) });
+  state.gastos.push({ id: `go-${Date.now().toString(36)}`, fecha, categoria, descripcion, monto: round2(monto), oficina });
   ui.mes = fecha.slice(0, 7);
   save();
   closeDialog();
   render({ preserveScroll: true });
-  toast(`Gasto operativo registrado: ${bs(monto)}.`);
+  toast(`Gasto operativo registrado en ${oficinaInfo(oficina).nombre}: ${bs(monto)}.`);
 }
 
 /* ------------------------------- eventos ---------------------------------- */
@@ -4289,9 +4545,57 @@ async function onClick(e) {
     return;
   }
   if (action === 'fill-ejemplo') { e.preventDefault(); fillEjemplo(); return; }
+  if (action === 'set-oficina') {
+    e.preventDefault();
+    const next = normOficina(el.dataset.value);
+    ui.oficina = next;
+    saveActiveOficina(next);
+    ui.despDestino = oficinaOpp(next);
+    ui.despGuiaFiltro = 'todas';
+    ui.despSel = [];
+    ui.despResultado = null;
+    if (!IS_ADMIN && (ui.mesOficina === 'SC' || ui.mesOficina === 'QJ')) ui.mesOficina = next;
+    render({ preserveScroll: true });
+    toast(`Oficina activa: ${oficinaInfo(next).nombre} (${next}).`);
+    return;
+  }
+  if (action === 'set-desp-filtro') {
+    e.preventDefault();
+    const v = el.dataset.value;
+    ui.despGuiaFiltro = ['todas', 'principal', 'paso'].includes(v) ? v : 'todas';
+    render({ preserveScroll: true });
+    return;
+  }
+  if (action === 'set-guias-oficina') {
+    e.preventDefault();
+    const v = el.dataset.value;
+    ui.guiasOficina = (v === 'SC' || v === 'QJ') ? v : 'todas';
+    render({ preserveScroll: true });
+    return;
+  }
+  if (action === 'set-manif-oficina') {
+    e.preventDefault();
+    const v = el.dataset.value;
+    ui.manifOficina = (v === 'SC' || v === 'QJ') ? v : 'todas';
+    render({ preserveScroll: true });
+    return;
+  }
+  if (action === 'set-mes-oficina') {
+    e.preventDefault();
+    const v = el.dataset.value;
+    ui.mesOficina = (v === 'SC' || v === 'QJ') ? v : 'todas';
+    render({ preserveScroll: true });
+    return;
+  }
   if (action === 'go-despacho') {
     e.preventDefault();
     const d = el.dataset || {};
+    if (d.oficina === 'SC' || d.oficina === 'QJ') {
+      ui.oficina = d.oficina;
+      saveActiveOficina(d.oficina);
+    }
+    ui.despDestino = (d.destino === 'SC' || d.destino === 'QJ') ? d.destino : oficinaOpp(ui.oficina);
+    ui.despGuiaFiltro = 'todas';
     ui.despFecha = d.fecha || todayISO();
     ui.despCamion = d.camion || '';
     ui.despSel = d.guia ? [d.guia] : [];
@@ -4503,7 +4807,7 @@ async function onClick(e) {
   }
   if (action === 'clear-guias') {
     e.preventDefault();
-    Object.assign(ui, { guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos' });
+    Object.assign(ui, { guiasQ: '', guiasRango: 'hoy', guiasPago: 'todos', guiasCamion: 'todos', guiasOficina: 'todas' });
     render({ preserveScroll: true });
     return;
   }
@@ -4515,7 +4819,7 @@ async function onClick(e) {
   }
   if (action === 'clear-manif') {
     e.preventDefault();
-    Object.assign(ui, { manifQ: '', manifRango: 'hoy', manifCamion: 'todos' });
+    Object.assign(ui, { manifQ: '', manifRango: 'hoy', manifCamion: 'todos', manifOficina: 'todas' });
     render({ preserveScroll: true });
     return;
   }
@@ -4622,6 +4926,15 @@ function onChange(e) {
       const id = e.target.value;
       if (e.target.checked) { if (!ui.despSel.includes(id)) ui.despSel.push(id); }
       else ui.despSel = ui.despSel.filter((x) => x !== id);
+    } else if (e.target.id === 'despOrigen') {
+      const next = normOficina(e.target.value);
+      ui.oficina = next;
+      saveActiveOficina(next);
+      ui.despDestino = oficinaOpp(next);
+      ui.despGuiaFiltro = 'todas';
+      ui.despSel = [];
+    } else if (e.target.id === 'despDestino') {
+      ui.despDestino = normOficina(e.target.value);
     } else if (e.target.id === 'despCamion') {
       ui.despCamion = e.target.value;
     } else if (e.target.id === 'despFecha') {
@@ -4846,6 +5159,7 @@ window.ImperioDemo = {
   get live() { return live; },
   get sb() { return sb; },
   calcManifiesto, calcDia, calcMes, calcEjemplo, nextFolio, calcPendientes, guiasPendientes, despachoContext,
+  OFICINAS, oficinaInfo, rutaManifiesto,
   printGuia, printManifiesto, printComprobanteEntrega, printManifiestoLlegada, openHelpDialog, reset: applyReset,
   reload: async () => { await loadRemote(); render({ preserveScroll: true }); },
 };
